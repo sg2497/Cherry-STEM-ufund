@@ -8,7 +8,7 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 - Isabell Nguyen
 - MEMBER2
 - MEMBER3
-- MEMBER4
+- Cameron Mock
 - Odin Whiteley
 
 
