@@ -6,7 +6,7 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 ## Team
 
 - Isabell Nguyen
-- MEMBER2
+- Nathan Delehanty
 - MEMBER3
 - Cameron Mock
 - Odin Whiteley
