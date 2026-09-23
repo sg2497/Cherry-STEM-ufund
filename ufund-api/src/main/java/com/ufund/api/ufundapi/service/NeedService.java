@@ -1,0 +1,54 @@
+package com.ufund.api.ufundapi.service;
+
+import java.util.Optional;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.ufund.api.ufundapi.entity.Need;
+import com.ufund.api.ufundapi.repository.NeedRepository;
+
+/**
+ * 
+ * NeedService
+ */
+public class NeedService {
+    private final Object lock = new Object();
+    private final NeedRepository needRepository;
+    private final static Logger logger = LoggerFactory.getLogger(NeedService.class);
+
+    /**
+     * Constructs NeedService with a given needRepository
+     * 
+     * @param needRepository | used to find and update needs
+     */
+    public NeedService(NeedRepository needRepository){
+        this.needRepository = needRepository;
+    }
+
+    /**
+     * Finds a need by its name and updates it cost and quantity
+     * 
+     * @param name | name of the need to update
+     * @param cost | new cost of the need
+     * @param quantity | new quantity of need
+     * @return | optional containing updated Need if Need was found, or empty if not found
+     */
+    public Optional<Need> update(String name, double cost, int quantity) {
+        synchronized (lock){
+            // Search repository for need with a given name
+            Optional<Need> found = needRepository.findByName(name);
+
+            // If need not found, log warning and return empty optional
+            if(found.isEmpty()) {
+                logger.warn("Need not found: {}", name);
+                return Optional.empty();
+            }
+
+            // Update need in repository and return updated need
+            return Optional.of(needRepository.update(name, cost, quantity));
+        }
+
+    }
+
+}
