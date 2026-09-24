@@ -27,6 +27,24 @@ public class NeedService {
     }
 
     /**
+     * Retrieves and need by its name
+     * 
+     * @param name | Name of the need being retireved
+     * @return | optional containing the need retireved, empty if need not found
+     */
+    public Optional<Need> get(String name){
+        synchronized (lock){
+            Optional<Need> need = needRepository.findByName(name);
+            if (need.isEmpty()){
+                logger.warn("Need not found: {}", name);
+                return Optional.empty();
+            }
+            logger.info("Need found: {}", name);
+            return need;
+        }
+    }
+
+    /**
      * Finds a need by its name and updates it cost and quantity
      * 
      * @param name | name of the need to update

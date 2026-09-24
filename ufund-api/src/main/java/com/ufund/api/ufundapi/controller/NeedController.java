@@ -21,6 +21,22 @@ public class NeedController {
     }
 
     /**
+     * Retrieves a Need with the given name
+     * 
+     * @param name | Name of the need to be retrieved
+     * @return | The retireved need and/or:
+     * A ResponseEntity with HTTP status of OK if the need was successfully retrieved
+     * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
+     */
+    public ResponseEntity<Need> get(String name){
+        Optional<Need> need = needService.get(name);
+        if (need.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(need.get());
+    }
+
+    /**
      * Updates the Need with a provided need parameter
      * 
      * @param need | the need to update
