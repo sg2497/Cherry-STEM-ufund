@@ -8,7 +8,7 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 - Isabell Nguyen
 - Nathan Delehanty
 - Shaurya Gupta
-- Cameron Mock
+- Cameron Mock 
 - Odin Whiteley
 
 
