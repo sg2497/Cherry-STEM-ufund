@@ -8,10 +8,12 @@ public class NeedFileRepository implements NeedRepository {
 
     private Map<String, Need> needs;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Optional<Need> findByName(String name) {
-        // TODO 
-        throw new UnsupportedOperationException("Unimplemented method 'findByName'");
+        return Optional.ofNullable(needs.get(name));
     }
     
     @Override
