@@ -5,6 +5,7 @@ import com.ufund.api.ufundapi.service.NeedService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,7 +39,7 @@ public class NeedController {
      * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
      */
     @GetMapping(value = "/{name}", produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<Need> get(String name){
+    public ResponseEntity<Need> get(@PathVariable String name){
         Optional<Need> need = needService.get(name);
         if (need.isEmpty()){
             return ResponseEntity.notFound().build();
