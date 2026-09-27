@@ -1,12 +1,13 @@
 package com.ufund.api.ufundapi.controller;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpStatus;
-
-import java.util.Optional;
 
 public class NeedController {
     private final NeedService needService; // Used to operate on Needs
@@ -34,6 +35,19 @@ public class NeedController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(need.get());
+    }
+
+    /**
+     * Retrieves a Need with the given name
+     * 
+     * @param names | Names of the needs to be retrieved
+     * @return | The retireved need and/or:
+     * A ResponseEntity with HTTP status of OK if the need was successfully retrieved
+     * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
+     */
+    public ResponseEntity<List<Optional<Need>>> search(List<String> names) {
+        List<Optional<Need>> needs = needService.search(names);
+        return ResponseEntity.ok(needs);
     }
 
     /**

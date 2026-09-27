@@ -1,5 +1,7 @@
 package com.ufund.api.ufundapi.service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.slf4j.Logger;
@@ -43,6 +45,32 @@ public class NeedService {
             return need;
         }
     }
+
+
+    /**
+     * Retrieves and need by its name
+     * 
+     * @param names | Names of the needs being retireved
+     * @return | optional containing the need retireved, empty if need not found
+     */
+    public List<Optional<Need>> search(List<String> names){
+        synchronized (lock){
+            List<Optional<Need>> needList = new ArrayList<Optional<Need>>();
+            for (String name : names){
+                Optional<Need> need = needRepository.findByName(name);
+                if (need.isEmpty()){
+                    logger.warn("Need not found: {}", name);
+
+                }
+                needList.add(need);
+                logger.info("Need found: {}", name);
+            }
+            return needList;
+        }
+    }
+
+
+
 
     /**
      * Finds a need by its name and updates it cost and quantity
