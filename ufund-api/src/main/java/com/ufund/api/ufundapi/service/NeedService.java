@@ -60,10 +60,10 @@ public class NeedService {
                 Optional<Need> need = needRepository.findByName(name);
                 if (need.isEmpty()){
                     logger.warn("Need not found: {}", name);
-
+                } else {
+                    needList.add(need);
+                    logger.info("Need found: {}", name);
                 }
-                needList.add(need);
-                logger.info("Need found: {}", name);
             }
             return needList;
         }

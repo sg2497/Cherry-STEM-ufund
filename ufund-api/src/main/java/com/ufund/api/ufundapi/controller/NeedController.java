@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.controller;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
+
 
 public class NeedController {
     private final NeedService needService; // Used to operate on Needs
@@ -47,6 +49,9 @@ public class NeedController {
      */
     public ResponseEntity<List<Optional<Need>>> search(List<String> names) {
         List<Optional<Need>> needs = needService.search(names);
+        if (needs.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.emptyList());
+        }
         return ResponseEntity.ok(needs);
     }
 
