@@ -51,7 +51,7 @@ public class NeedService {
      * Retrieves and need by its name
      * 
      * @param names | Names of the needs being retireved
-     * @return | optional containing the need retireved, empty if need not found
+     * @return | list of optionals containing the need retireved, empty list if needs not found
      */
     public List<Optional<Need>> search(List<String> names){
         synchronized (lock){

@@ -40,12 +40,12 @@ public class NeedController {
     }
 
     /**
-     * Retrieves a Need with the given name
+     * Retrieves a Needs provdided in the list
      * 
      * @param names | Names of the needs to be retrieved
-     * @return | The retireved need and/or:
-     * A ResponseEntity with HTTP status of OK if the need was successfully retrieved
-     * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
+     * @return | The retireved queried needs:
+     * A ResponseEntity with HTTP status of OK if the any needs were retrieved
+     * A ResponseEntity with HTTP status of NOT_FOUND if the no need is returned
      */
     public ResponseEntity<List<Optional<Need>>> search(List<String> names) {
         List<Optional<Need>> needs = needService.search(names);
