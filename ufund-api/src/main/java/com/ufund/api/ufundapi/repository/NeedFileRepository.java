@@ -57,5 +57,6 @@ public class NeedFileRepository implements NeedRepository {
     @Override
     public void delete(String name){
         needs.remove(name);
+        save();
     }
 }
