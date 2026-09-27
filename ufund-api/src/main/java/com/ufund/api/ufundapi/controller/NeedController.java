@@ -4,10 +4,19 @@ import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
 
 import java.util.Optional;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+
+@RestController
+@RequestMapping("/needs")
 public class NeedController {
     private final NeedService needService; // Used to operate on Needs
 
@@ -28,6 +37,7 @@ public class NeedController {
      * A ResponseEntity with HTTP status of OK if the need was successfully retrieved
      * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
      */
+    @GetMapping(value = "/{name}", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> get(String name){
         Optional<Need> need = needService.get(name);
         if (need.isEmpty()){
@@ -45,6 +55,7 @@ public class NeedController {
      * A ResponseEntity with HTTP status of BAD_REQUEST if there is no name and there is no updated need
      * A ResponseEntity with HTTP status of NOT_FOUND if not found and there couldn't be an updated need
      */
+    @PutMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> update(Need need){
         // Check need is valid before before updating
         if(need.getName() == null || need.getName().isEmpty()){
