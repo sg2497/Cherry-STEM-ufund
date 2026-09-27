@@ -20,7 +20,7 @@ public interface NeedRepository {
      * @param quantity | New quantity of need
      * @return | The updated need
      */
-    Need update(String name, double cost, int quantity);
+    Need update(String name, double cost, Long quantity);
 
     /**
      * Deletes need with the provided name

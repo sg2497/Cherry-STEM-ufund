@@ -4,10 +4,14 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
+
 import com.ufund.api.ufundapi.entity.Need;
 
 import tools.jackson.databind.ObjectMapper;
 
+@Repository
 public class NeedFileRepository implements NeedRepository {
 
     private Map<String, Need> needs;
@@ -16,7 +20,7 @@ public class NeedFileRepository implements NeedRepository {
 
     private final Path path;
 
-    public NeedFileRepository(String filename, ObjectMapper objectMapper){
+    public NeedFileRepository(@Value("${needs.file}") String filename, ObjectMapper objectMapper){
         this.path = Path.of(filename);
         this.objectMapper=objectMapper;
         this.needs = load();
@@ -40,7 +44,7 @@ public class NeedFileRepository implements NeedRepository {
     }
     
     @Override
-    public Need update(String name, double cost, int quantity) {
+    public Need update(String name, double cost, Long quantity) {
         // Find need using it's name
         Need need = needs.get(name);
         
