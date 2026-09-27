@@ -21,4 +21,11 @@ public interface NeedRepository {
      * @return | The updated need
      */
     Need update(String name, double cost, int quantity);
+
+    /**
+     * Deletes need with the provided name
+     * 
+     * @param name | Name of the need to be deleted
+     */
+    void delete(String name);
 }

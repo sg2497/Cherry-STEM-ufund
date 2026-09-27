@@ -69,4 +69,19 @@ public class NeedService {
 
     }
 
+    /**
+     * Deletes need with the given name
+     * 
+     * @param name | Name of the need to be deleted
+     * @return | True if need was found and deleted
+     */
+    public boolean delete(String name){
+        if (needRepository.findByName(name).isEmpty()){
+            return false;
+        }
+
+        needRepository.delete(name);
+        return true;
+    }
+
 }

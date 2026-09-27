@@ -59,4 +59,19 @@ public class NeedController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
+
+    /**
+     * Deletes the need with the given name
+     * 
+     * @param name | Name of the need to be deleted
+     * @return | ResponseEntity with HTTP status of OK if deleted successfully
+     * ResponseEntity with HTTP status of NOT_FOUND if not found
+     */
+    public ResponseEntity<Void> delete(String name){
+        if (needService.delete(name)){
+            return ResponseEntity.status(HttpStatus.OK).build();
+        }
+
+        return  ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
 }

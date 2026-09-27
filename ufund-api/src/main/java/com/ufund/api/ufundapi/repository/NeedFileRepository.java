@@ -28,4 +28,11 @@ public class NeedFileRepository implements NeedRepository {
         return need;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void delete(String name){
+        needs.remove(name);
+    }
 }
