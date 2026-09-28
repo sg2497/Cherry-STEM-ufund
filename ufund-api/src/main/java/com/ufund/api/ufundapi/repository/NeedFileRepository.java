@@ -43,6 +43,9 @@ public class NeedFileRepository implements NeedRepository {
         return needs.values().stream().filter(n -> n.getName().equalsIgnoreCase(name)).findFirst();
     }
     
+    /**   
+     *  {@inheritDoc}
+     */
     @Override
     public Need update(String name, double cost, Long quantity, String type) {
         // Find need using it's name

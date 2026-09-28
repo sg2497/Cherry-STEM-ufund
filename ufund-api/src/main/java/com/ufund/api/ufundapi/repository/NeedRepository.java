@@ -13,6 +13,13 @@ public interface NeedRepository {
     Optional<Need> findByName(String name);
 
     /**
+     * Deletes need with the provided name
+     * 
+     * @param name | Name of the need to be deleted
+     */
+    void delete(String name);
+    
+    /**
      * Updates the cost and quantity of a Need with a provided name
      * 
      * @param name | Name of the need to update
@@ -20,13 +27,5 @@ public interface NeedRepository {
      * @param quantity | New quantity of need
      * @return | The updated need
      */
-
-    /**
-     * Deletes need with the provided name
-     * 
-     * @param name | Name of the need to be deleted
-     */
-    void delete(String name);
-    
     Need update(String name, double cost, Long quantity, String type);
 }
