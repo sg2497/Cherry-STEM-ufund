@@ -55,6 +55,7 @@ public class NeedFileRepository implements NeedRepository {
         return need;
     }
 
+    @Override
     public List<Need> findAll() {
         return needs.values().stream().toList();
     }
