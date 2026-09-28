@@ -1,8 +1,11 @@
 package com.ufund.api.ufundapi.controller;
 
-import com.ufund.api.ufundapi.entity.Need;
-import com.ufund.api.ufundapi.service.NeedService;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,11 +14,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.http.HttpStatus;
 
-import java.util.Optional;
-
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+import com.ufund.api.ufundapi.entity.Need;
+import com.ufund.api.ufundapi.service.NeedService;
 
 
 @RestController
@@ -47,6 +48,23 @@ public class NeedController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(need.get());
+    }
+
+    /**
+     * Retrieves needs provdided in the list
+     * 
+     * @param names | Names of the needs to be retrieved
+     * @return | The retireved queried needs:
+     * A ResponseEntity with HTTP status of OK if the any needs were retrieved
+     * A ResponseEntity with HTTP status of NOT_FOUND if the no need is returned
+     */
+    @GetMapping(value = "/search/{names}", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Optional<Need>>> search(@PathVariable List<String> names) {
+        List<Optional<Need>> needs = needService.search(names);
+        if (needs.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.emptyList());
+        }
+        return ResponseEntity.ok(needs);
     }
 
     /**
