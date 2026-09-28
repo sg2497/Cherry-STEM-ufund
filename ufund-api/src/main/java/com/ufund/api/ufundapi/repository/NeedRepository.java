@@ -20,6 +20,7 @@ public interface NeedRepository {
      * @param quantity | New quantity of need
      * @return | The updated need
      */
+<<<<<<< HEAD
     Need update(String name, double cost, Long quantity);
 
     /**
@@ -28,4 +29,7 @@ public interface NeedRepository {
      * @param name | Name of the need to be deleted
      */
     void delete(String name);
+=======
+    Need update(String name, double cost, Long quantity, String type);
+>>>>>>> 5a4336604ae3662205efb7be1db66bf541f346a5
 }

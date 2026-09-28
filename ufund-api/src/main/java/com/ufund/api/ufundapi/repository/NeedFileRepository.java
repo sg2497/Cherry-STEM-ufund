@@ -44,7 +44,7 @@ public class NeedFileRepository implements NeedRepository {
     }
     
     @Override
-    public Need update(String name, double cost, Long quantity) {
+    public Need update(String name, double cost, Long quantity, String type) {
         // Find need using it's name
         Need need = needs.get(name);
         
@@ -52,6 +52,7 @@ public class NeedFileRepository implements NeedRepository {
         need.setName(name);
         need.setCost(cost);
         need.setQuantity(quantity);
+        need.setType(type);
         return need;
     }
 

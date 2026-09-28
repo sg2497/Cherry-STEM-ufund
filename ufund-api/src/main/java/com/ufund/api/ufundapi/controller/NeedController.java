@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
@@ -57,14 +58,14 @@ public class NeedController {
      * A ResponseEntity with HTTP status of BAD_REQUEST if there is no name and there is no updated need
      * A ResponseEntity with HTTP status of NOT_FOUND if not found and there couldn't be an updated need
      */
-    @PutMapping(value = "/{name}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<Need> update(Need need){
+    @PutMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<Need> update(@RequestBody Need need){
         // Check need is valid before before updating
         if(need.getName() == null || need.getName().isEmpty()){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         // Update need using name cost and quantity
-        Optional <Need> updatedNeed = needService.update(need.getName(), need.getCost(), need.getQuantity());
+        Optional <Need> updatedNeed = needService.update(need.getName(), need.getCost(), need.getQuantity(), need.getType());
         if(updatedNeed.isPresent()){
             return ResponseEntity.status(HttpStatus.OK).body(updatedNeed.get());
         }
