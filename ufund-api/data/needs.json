@@ -1,6 +1,4 @@
-<<<<<<< HEAD
-[{"name":"test","cost":1.5,"quantity":100}]
-=======
+
 [
     {
         "name": "test",
@@ -9,7 +7,3 @@
         "type": "test type"
     }
 ]
-<<<<<<< HEAD
->>>>>>> e8b244bd8bb68bd7476c5ec1831e2957396a6522
-=======
->>>>>>> 6c7c663e7803d6f89c824631d15ee80caa33d517
