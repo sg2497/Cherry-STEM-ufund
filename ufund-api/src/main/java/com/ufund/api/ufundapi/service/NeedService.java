@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
@@ -14,6 +15,7 @@ import com.ufund.api.ufundapi.repository.NeedRepository;
  * 
  * NeedService
  */
+@Service
 public class NeedService {
     private final Object lock = new Object();
     private final NeedRepository needRepository;
@@ -80,7 +82,7 @@ public class NeedService {
      * @param quantity | new quantity of need
      * @return | optional containing updated Need if Need was found, or empty if not found
      */
-    public Optional<Need> update(String name, double cost, int quantity) {
+    public Optional<Need> update(String name, double cost, Long quantity) {
         synchronized (lock){
             // Search repository for need with a given name
             Optional<Need> found = needRepository.findByName(name);

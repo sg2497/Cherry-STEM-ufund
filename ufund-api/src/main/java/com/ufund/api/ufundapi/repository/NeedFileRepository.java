@@ -1,23 +1,50 @@
 package com.ufund.api.ufundapi.repository;
 
+import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
 
 import com.ufund.api.ufundapi.entity.Need;
 
+import tools.jackson.databind.ObjectMapper;
+
+@Repository
 public class NeedFileRepository implements NeedRepository {
 
     private Map<String, Need> needs;
+
+    private final ObjectMapper objectMapper;
+
+    private final Path path;
+
+    public NeedFileRepository(@Value("${needs.file}") String filename, ObjectMapper objectMapper){
+        this.path = Path.of(filename);
+        this.objectMapper=objectMapper;
+        this.needs = load();
+    }
+
+    private Map<String, Need> load(){
+        List<Need> list = objectMapper.readerForListOf(Need.class).readValue(path);
+        return list.stream().collect(Collectors.toMap(n -> n.getName(), n -> n));
+    }
+
+    private void save(){
+        objectMapper.writeValue(path, needs.values());
+    }
 
     /**
      * {@inheritDoc}
      */
     @Override
     public Optional<Need> findByName(String name) {
-        return Optional.ofNullable(needs.get(name));
+        return needs.values().stream().filter(n -> n.getName().equalsIgnoreCase(name)).findFirst();
     }
     
     @Override
-    public Need update(String name, double cost, int quantity) {
+    public Need update(String name, double cost, Long quantity) {
         // Find need using it's name
         Need need = needs.get(name);
         
