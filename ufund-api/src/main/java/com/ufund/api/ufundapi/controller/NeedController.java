@@ -75,8 +75,14 @@ public class NeedController {
     }
 
 
+    /**
+     * Retrieves a list of all needs
+     * @return A complete list of all the needs and/or: 
+     * A ResponseEntity with HTTP status of OK if the needs were successfully retrieved
+     * A ResponseEntity with HTTP status of OK if there are no needs in the repository 
+     */
     @GetMapping(produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Need>> list(@RequestParam(required = false) String name) {
+    public ResponseEntity<List<Need>> list() {
         List<Need> needs = needService.getAllNeeds();
         return ResponseEntity.ok(needs);
     }
