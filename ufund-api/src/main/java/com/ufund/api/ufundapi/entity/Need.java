@@ -20,6 +20,9 @@ public class Need {
 
     @JsonProperty("quantity")
     private Long quantity;
+
+    @JsonProperty("type")
+    private String type;
     
     /**
      * Creates a need with the given name, cost, and quantity
@@ -28,10 +31,11 @@ public class Need {
      * @param cost The cost of the need
      * @param quantity The amount of the need
      */
-    public Need(String name, double cost, Long quantity){
+    public Need(String name, double cost, Long quantity, String type){
         this.name=name;
         this.cost=cost;
         this.quantity=quantity;
+        this.type=type;
     }
 
 
@@ -85,6 +89,14 @@ public class Need {
     public void setQuantity(Long quantity){
         this.quantity=quantity;
     }
+
+    public String getType(){
+        return this.type;
+    }
+    public void setType(String type){
+        this.type=type;
+    }
+
 
     /**
      * {@inheritDoc}
