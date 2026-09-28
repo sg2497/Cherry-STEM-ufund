@@ -13,10 +13,11 @@ import org.springframework.http.HttpStatus;
 
 import java.util.Optional;
 
-import java.util.List;
-
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
+
+@RestController
+@RequestMapping("/needs")
 public class NeedController {
     private final NeedService needService; // Used to operate on Needs
 
@@ -69,18 +70,5 @@ public class NeedController {
         else{
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-    }
-
-
-    /**
-     * Retrieves all Needs, if there aren't any then it should return an empty list 
-     * @return needs | list of all needs and/or:
-     * A ResponseEntity with HTTP status of OK if the needs were successfully retrieved
-     * 
-     */
-    public ResponseEntity<List<Need>> getAllNeeds() {
-        List<Need> needs = needService.getAllNeeds();
-        return ResponseEntity.ok(needs);
-        
     }
 }
