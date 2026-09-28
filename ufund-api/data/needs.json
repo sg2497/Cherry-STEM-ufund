@@ -1,1 +1,11 @@
+<<<<<<< HEAD
 [{"name":"test","cost":1.5,"quantity":100}]
+=======
+[
+    {
+        "name": "test",
+        "cost": 1.5,
+        "quantity": 100
+    }
+]
+>>>>>>> e8b244bd8bb68bd7476c5ec1831e2957396a6522
