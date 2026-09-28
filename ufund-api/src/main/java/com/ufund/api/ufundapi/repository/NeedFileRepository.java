@@ -40,7 +40,7 @@ public class NeedFileRepository implements NeedRepository {
      */
     @Override
     public Optional<Need> findByName(String name) {
-        return Optional.ofNullable(needs.get(name));
+        return needs.values().stream().filter(n -> n.getName().equalsIgnoreCase(name)).findFirst();
     }
     
     @Override
