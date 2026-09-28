@@ -20,5 +20,5 @@ public interface NeedRepository {
      * @param quantity | New quantity of need
      * @return | The updated need
      */
-    Need update(String name, double cost, Long quantity);
+    Need update(String name, double cost, Long quantity, String type);
 }

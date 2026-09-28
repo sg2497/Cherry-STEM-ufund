@@ -54,7 +54,7 @@ public class NeedService {
      * @param quantity | new quantity of need
      * @return | optional containing updated Need if Need was found, or empty if not found
      */
-    public Optional<Need> update(String name, double cost, Long quantity) {
+    public Optional<Need> update(String name, double cost, Long quantity, String type) {
         synchronized (lock){
             // Search repository for need with a given name
             Optional<Need> found = needRepository.findByName(name);
@@ -66,7 +66,7 @@ public class NeedService {
             }
 
             // Update need in repository and return updated need
-            return Optional.of(needRepository.update(name, cost, quantity));
+            return Optional.of(needRepository.update(name, cost, quantity, type));
         }
 
     }
