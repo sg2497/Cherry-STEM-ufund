@@ -24,4 +24,5 @@ public interface NeedRepository {
      */
     Need update(String name, double cost, Long quantity);
 
+    List<Need> findAll();
 }
