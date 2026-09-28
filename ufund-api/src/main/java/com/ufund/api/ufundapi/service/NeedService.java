@@ -78,12 +78,14 @@ public class NeedService {
      * @return | True if need was found and deleted
      */
     public boolean delete(String name){
-        if (needRepository.findByName(name).isEmpty()){
-            return false;
-        }
+        synchronized (lock){
+            if (needRepository.findByName(name).isEmpty()){
+                return false;
+            }
 
-        needRepository.delete(name);
-        return true;
+            needRepository.delete(name);
+            return true;
+        }
     }
 
 }

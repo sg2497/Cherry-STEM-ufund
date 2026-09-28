@@ -4,6 +4,7 @@ import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -79,7 +80,8 @@ public class NeedController {
      * @return | ResponseEntity with HTTP status of OK if deleted successfully
      * ResponseEntity with HTTP status of NOT_FOUND if not found
      */
-    public ResponseEntity<Void> delete(String name){
+    @DeleteMapping("/{name}")
+    public ResponseEntity<Void> delete(@PathVariable String name){
         if (needService.delete(name)){
             return ResponseEntity.status(HttpStatus.OK).build();
         }
