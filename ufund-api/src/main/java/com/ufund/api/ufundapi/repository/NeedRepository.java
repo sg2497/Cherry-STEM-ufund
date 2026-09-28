@@ -22,12 +22,6 @@ public interface NeedRepository {
      * @param quantity | New quantity of need
      * @return | The updated need
      */
-    Need update(String name, double cost, int quantity);
+    Need update(String name, double cost, Long quantity);
 
-
-    /**
-     * Retrieves a list of all the needs 
-     * @return needs | list of all needs 
-     */
-    List<Need> findAll();
 }
