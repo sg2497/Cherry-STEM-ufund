@@ -49,7 +49,7 @@ public class NeedController {
     }
 
     /**
-     * Retrieves a Needs provdided in the list
+     * Retrieves needs provdided in the list
      * 
      * @param names | Names of the needs to be retrieved
      * @return | The retireved queried needs:
