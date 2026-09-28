@@ -4,5 +4,17 @@
         "cost": 1.5,
         "quantity": 100,
         "type": "test type"
+    },
+    {
+        "name": "test2",
+        "cost": 1.0,
+        "quantity": 150,
+        "type": "test type"
+    },
+    {
+        "name": "test3",
+        "cost": 4.0,
+        "quantity": 750,
+        "type": "test type"
     }
 ]

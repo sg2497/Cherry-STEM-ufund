@@ -56,7 +56,8 @@ public class NeedController {
      * A ResponseEntity with HTTP status of OK if the any needs were retrieved
      * A ResponseEntity with HTTP status of NOT_FOUND if the no need is returned
      */
-    public ResponseEntity<List<Optional<Need>>> search(List<String> names) {
+    @GetMapping(value = "/search/{names}", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Optional<Need>>> search(@PathVariable List<String> names) {
         List<Optional<Need>> needs = needService.search(names);
         if (needs.isEmpty()){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.emptyList());
