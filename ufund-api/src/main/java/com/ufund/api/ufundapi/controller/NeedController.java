@@ -111,6 +111,7 @@ public class NeedController {
         }
 
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
 
     /**
      * Retrieves a list of all needs
