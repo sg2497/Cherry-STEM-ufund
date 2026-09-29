@@ -2,6 +2,8 @@ package com.ufund.api.ufundapi.repository;
 
 import java.util.Optional;
 
+import java.util.List;
+
 import com.ufund.api.ufundapi.entity.Need;
 
 public interface NeedRepository {
@@ -28,4 +30,6 @@ public interface NeedRepository {
      * @return | The updated need
      */
     Need update(String name, double cost, Long quantity, String type);
+
+    List<Need> findAll();
 }

@@ -67,4 +67,9 @@ public class NeedFileRepository implements NeedRepository {
         needs.remove(name);
         save();
     }
+    @Override
+    public List<Need> findAll() {
+        return needs.values().stream().toList();
+    }
+
 }

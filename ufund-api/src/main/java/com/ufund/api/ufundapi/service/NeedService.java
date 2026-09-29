@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
 
+import java.util.List;
+
 /**
  * 
  * NeedService
@@ -116,4 +118,17 @@ public class NeedService {
         }
     }
 
+
+    /**
+     * Return all needs in the repository
+     * @return needs | list of all needs in the repository
+     */
+    public List<Need> getAllNeeds() {
+        List<Need> needs;
+        synchronized (lock) {
+            needs = needRepository.findAll();
+        }
+        logger.info("Needs retrieved: {}", needs.size());
+        return needs;
+    }
 }

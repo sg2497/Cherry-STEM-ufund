@@ -13,10 +13,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
+import java.util.List;
+import java.util.Optional;
+
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 
 @RestController
@@ -106,5 +111,16 @@ public class NeedController {
         }
 
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+
+    /**
+     * Retrieves a list of all needs
+     * @return A complete list of all the needs and/or: 
+     * A ResponseEntity with HTTP status of OK if the needs were successfully retrieved
+     * A ResponseEntity with HTTP status of OK if there are no needs in the repository 
+     */
+    @GetMapping(produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Need>> list() {
+        List<Need> needs = needService.getAllNeeds();
+        return ResponseEntity.ok(needs);
     }
 }
