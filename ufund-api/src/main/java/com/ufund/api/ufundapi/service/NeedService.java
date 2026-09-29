@@ -131,4 +131,24 @@ public class NeedService {
         logger.info("Needs retrieved: {}", needs.size());
         return needs;
     }
+
+    /**
+     * Creates and saves a new need if the name doesn't already exist
+     * @param name | name of the new need
+     * @param cost | cost of the new need
+     * @param quantity | quantity of the new need
+     * @param type | type of the new need
+     * @return
+     */
+    public Optional<Need> create(String name, double cost, Long quantity, String type) {
+        synchronized (lock){
+            if (needRepository.findByName(name).isPresent()) {
+                logger.warn("Need already exists: {}", name);
+                return Optional.empty();
+            }
+            Need createdNeed = needRepository.create(name, cost, quantity, type);
+            logger.info("Need created: {}", name);
+            return Optional.of(createdNeed);
+        }
+    }
 }

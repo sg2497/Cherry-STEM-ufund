@@ -72,4 +72,15 @@ public class NeedFileRepository implements NeedRepository {
         return needs.values().stream().toList();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Need create(String name, double cost, Long quantity, String type) {
+        Need need = new Need(name, cost, quantity, type);
+        needs.put(name, need);
+        save();    // write the updated need to the needs.json file
+        return need;
+    }
+
 }

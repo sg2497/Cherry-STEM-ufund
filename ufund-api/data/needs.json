@@ -1,8 +1,1 @@
-[
-    {
-        "name": "test",
-        "cost": 1.5,
-        "quantity": 100,
-        "type": "test type"
-    }
-]
+[{"name":"breadboards","cost":100.0,"quantity":25,"type":"electronic"},{"name":"test","cost":1.5,"quantity":100,"type":"test type"},{"name":"computers","cost":600.0,"quantity":5,"type":"electronic"}]

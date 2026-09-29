@@ -32,4 +32,13 @@ public interface NeedRepository {
     Need update(String name, double cost, Long quantity, String type);
 
     List<Need> findAll();
+
+        /**
+     * Creates and saves a new Need in the cupboard
+     * @param name | Name of the new need
+     * @param cost | Cost of the new need
+     * @param quantity | Quantity of the new need
+     * @return | The created and saved need
+     */
+    Need create(String name, double cost, Long quantity, String type);
 }
