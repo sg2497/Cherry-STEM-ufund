@@ -70,6 +70,8 @@ public class NeedFileRepository implements NeedRepository {
         need.setCost(cost);
         need.setQuantity(quantity);
         need.setType(type);
+
+        save();
         return need;
     }
 
