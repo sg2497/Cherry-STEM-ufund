@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import java.util.List;
@@ -13,6 +14,16 @@ public interface NeedRepository {
      * @return | An optional containing the need if a need is found, or an empty optional if not
      */
     Optional<Need> findByName(String name);
+
+    /**
+     * Finds all {@linkplain Hero heroes} whose name contains the given text
+     * 
+     * @param text A text to match against
+     * 
+     * @return A list of {@link Hero heroes} whose names contains the given text, may be empty
+
+     */
+    List<Need> findByNameContaining(String text);
 
     /**
      * Deletes need with the provided name

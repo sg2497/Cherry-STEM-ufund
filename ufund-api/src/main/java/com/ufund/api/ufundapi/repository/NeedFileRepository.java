@@ -1,7 +1,9 @@
 package com.ufund.api.ufundapi.repository;
 
 import java.nio.file.Path;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -35,6 +37,7 @@ public class NeedFileRepository implements NeedRepository {
         objectMapper.writeValue(path, needs.values());
     }
 
+
     /**
      * {@inheritDoc}
      */
@@ -43,6 +46,17 @@ public class NeedFileRepository implements NeedRepository {
         return needs.values().stream().filter(n -> n.getName().equalsIgnoreCase(name)).findFirst();
     }
     
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Need> findByNameContaining(String text) {
+        return needs.values().stream()
+                .filter(h -> h.getName().toLowerCase().contains(text.toLowerCase()))
+                .toList();
+    }
+
     /**   
      *  {@inheritDoc}
      */

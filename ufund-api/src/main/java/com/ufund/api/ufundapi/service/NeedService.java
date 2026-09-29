@@ -1,6 +1,5 @@
 package com.ufund.api.ufundapi.service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -57,18 +56,9 @@ public class NeedService {
      * @param names | Names of the needs being retireved
      * @return | list of optionals containing the need retireved, empty list if needs not found
      */
-    public List<Optional<Need>> search(List<String> names){
+    public List<Need> search(String text){
         synchronized (lock){
-            List<Optional<Need>> needList = new ArrayList<Optional<Need>>();
-            for (String name : names){
-                Optional<Need> need = needRepository.findByName(name);
-                if (need.isEmpty()){
-                    logger.warn("Need not found: {}", name);
-                } else {
-                    needList.add(need);
-                    logger.info("Need found: {}", name);
-                }
-            }
+            List<Need> needList = needRepository.findByNameContaining(text);
             return needList;
         }
     }
