@@ -88,7 +88,7 @@ Both the Application and Data tiers are implemented using Java and the Spring Fr
 
 This section describes the web interface and flow; this is how the user views and interacts with the web application.
 >_For the reference below, provide an initial draft image/sketch of possible layout of a mayor page of your User Interface and a brief description of the elements it contains **[Sprint 1]**_
-
+> The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
 ![Replace with your First concept of a layout for a mayor page in the User Interface](draft-layout-ui.png)
 
 ### 
@@ -121,13 +121,14 @@ This section describes the web interface and flow; this is how the user views an
 > 
 #### API Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
->
+>   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 > 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
+> Note: The NeedService is not part of the API layer, but acts as the connection to the next layer
 > 
-![Replace with your API Layer class diagram 1, etc.](api-layer-placeholder.png)
+![Replace with your API Layer class diagram 1, etc.](api-layer.png)
 
 #### Business Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
@@ -157,7 +158,14 @@ This section describes the web interface and flow; this is how the user views an
 ## OO Design Principles
 
 > _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
-
+> Single Responsibility: NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
+> Open/Closed: NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
+> Low Coupling: NeedService depends on NeedRepository instead of directly using the NeedFileRepository
+> Information Expert: NeedFileRepository has the information that you would need to find and update needs that are stored in the data
+> Dependency Inversion/Injection: NeedService has a NeedRepository received through the constructor instead of creating it itself
+> Controller: NeedController receives HTTP requests and handles what the appropriate HTTP response is
+> Pure fabrication: NeedService has the business logic that would not belong in Need or the repository
+> Law of demeter: NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
@@ -192,3 +200,6 @@ This section describes the web interface and flow; this is how the user views an
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
+> 2026/09/20: Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
+> 2026/09/24: Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
+> 2026/09/29: Sprint 1: Sprint 1 completed

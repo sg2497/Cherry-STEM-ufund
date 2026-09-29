@@ -89,6 +89,9 @@ public class NeedController {
         if(need.getName() == null || need.getName().isEmpty()){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
+        if(need.getCost() <= 0 || need.getQuantity() <= 0){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
         // Update need using name cost and quantity
         Optional <Need> updatedNeed = needService.update(need.getName(), need.getCost(), need.getQuantity(), need.getType());
         if(updatedNeed.isPresent()){
