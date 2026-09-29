@@ -118,7 +118,7 @@ public class NeedService {
         synchronized (lock) {
             needs = needRepository.findAll();
         }
-        logger.info("Needs retrieved: {}", needs.size());
+        logger.info("Needs retrieved: {}", needs);
         return needs;
     }
 
