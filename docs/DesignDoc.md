@@ -148,7 +148,7 @@ This section describes the web interface and flow; this is how the user views an
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 > 
-![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer-placeholder.png)
+![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer.png)
 
 ### Data Tier
 > _**[Sprint 1, 4]** Provide a summary of this tier of your architecture. This
