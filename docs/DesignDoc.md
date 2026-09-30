@@ -9,9 +9,9 @@ geometry: margin=1in
 > and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
 
 ## Team Information
-* Team name: TEAMNAME
+* Team name: CherrySTEM
 * Team members
-  * MEMBER1
+  * NATHAN
   * MEMBER2
   * MEMBER3
   * MEMBER4
@@ -54,7 +54,7 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![Domain Model](domain-model-placeholder.png)
+![Domain Model](domain-model.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
@@ -154,7 +154,7 @@ This section describes the web interface and flow; this is how the user views an
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 > 
-![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer-placeholder.png)
+![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer.png)
 
 ### Data Tier
 > _**[Sprint 1, 4]** Provide a summary of this tier of your architecture. This
