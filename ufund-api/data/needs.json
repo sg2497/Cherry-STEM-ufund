@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 []
+=======
+[{"name":"breadboards","cost":3.0,"quantity":25,"type":"electronic"},{"name":"composition_books","cost":4.0,"quantity":25,"type":"misc"},{"name":"computers","cost":600.0,"quantity":5,"type":"electronic"}]
+>>>>>>> 75ba8e047033e382dfd90569c26ed6bd62bf0684
