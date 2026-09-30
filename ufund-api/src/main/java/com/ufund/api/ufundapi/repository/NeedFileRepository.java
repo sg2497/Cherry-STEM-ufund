@@ -94,6 +94,7 @@ public class NeedFileRepository implements NeedRepository {
     @Override
     public Need create(String name, double cost, Long quantity, String type) {
         Need need = new Need(name, cost, quantity, type);
+        need.setId();
         needs.put(name, need);
         save();    // write the updated need to the needs.json file
         return need;

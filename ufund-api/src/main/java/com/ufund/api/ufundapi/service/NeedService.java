@@ -10,8 +10,6 @@ import org.springframework.stereotype.Service;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
 
-import java.util.List;
-
 /**
  * 
  * NeedService
