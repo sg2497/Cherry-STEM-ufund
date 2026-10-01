@@ -11,6 +11,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
  * Logs all HTTP requests and HTTP codes of corresponding responses.
  *
  * @author SWEN Faculty
+ * @author Cameron Mock
  */
 @Component
 public class LogInterceptor implements HandlerInterceptor {

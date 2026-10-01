@@ -33,7 +33,6 @@ public class NeedController {
 
     /**
      * Constructs NeedController with provided paramaters
-     * 
      * @param needService | service used to find and update needs
      */
     public NeedController(NeedService needService){
@@ -130,6 +129,15 @@ public class NeedController {
         return ResponseEntity.ok(needs);
     }
 
+    /**
+     * Creates a new need with the provided information.
+     * @param need
+     * @return
+     * A ResponseEntity with HTTP status of CREATED if the need was successfully created
+     * A ResponseEntity with HTTP status of BAD_REQUEST if the provided information is invalid
+     * A ResponseEntity with HTTP status of CONFLICT if a need with the same name already exists
+     * A ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR if an unexpected error occurs
+     */
     @PostMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> create(@RequestBody Need need){
     try {
