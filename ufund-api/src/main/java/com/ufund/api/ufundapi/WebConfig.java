@@ -6,15 +6,18 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.ufund.api.ufundapi.interceptor.LogInterceptor;
+import com.ufund.api.ufundapi.interceptor.UserInterceptor;
 
 @Configuration
 @EnableWebMvc
 public class WebConfig implements WebMvcConfigurer {
 
     private final LogInterceptor logInterceptor;
+    private final UserInterceptor userInterceptor;
 
-    public WebConfig(LogInterceptor logInterceptor){
+    public WebConfig(LogInterceptor logInterceptor, UserInterceptor userInterceptor){
         this.logInterceptor=logInterceptor;
+        this.userInterceptor=userInterceptor;
     }
 
     @Override
@@ -26,5 +29,6 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry){
         registry.addInterceptor(logInterceptor);
+        registry.addInterceptor(userInterceptor).addPathPatterns("/**").excludePathPatterns("/user/login", "/error");
     }
 }

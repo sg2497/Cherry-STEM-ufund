@@ -33,7 +33,7 @@ public class NeedFileRepository implements NeedRepository {
         return list.stream().collect(Collectors.toMap(n -> n.getName(), n -> n));
     }
 
-    private void save(){
+    private void writeToFile(){
         objectMapper.writeValue(path, needs.values());
     }
 
@@ -43,7 +43,7 @@ public class NeedFileRepository implements NeedRepository {
      */
     @Override
     public Optional<Need> findByName(String name) {
-        return needs.values().stream().filter(n -> n.getName().equalsIgnoreCase(name)).findFirst();
+        return Optional.ofNullable(needs.get(name.toLowerCase()));
     }
     
 
@@ -61,18 +61,10 @@ public class NeedFileRepository implements NeedRepository {
      *  {@inheritDoc}
      */
     @Override
-    public Need update(String name, double cost, Long quantity, String type) {
-        // Find need using it's name
-        Need need = needs.get(name);
-        
-        // Update need with information in parameters
-        need.setName(name);
-        need.setCost(cost);
-        need.setQuantity(quantity);
-        need.setType(type);
-
-        save();
-        return need;
+    public Need save(Need need) {
+        Need updated = needs.put(need.getName(), need);
+        writeToFile();
+        return updated;
     }
 
     /**
@@ -81,23 +73,15 @@ public class NeedFileRepository implements NeedRepository {
     @Override
     public void delete(String name){
         needs.remove(name);
-        save();
-    }
-    @Override
-    public List<Need> findAll() {
-        return needs.values().stream().toList();
+        writeToFile();
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Need create(String name, double cost, Long quantity, String type) {
-        Need need = new Need(name, cost, quantity, type);
-        need.setId();
-        needs.put(name, need);
-        save();    // write the updated need to the needs.json file
-        return need;
+    public List<Need> findAll() {
+        return needs.values().stream().toList();
     }
 
 }

@@ -84,7 +84,7 @@ public class NeedService {
             }
 
             // Update need in repository and return updated need
-            return Optional.of(needRepository.update(name, cost, quantity, type));
+            return Optional.of(needRepository.save(found.get()));
         }
 
     }
@@ -134,7 +134,7 @@ public class NeedService {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
-            Need createdNeed = needRepository.create(name, cost, quantity, type);
+            Need createdNeed = needRepository.save(new Need(name, cost, quantity, type));
             logger.info("Need created: {}", name);
             return Optional.of(createdNeed);
         }
