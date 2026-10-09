@@ -1,0 +1,14 @@
+.Page {
+    display: flex;
+    flex-direction: column;
+}
+
+#header {
+    display: flex;
+    flex-direction: row;
+    background-color: rgb(173, 201, 173);
+}
+
+#logoImg{
+    width: 70vw;
+}
