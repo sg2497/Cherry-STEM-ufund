@@ -1,0 +1,13 @@
+<div id="userPage">
+    <div id="needsCupboard">
+        <h3>Needs Cupboard</h3>
+        <div id="needs">
+            @for (need of needs(); track need.id){
+                <a [routerLink] = "['/needs',need.name]">{{need.id}} {{need.name}}</a>
+            }
+        </div>
+    </div>
+    <div id="userTools">
+    
+    </div>
+</div>
