@@ -1,6 +1,4 @@
 <div id="signInBox">
     <h2 id="signInTitle">Sign In</h2>
-    <div class="BoxInfo">
-        <p id="signInQuery"><input type="search" placeholder="Username" id = "UsernameBox" (keydown.enter)="onInput($event)" /></p>
-    </div>
+    <app-sign-in-box (userInput)="signIn($event)"></app-sign-in-box>
 </div>
