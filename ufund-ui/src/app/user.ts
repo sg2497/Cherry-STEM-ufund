@@ -1,3 +1,4 @@
-export interface AuthResponse {
+export interface User {
+    username:string;
     token:string;
 }
