@@ -30,7 +30,7 @@ public class NeedFileRepository implements NeedRepository {
 
     private Map<String, Need> load(){
         List<Need> list = objectMapper.readerForListOf(Need.class).readValue(path);
-        return list.stream().collect(Collectors.toMap(n -> n.getName(), n -> n));
+        return list.stream().collect(Collectors.toMap(n -> n.getName().toLowerCase(), n -> n));
     }
 
     private void writeToFile(){
@@ -62,17 +62,17 @@ public class NeedFileRepository implements NeedRepository {
      */
     @Override
     public Need save(Need need) {
-        Need updated = needs.put(need.getName(), need);
+        needs.put(need.getName().toLowerCase(), need);
         writeToFile();
-        return updated;
+        return need;
     }
-
+ 
     /**
      * {@inheritDoc}
      */
     @Override
     public void delete(String name){
-        needs.remove(name);
+        needs.remove(name.toLowerCase());
         writeToFile();
     }
 

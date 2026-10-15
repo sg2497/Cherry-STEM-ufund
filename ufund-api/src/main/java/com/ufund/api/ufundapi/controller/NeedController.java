@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.ufund.api.ufundapi.entity.Role;
+import com.ufund.api.ufundapi.interceptor.RoleRequired;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
@@ -82,6 +84,7 @@ public class NeedController {
      * A ResponseEntity with HTTP status of BAD_REQUEST if there is no name and there is no updated need
      * A ResponseEntity with HTTP status of NOT_FOUND if not found and there couldn't be an updated need
      */
+    @RoleRequired(Role.MANAGER)
     @PutMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> update(@RequestBody Need need){
         // Check need is valid before before updating
@@ -108,6 +111,7 @@ public class NeedController {
      * @return | ResponseEntity with HTTP status of OK if deleted successfully
      * ResponseEntity with HTTP status of NOT_FOUND if not found
      */
+    @RoleRequired(Role.MANAGER)
     @DeleteMapping("/{name}")
     public ResponseEntity<Void> delete(@PathVariable String name){
         if (needService.delete(name)){
@@ -138,6 +142,7 @@ public class NeedController {
      * A ResponseEntity with HTTP status of CONFLICT if a need with the same name already exists
      * A ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR if an unexpected error occurs
      */
+    @RoleRequired(Role.MANAGER)
     @PostMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> create(@RequestBody Need need){
     try {

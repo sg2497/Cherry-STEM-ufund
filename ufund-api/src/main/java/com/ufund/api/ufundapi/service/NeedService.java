@@ -83,8 +83,14 @@ public class NeedService {
                 return Optional.empty();
             }
 
+            // If need found, update its cost, quantity, and type
+            Need need = found.get();
+            need.setCost(cost);
+            need.setQuantity(quantity);
+            need.setType(type);
+
             // Update need in repository and return updated need
-            return Optional.of(needRepository.save(found.get()));
+            return Optional.of(needRepository.save(need));
         }
 
     }
@@ -134,7 +140,9 @@ public class NeedService {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
-            Need createdNeed = needRepository.save(new Need(name, cost, quantity, type));
+            Need createdNeed = new Need(name, cost, quantity, type);
+            createdNeed.setId();
+            needRepository.save(createdNeed);
             logger.info("Need created: {}", name);
             return Optional.of(createdNeed);
         }
