@@ -16,3 +16,26 @@ Resources:
         - Used this to make the RoleRequired annotation
     - https://dev.to/antozanini/how-to-implement-custom-token-based-authentication-in-spring-boot-and-kotlin-5a3m 
         - Helped me understand creating a token authenticated system.
+
+
+CURLING (for Manager):
+    - First we need to verify that we are the manager using the following lines of curl to first create save bearer for the token that we can use on each curl line, this is the TOKEN=$
+    1. TOKEN=$(curl -s -X POST localhost:8080/users/login -H "Content-Type: application/json" -d '{"username":"admin"}' | sed -E 's/.*"token":"([^"]+)".*/\1/')
+    curl -s -w "\n%{http_code}\n" localhost:8080/users/me -H "Authorization: Bearer $TOKEN"
+        - The following statement will create a TOKEN bearer, which is basically like a variable we will use in BASH to verify the user credentials. If you get a 200 status in return then you're all good.
+        - Also the "Authorization: Bearer $TOKEN" will now be used on every curl line to input the credentials of the current user
+            - Authorization is just the HTTP header for the credentials
+            - Bearer tells the controller what kind of credential is being provided (in this cases a bearer)
+                - The bearer basically just means that whoever holds this token is allowed to have their request verified.
+            - Then $TOKEN means the actual token value that was set in the first line it's basically a variable that holds the long string that the token is
+                - The $ represents that we're getting a variable value
+
+
+    2. curl -s -w "\n%{http_code}\n" -X POST localhost:8080/needs -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"name":"chromebooks","cost":200,"quantity":25,"type":"Electronics"}'
+        - Aftweards everything should work as intended you just have to keep including the Authorization header because HTTP can't just remember who the current session is and keep applying that, you basically have to remind it each time
+    
+    3. curl -s -w "\n%{http_code}\n" -X POST localhost:8080/needs -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"name":"ipads","cost":100,"quantity":10,"type":"Electronics"}'
+        - Oh also -w "\n%{http_code}\n" is super useful in the curl request it will return the status code so you don't have to keep looking between terminal windows.
+    
+    4.
+    

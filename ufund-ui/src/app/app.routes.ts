@@ -6,13 +6,11 @@ export const routes: Routes = [
     {
         path: 'signin', 
         component: SignInPage,
-        
     },
 
     {
         path: 'user', 
-        component: UserPage,
-        
+        component: UserPage,  
     },
 
     {
