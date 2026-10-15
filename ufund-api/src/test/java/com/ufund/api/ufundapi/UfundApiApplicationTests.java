@@ -6,13 +6,13 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.repository.UserFileRepository;
@@ -21,8 +21,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectReader;
 
 
-
-@Tag("USER FILE REPO")
+@SpringBootTest
 class UfundApiApplicationTests {
 
 	UserFileRepository userFileRepository;
