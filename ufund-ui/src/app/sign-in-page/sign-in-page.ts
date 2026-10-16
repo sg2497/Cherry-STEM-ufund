@@ -14,7 +14,7 @@ import { RouterLink } from '@angular/router';
 export class SignInPage {
   private userService: UserService = inject(UserService);
 
-
+  // gets the data to sign-in-box.ts
   signIn(text: string): void{
     text = text.trim();
     this.userService.authenticate(text)

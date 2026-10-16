@@ -4,7 +4,6 @@ import {Observable, tap} from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Token } from '@angular/compiler';
 
-
 interface AuthResponse {
     token:string;
 }
@@ -16,6 +15,7 @@ export class UserService {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' })
     }
 
+    // sends the request for signing in and returns an observable *dont know how to do things with this yet*
     authenticate(text:string): Observable<AuthResponse>{
         console.log(this.http.post<AuthResponse>(`http://localhost:8080/users/login`, text));
         return this.http.post<AuthResponse>(`http://localhost:8080/users/login`, text);
