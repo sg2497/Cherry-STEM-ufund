@@ -23,7 +23,7 @@
                             <button class = button type="button">✏️</button>
                         }
                         @else {
-                            <input type="text" #amount placeholder="#">
+                            <input id = amountInput type="text" #amount placeholder="#">
                             <button (click)="addToFundingBasket(need.name, amount.value)">Add to Basket</button>
                         }
                         

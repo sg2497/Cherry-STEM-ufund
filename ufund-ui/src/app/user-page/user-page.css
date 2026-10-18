@@ -1,8 +1,13 @@
+:root{
+    --backgroundColor: rgb(240, 204, 216);
+}
+
+
 /*Classes*/
 .need{
     background-color: tomato;
     width: 12vw;
-    height: 25vh;
+    height: 20vh;
     margin-left: 2vw;
     margin-right: 1vw;
     margin-top: 2vh;
@@ -18,7 +23,7 @@
 }
 
 .needAttributes{
-    background-color: yellow;
+    /* background-color: yellow; */
     display: flex;
     flex-direction: row;
 }
@@ -30,10 +35,12 @@
 
 .needButtons{
     text-align: center;
+    display: flex;
+    flex-direction: row;
 }
 
 .button{
-    margin: 1vw;
+    margin-left: 2vw;
 }
 
 /*Ids*/
@@ -43,14 +50,14 @@
 }
 
 #needsCupboard {
-    background-color: rgb(255, 224, 248);
+    background-color: var(--backgroundColor);
     width: 60%;
     display: flex; 
     flex-direction: column;
 }
 
 #needs{
-    background-color: aquamarine;
+    background-color: var(--backgroundColor);
     flex:1;
     display: grid;
   /* Automatically wraps items into columns that are at least 150px wide */
@@ -63,6 +70,10 @@
     display: flex;
     flex-direction: column;
     width: 40%;
-    background-color: rgb(243, 221, 221);
+    background-color: var(--backgroundColor);
 }
 
+#amountInput{
+    margin: 2%;
+    width: 20%;
+}
