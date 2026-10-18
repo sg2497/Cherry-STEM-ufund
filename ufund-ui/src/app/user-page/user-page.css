@@ -1,22 +1,68 @@
 /*Classes*/
+.need{
+    background-color: tomato;
+    width: 12vw;
+    height: 25vh;
+    margin-left: 2vw;
+    margin-right: 1vw;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    border-radius: 5px;
 
+}
+
+
+/*Need Classes*/
+.needName{
+    text-align: center;
+}
+
+.needAttributes{
+    background-color: yellow;
+    display: flex;
+    flex-direction: row;
+}
+
+.attribute{
+    width: 50%;
+    text-align: center;
+}
+
+.needButtons{
+    text-align: center;
+}
+
+.button{
+    margin: 1vw;
+}
 
 /*Ids*/
 #userPage{
     display: flex;
     flex-direction: row;
-    background-color: black;
 }
 
 #needsCupboard {
     background-color: rgb(255, 224, 248);
     width: 60%;
-    display: flex;
+    display: flex; 
     flex-direction: column;
-    height: 100dvh;
 }
 
 #needs{
     background-color: aquamarine;
     flex:1;
+    display: grid;
+  /* Automatically wraps items into columns that are at least 150px wide */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 10px;
+    height: 100dvh;
 }
+
+#userTools{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    background-color: yellow;
+}
+

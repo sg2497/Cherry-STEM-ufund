@@ -1,13 +1,35 @@
 <div id="userPage">
     <div id="needsCupboard">
-        <h3>Needs Cupboard</h3>
+        <div class = "title">
+            <h3>Needs Cupboard</h3>
+        </div>
         <div id="needs">
+            <div class = need> 
+                <div class = needName>
+                    <h4>need name</h4>
+                </div>
+                <div class = needAttributes>
+                    <div class = attribute id = quantity>
+                        <p>Need: 10</p>
+                    </div>
+                    <div class = attribute id = cost>
+                        <p>Cost: 20</p>
+                    </div>
+                </div>
+                <div class = needButtons>
+                    <button class = button type="button">🗑️</button>
+                    <button class = button type="button">✏️</button>
+                </div>
+            </div>
             @for (need of needs(); track need.id){
                 <a [routerLink] = "['/needs',need.name]">{{need.id}} {{need.name}}</a>
             }
         </div>
     </div>
     <div id="userTools">
-            
+        <div class = "title">
+            <h3>User Tools</h3>
+        </div>
+        <!-- <router-outlet></router-outlet> -->
     </div>
 </div>

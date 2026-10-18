@@ -1,11 +1,11 @@
 import { Component, inject, WritableSignal, signal } from '@angular/core';
 import { Need } from '../need';
 import { CupboardService } from '../cupboard.service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, RouterOutlet],
   selector: 'app-user-page',
   styleUrl: './user-page.css',
   templateUrl: './user-page.html',

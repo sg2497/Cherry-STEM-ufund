@@ -1,0 +1,6 @@
+html, body {
+  width: 10%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ensures padding doesn't add to total width */
+}
