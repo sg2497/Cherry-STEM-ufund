@@ -27,9 +27,11 @@
         </div>
     </div>
     <div id="userTools">
-        <div class = "title">
-            <h3>User Tools</h3>
-        </div>
-        <!-- <router-outlet></router-outlet> -->
+        @if (userService.role() === 'MANAGER'){
+            <app-manager-tools></app-manager-tools>
+        }
+        @else(){
+            <app-helper-tools></app-helper-tools>
+        }
     </div>
 </div>
