@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CupboardService } from '../cupboard.service';
+
 
 @Component({
   imports: [],
@@ -6,4 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './manager-tools.css',
   templateUrl: './manager-tools.html',
 })
-export class ManagerTools {}
+export class ManagerTools {
+  private cupboardService: CupboardService = inject(CupboardService);
+
+  createNeed(name: string, cost:string, quantity:string){      
+      this.cupboardService.createNeeds(name, +cost , +quantity);
+  }
+}

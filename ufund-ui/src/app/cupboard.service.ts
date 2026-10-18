@@ -15,4 +15,9 @@ export class CupboardService {
         return this.http.get<Need[]>(`http://localhost:8080/needs`);
     }
 
+    createNeeds(name: string, cost: number, quantity: number): null{
+        console.log(name, cost, quantity);
+        return null;
+    }
+
 }

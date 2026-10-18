@@ -1,1 +1,10 @@
-<p>manager-tools works!</p>
+<div id = "managerTitle">
+    Manager Tools
+</div>
+<div>
+    <h4>Create Need</h4>
+    Name: <input type="text" #needName placeholder="Need Name">
+    Cost: <input type="text" #needCost placeholder="Cost">
+    Quantity: <input type="text" #needQuant placeholder="Quantity">
+    <button (click)="createNeed(needName.value, needCost.value, needQuant.value)">Create Need</button>
+</div>
