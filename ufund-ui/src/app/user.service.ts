@@ -1,26 +1,27 @@
-import { Service, inject, Injectable } from '@angular/core';
+import { Service, inject, Injectable, signal } from '@angular/core';
 import { SignInPage } from './sign-in-page/sign-in-page';
 import {Observable, tap} from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Token } from '@angular/compiler';
 
-interface AuthResponse {
-    token:string;
-}
-
 @Service()
 export class UserService {
-    private http: HttpClient = inject(HttpClient);
-    private httpOptions = {
-        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
-    }
+    // Inject the HttpClient for making HTTP requests
+    private http = inject(HttpClient);
 
-    // sends the request for signing in and returns an observable *dont know how to do things with this yet*
-    authenticate(text:string): Observable<AuthResponse>{
-        console.log(this.http.post<AuthResponse>(`http://localhost:8080/users/login`, text));
-        return this.http.post<AuthResponse>(`http://localhost:8080/users/login`, text);
-    }
+    // Signals to store the authentication token and user role
+    readonly token = signal<string | null>(sessionStorage.getItem('token'));
+    readonly role  = signal<'MANAGER' | 'HELPER' | null>(sessionStorage.getItem('role') as any);
 
-
-    
+    // Login method takes in a username and returns an observable that emits the authentication response
+    login(username: string) {
+    return this.http.post<{ token: string; username: string; role: 'MANAGER' | 'HELPER' }>(
+      'http://localhost:8080/users/login', { username })
+      // On tap the signal values are updated and stored in the sessionStorage
+      .pipe(tap(res => {
+      this.token.set(res.token); this.role.set(res.role);
+      sessionStorage.setItem('token', res.token);
+      sessionStorage.setItem('role', res.role);
+    }));
+  }
 }

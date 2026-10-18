@@ -12,7 +12,7 @@ export class CupboardService {
     }
 
     getNeeds(): Observable<Need[]> {
-        return this.http.get<Need[]>(`http://localhost:4200/needs`);
+        return this.http.get<Need[]>(`http://localhost:8080/needs`);
     }
 
 }

@@ -2,7 +2,7 @@ import { Component, inject,output } from '@angular/core';
 import {debounceTime, distinctUntilChanged, Subject} from 'rxjs';
 import { SignInBox } from '../sign-in-box/sign-in-box';
 import { UserService } from '../user.service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 
 @Component({
@@ -14,10 +14,17 @@ import { RouterLink } from '@angular/router';
 export class SignInPage {
   private userService: UserService = inject(UserService);
 
-  // gets the data to sign-in-box.ts
-  signIn(text: string): void{
-    text = text.trim();
-    this.userService.authenticate(text)
-  }
+  private router = inject(Router);
+
+  // Method to handle sign-in action
+  signIn(username: string) {
+    username = username.trim();
+    if (!username) return;
+    // Login with the given usrname in the UserSevice.ts
+    this.userService.login(username).subscribe({
+      next: () => this.router.navigate(['/user']),
+      error: () => { /* failed login idk what to put here yet */ }
+  });
+}
 
 }
