@@ -24,8 +24,7 @@ export class SignInPage {
     // Login with the given usrname in the UserSevice.ts
     this.userService.login(username).subscribe({
       next: () => this.router.navigate(['/user']),
-      error: (err) => { console.error('Error signing in', err);
-        alert('You must insert a username to sign in');}
+      error: (err) => { /* Handle error */ }
   });
 }
 

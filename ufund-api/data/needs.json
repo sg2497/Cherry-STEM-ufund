@@ -1,1 +1,13 @@
-[]
+[{
+  "id": 1,
+  "name": "Need 1",
+  "quantity": 10,
+  "cost": 20
+},
+{
+  "id": 2,
+  "name": "Need 2",
+  "quantity": 5,
+  "cost": 15
+}
+]
