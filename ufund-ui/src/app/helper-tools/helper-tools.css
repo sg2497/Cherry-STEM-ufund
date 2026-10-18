@@ -44,3 +44,19 @@
     margin: 1vh;
     width: 40%;
 }
+ 
+#amount{
+    display:flex;
+    flex-direction: row;
+    width: 35%;
+}
+
+#amountButtons{
+    margin: 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+.amountButton{
+    height: 40%;
+}

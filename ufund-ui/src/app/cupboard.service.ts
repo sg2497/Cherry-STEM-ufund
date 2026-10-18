@@ -20,4 +20,12 @@ export class CupboardService {
         return null;
     }
 
+    deleteNeed(needId: number): Observable<void> {
+        return this.http.delete<void>(`http://localhost:8080/needs/${needId}`, this.httpOptions);
+    }
+    
+    updateNeed(need: Need): Observable<void> {
+        return this.http.put<void>(`http://localhost:8080/needs/${need.id}`, need, this.httpOptions);
+    }
+
 }
