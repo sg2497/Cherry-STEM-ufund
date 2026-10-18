@@ -3,6 +3,10 @@
     flex-direction: column;
 }
 
+* {
+  color: rgb(32, 0, 2);
+}
+
 #header {
     display: flex;
     flex-direction: row;
