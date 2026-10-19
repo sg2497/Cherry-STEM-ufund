@@ -28,4 +28,8 @@ export class CupboardService {
         return this.http.put<void>(`http://localhost:8080/needs/${need.id}`, need, this.httpOptions);
     }
 
+    searchNeeds(includes: string): Observable<Need[]> {
+        return this.http.get<Need[]>(`http://localhost:8080/needs/${includes}`, this.httpOptions);
+    }
+
 }

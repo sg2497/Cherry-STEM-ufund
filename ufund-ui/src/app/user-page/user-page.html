@@ -3,6 +3,7 @@
         <div class = "title">
             <h3>Needs Cupboard</h3>
         </div>
+        Search Needs: <input type="search" placeholder="Need Name" id="search-box"(input)="onInput($event)" />
         <div id="needs">
             @for (need of needs(); track need.id){
                 <div class = need> 

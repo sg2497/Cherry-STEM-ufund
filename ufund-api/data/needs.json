@@ -1,1 +1,23 @@
-[{"name":"Need 2","cost":15.0,"quantity":5,"type":null,"id":2}]
+[
+    {
+        "name":"Notebook",
+        "cost":10.0,
+        "quantity":2,
+        "type":null,
+        "id":0
+    },
+    {
+        "name":"Computer",
+        "cost":15.0,
+        "quantity":5,
+        "type":null,
+        "id":1
+    },
+    {
+        "name":"Composition Book",
+        "cost":15.0,
+        "quantity":5,
+        "type":null,
+        "id":1
+    }
+]

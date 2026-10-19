@@ -22,6 +22,12 @@ export class UserPage implements OnInit {
   ngOnInit(): void{
     this.getNeeds();
   }
+
+  onInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.cupboardService.searchNeeds(input.value)
+      .subscribe(needs => this.needs.set(needs));
+  }
   
   getNeeds(): void{
     this.cupboardService.getNeeds()
