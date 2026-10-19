@@ -9,14 +9,13 @@ import java.util.Objects;
 
 public class User {
 
-    private static final String STRING_FORMAT = "Need [%s]";
-    private static int nextId = 0;
+    private static final String STRING_FORMAT = "User [%s]";
    
     @JsonProperty("username")
     private String username;
 
     @JsonProperty("id")
-    private long id;
+    private final int id;
 
     @JsonProperty("role")
     private Role role;
@@ -27,10 +26,9 @@ public class User {
      * @param id the ID of the user
      * @param role the role of the user
      */
-    public User(String username, Role role) {
+    public User(String username, int id, Role role) {
         this.username = username;
-        this.id = nextId;
-        nextId++;
+        this.id = id;
         this.role = role;
     }
 
@@ -38,7 +36,7 @@ public class User {
      * Returns the ID of the user.
      * @return id of the user
      */
-    public long getId() {
+    public int getId() {
         return id;
     }
 

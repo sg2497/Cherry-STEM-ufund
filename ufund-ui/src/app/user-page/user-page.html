@@ -19,7 +19,7 @@
                     </div>
                     <div class = needButtons>
                         @if (userService.role() === 'MANAGER'){
-                            <button class = button type="button" (click)="deleteNeed(need.id)">🗑️</button>
+                            <button class = button type="button" (click)="deleteNeed(need.name)">🗑️</button>
                             <button class = button type="button">✏️</button>
                         }
                         @else {

@@ -70,7 +70,7 @@ public class UserService {
             } else {
             // Otherwise, create a new user, and it should be a helper since admin will always exist
                 logger.info("Registering new helper: {}", trimUsername);
-                user = userRepository.save(new User(trimUsername, Role.HELPER));
+                user = userRepository.save(new User(trimUsername, userRepository.nextId(), Role.HELPER));
             }
 
         }    

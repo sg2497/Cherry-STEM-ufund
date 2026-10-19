@@ -16,7 +16,7 @@ import { ManagerTools } from '../manager-tools/manager-tools';
 })
 export class UserPage implements OnInit {
   private cupboardService: CupboardService = inject(CupboardService);
-  private userService: UserService = inject(UserService);
+  protected userService: UserService = inject(UserService);
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
 
   ngOnInit(): void{
@@ -28,16 +28,14 @@ export class UserPage implements OnInit {
       .subscribe(needs => this.needs.set(needs));
   }
 
-  deleteNeed(needId: number): void{
-    this.cupboardService.deleteNeed(needId)
+  deleteNeed(needName: string): void{
+    this.cupboardService.deleteNeed(needName)
       .subscribe(() => this.getNeeds());
-    this.ngOnInit();
   }
 
   updateNeed(need: Need): void{
     this.cupboardService.updateNeed(need)
       .subscribe(() => this.getNeeds());
-      this.ngOnInit();
   }
 
   addToFundingBasket(need:string, amount:string): void{
