@@ -20,6 +20,7 @@ export class UserPage implements OnInit {
   protected userService: UserService = inject(UserService);
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
   isEditing: boolean = false;
+  protected error = signal<string | null>(null);
 
 
   ngOnInit(): void{
@@ -50,6 +51,10 @@ export class UserPage implements OnInit {
   }
 
   updateNeed(need: Need): void{
+    if (need.cost <= 0){
+        this.error.set('All fields are required');
+        return;
+    }
     this.cupboardService.updateNeed(need)
       .subscribe(() => this.getNeeds());
   }
