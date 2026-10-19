@@ -3,8 +3,10 @@
 </div>
 <div>
     <h4>Create Need</h4>
-    Name: <input type="text" #needName placeholder="Need Name">
-    Cost: <input type="text" #needCost placeholder="Cost">
-    Quantity: <input type="text" #needQuant placeholder="Quantity">
-    <button (click)="createNeed(needName.value, needCost.value, needQuant.value)">Create Need</button>
+    <div id = createQueries>
+        <div>Name: <input type="text" #needName placeholder="Need Name"></div>
+        <div>Cost: <input type="text" #needCost placeholder="Cost"></div>
+        <div>Quantity: <input type="text" #needQuant placeholder="Quantity"></div>
+        <div><button id = createButton (click)="createNeed(needName.value, needCost.value, needQuant.value)">Create Need</button></div>
+    </div>
 </div>

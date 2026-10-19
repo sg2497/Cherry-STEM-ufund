@@ -2,6 +2,10 @@
     --backgroundColor: rgb(240, 204, 216);
 }
 
+button{
+  border-radius: 5px;
+}
+
 
 /*Classes*/
 .need{
