@@ -29,7 +29,7 @@ export class CupboardService {
     }
 
     searchNeeds(includes: string): Observable<Need[]> {
-        return this.http.get<Need[]>(`http://localhost:8080/needs/${includes}`, this.httpOptions);
+        return this.http.get<Need[]>(`http://localhost:8080/needs/search/${encodeURIComponent(includes)}`, this.httpOptions);
     }
 
 }

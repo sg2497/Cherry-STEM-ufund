@@ -35,8 +35,16 @@ export class UserPage implements OnInit {
   }
 
   onInput(event: Event) {
-    const input = event.target as HTMLInputElement;
-    this.cupboardService.searchNeeds(input.value)
+    const input = (event.target as HTMLInputElement).value.trim();
+
+    // If the input is empty, fetch all needs
+    if(!input){
+      this.getNeeds();
+      return;
+    }
+    
+    // Otherwise, search for needs matching the input
+    this.cupboardService.searchNeeds(input)
       .subscribe(needs => this.needs.set(needs));
   }
   
