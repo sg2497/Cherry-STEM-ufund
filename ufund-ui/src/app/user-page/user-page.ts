@@ -27,6 +27,9 @@ export class UserPage implements OnInit {
   }
 
   toggleEdit(){
+    if (this.isEditing == true){
+      console.log("editing");
+    }
     this.isEditing = !this.isEditing;
   }
 
