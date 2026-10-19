@@ -21,6 +21,9 @@ public class User {
     @JsonProperty("role")
     private Role role;
 
+    @JsonProperty("basket")
+    private FundingBasket basket;
+
     /**
      * Constructs a new User with the specified username, new ID, and role.
      * @param username the username of the user
@@ -32,6 +35,13 @@ public class User {
         this.id = nextId;
         nextId++;
         this.role = role;
+
+        if(role.equals(Role.HELPER)){
+            this.basket = new FundingBasket();
+        }
+        else{
+            this.basket = null;
+        }
     }
 
     /**
@@ -64,6 +74,21 @@ public class User {
      */
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public boolean addToBasket(Need need){
+        if (role.equals(Role.MANAGER)){
+            return false;
+        }
+        this.basket.addNeed(need.getId());
+        return true;
+    }
+    public boolean removeFromBasket(Need need){
+        if (role.equals(Role.MANAGER)){
+            return false;
+        }
+        this.basket.removeNeed(need.getId());
+        return true;
     }
 
     /** 
