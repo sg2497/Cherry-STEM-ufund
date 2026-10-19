@@ -7,6 +7,7 @@
         <div>Name: <input type="text" #needName placeholder="Need Name"></div>
         <div>Cost: <input type="text" #needCost placeholder="Cost"></div>
         <div>Quantity: <input type="text" #needQuant placeholder="Quantity"></div>
-        <div><button id = createButton (click)="createNeed(needName.value, needCost.value, needQuant.value)">Create Need</button></div>
+        <div>Type: <input type="text" #needType placeholder="Type"></div>
+        <div><button id = createButton (click)="createNeed(needName.value, needCost.value, needQuant.value, needType.value)">Create Need</button></div>
     </div>
 </div>

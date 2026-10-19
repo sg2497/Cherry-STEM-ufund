@@ -11,7 +11,7 @@ import { CupboardService } from '../cupboard.service';
 export class ManagerTools {
   private cupboardService: CupboardService = inject(CupboardService);
 
-  createNeed(name: string, cost:string, quantity:string){      
-      this.cupboardService.createNeeds(name, +cost , +quantity);
+  createNeed(name: string, cost:string, quantity:string, type:string){      
+      this.cupboardService.createNeeds(name, +cost , +quantity, type);
   }
 }
