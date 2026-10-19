@@ -25,10 +25,15 @@ export class UserService {
       console.log(this.token, this.role);
       }));
     }
+
     logout() {
-      this.token.set(null);
-      this.role.set(null);
-      sessionStorage.removeItem('token');
-      sessionStorage.removeItem('role');
+      return this.http.post<{token: string}>(
+        'http://localhost:8080/users/logout', { token: this.token() }
+      ).pipe(tap(() => {
+        this.token.set(null);
+        this.role.set(null);
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('role');
+      }));
     }
 }
