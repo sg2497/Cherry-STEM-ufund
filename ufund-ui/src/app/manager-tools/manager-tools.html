@@ -8,6 +8,9 @@
         <div>Cost: <input type="text" #needCost placeholder="Cost"></div>
         <div>Quantity: <input type="text" #needQuant placeholder="Quantity"></div>
         <div>Type: <input type="text" #needType placeholder="Type"></div>
-        <div><button id = createButton (click)="createNeed(needName.value, needCost.value, needQuant.value, needType.value)">Create Need</button></div>
+        <div><button id = createButton (click)="createNeed(needName, needCost, needQuant, needType)">Create Need</button></div>
+        @if (error()){
+            <p class="error">{{ error() }}</p>
+        }
     </div>
 </div>

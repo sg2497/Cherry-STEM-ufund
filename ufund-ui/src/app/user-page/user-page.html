@@ -35,7 +35,7 @@
     </div>
     <div id="userTools">
         @if (userService.role() === 'MANAGER'){
-            <app-manager-tools></app-manager-tools>
+            <app-manager-tools (needCreated)="getNeeds()"></app-manager-tools>
         }
         @else(){
             <app-helper-tools></app-helper-tools>

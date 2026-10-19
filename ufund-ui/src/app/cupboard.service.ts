@@ -15,9 +15,9 @@ export class CupboardService {
         return this.http.get<Need[]>(`http://localhost:8080/needs`);
     }
 
-    createNeeds(name: string, cost: number, quantity: number, type: string): null{
+    createNeed(name: string, cost: number, quantity: number, type: string): Observable<Need>{
         console.log(name, cost, quantity);
-        return null;
+        return this.http.post<Need>(`http://localhost:8080/needs`, { id: 0, name, cost, quantity, type }, this.httpOptions);
     }
 
     deleteNeed(needName: string): Observable<void> {
