@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { UserService } from './user.service';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,4 +11,11 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('ufund-ui');
+
+  constructor(private userService: UserService, private router: Router) {}
+
+  logout() {
+    this.userService.logout();
+    this.router.navigate(['/signin']);
+  }
 }

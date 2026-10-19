@@ -23,6 +23,12 @@ export class UserService {
       sessionStorage.setItem('token', res.token);
       sessionStorage.setItem('role', res.role);
       console.log(this.token, this.role);
-    }));
-  }
+      }));
+    }
+    logout() {
+      this.token.set(null);
+      this.role.set(null);
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('role');
+    }
 }
