@@ -7,28 +7,52 @@
         <div id="needs">
             @for (need of needs(); track need.id){
                 <div class = need> 
-                    <div class = needName>
-                        <p>{{need.name}}</p>
-                    </div>  
-                    <div class = needAttributes>
-                        <div class = attribute id = quantity>
-                            <p>Need: {{need.quantity}}</p>
+                    @if (!isEditing){
+                        <div class = needName>
+                            <p>{{need.name}}</p>
+                        </div>  
+                        <div class = needAttributes>
+                            <div class = attribute id = quantity>
+                                <p>Need: {{need.quantity}}</p>
+                            </div>
+                            <div class = attribute id = cost>
+                                <p>Cost: {{need.cost}}</p>
+                            </div>
                         </div>
-                        <div class = attribute id = cost>
-                            <p>Cost: {{need.cost}}</p>
+                    }
+                    @else {
+                        <div class = needName>
+                            <p>{{need.name}}</p>
+                        </div>  
+                        <div class = needAttributes>
+                            <div class = attribute id = quantity>
+                                <p>Need: <input class = editInput type="text" [(ngModel)]="need.quantity" /></p>
+                            </div>
+                            <div class = attribute id = cost>
+                                <p>Cost: <input class = editInput type="text" [(ngModel)]="need.cost" /></p>
+                            </div>
                         </div>
-                    </div>
-                    <div class = needButtons>
-                        @if (userService.role() === 'MANAGER'){
-                            <button class = button type="button" (click)="deleteNeed(need.name)">🗑️</button>
-                            <button class = button type="button">✏️</button>
+                    }
+                    
+                    @if (userService.role() === 'MANAGER'){
+                        @if (!isEditing) {
+                            <div class = needButtons>
+                                <button class = button type="button" (click)="deleteNeed(need.name)">🗑️</button>
+                                <button class = button type="button" (click)="toggleEdit()">✏️</button>
+                            </div>
                         }
                         @else {
+                            <div  class = needButtons>
+                                <button  class = button type="button" (click)="toggleEdit()">💾</button>
+                            </div>
+                        }
+                    }
+                    @else {
+                        <div class = needButtons>
                             <input id = amountInput type="text" #amount placeholder="#">
                             <button (click)="addToFundingBasket(need.name, amount.value)">Add to Basket</button>
-                        }
-                        
-                    </div>
+                        </div>
+                    }        
                 </div>
             }
         </div>

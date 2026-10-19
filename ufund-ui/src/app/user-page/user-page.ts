@@ -5,11 +5,12 @@ import { RouterLink } from '@angular/router';
 import { UserService } from '../user.service';
 import { HelperTools} from '../helper-tools/helper-tools';
 import { ManagerTools } from '../manager-tools/manager-tools';
+import { FormsModule } from '@angular/forms';
 
 
 
 @Component({
-  imports: [RouterLink, HelperTools, ManagerTools],
+  imports: [RouterLink, HelperTools, ManagerTools, FormsModule],
   selector: 'app-user-page',
   styleUrl: './user-page.css',
   templateUrl: './user-page.html',
@@ -18,9 +19,15 @@ export class UserPage implements OnInit {
   private cupboardService: CupboardService = inject(CupboardService);
   protected userService: UserService = inject(UserService);
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
+  isEditing: boolean = false;
+
 
   ngOnInit(): void{
     this.getNeeds();
+  }
+
+  toggleEdit(){
+    this.isEditing = !this.isEditing;
   }
 
   onInput(event: Event) {
