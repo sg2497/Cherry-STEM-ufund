@@ -8,7 +8,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
- 
+
+import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.repository.UserRepository;
@@ -116,6 +117,54 @@ public class UserService {
         // Put this in a lock since only one user can be found at a time
         synchronized (lock) {
             return userRepository.findByName(username);
+        }
+    }
+
+    /**
+     * Adds the specified need to the specified user's funding basket
+     * 
+     * @param name | Name of the user
+     * @param need | Need to add to funding basket
+     * @return | Optional containing the user if the need was successfully added, or empty if it failed
+     */
+    public Optional<User> addToBasket(String name, Need need){
+        synchronized(lock){
+            Optional<User> found = userRepository.findByName(name);
+
+            if (found.isEmpty()){
+                logger.warn("User not found: {}", name);
+                return Optional.empty();
+            }
+
+            User user = found.get();
+            if (!user.addToBasket(need)){
+                logger.warn("User of type: {}", user.getRole().toString());
+            }
+            return Optional.of(userRepository.save(user));
+        }
+    }
+
+    /**
+     * Removes the specified need to the specified user's funding basket
+     * 
+     * @param name | Name of the user
+     * @param need | Need to remove from funding basket
+     * @return | Optional containing the user if the need was successfully removed, or empty if it failed
+     */
+    public Optional<User> removeFromBasket(String name, Need need){
+        synchronized(lock){
+            Optional<User> found = userRepository.findByName(name);
+
+            if (found.isEmpty()){
+                logger.warn("User not found: {}", name);
+                return Optional.empty();
+            }
+
+            User user = found.get();
+            if (!user.removeFromBasket(need)){
+                logger.warn("User of type: {}", user.getRole().toString());
+            }
+            return Optional.of(userRepository.save(user));
         }
     }
 }

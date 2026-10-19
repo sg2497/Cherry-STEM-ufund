@@ -8,11 +8,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
- 
+
+import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.interceptor.UserInterceptor;
@@ -86,4 +88,45 @@ public class UserController {
         return ResponseEntity.ok(new LoginResponse(token, user.getUsername(), user.getRole()));
     }
 
+    @PutMapping(value = "/add-to-basket", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<User> addToBasket(@RequestAttribute(UserInterceptor.USER) User user, @RequestBody Need need){
+        if (user.getUsername() == null || user.getUsername().isEmpty()){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        if(need.getName() == null || need.getName().isEmpty()){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        if(need.getCost() <= 0 || need.getQuantity() <= 0){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
+        Optional<User> userAddedNeed = userService.addToBasket(user.getUsername(), need);
+        if (userAddedNeed.isPresent()) {
+            return ResponseEntity.status(HttpStatus.OK).body(userAddedNeed.get());
+        }
+        else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
+
+    @PutMapping(value = "/remove-from-basket", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<User> removeFromBasket(@RequestAttribute(UserInterceptor.USER) User user, @RequestBody Need need){
+        if (user.getUsername() == null || user.getUsername().isEmpty()){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        if(need.getName() == null || need.getName().isEmpty()){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        if(need.getCost() <= 0 || need.getQuantity() <= 0){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
+        Optional<User> userAddedNeed = userService.removeFromBasket(user.getUsername(), need);
+        if (userAddedNeed.isPresent()) {
+            return ResponseEntity.status(HttpStatus.OK).body(userAddedNeed.get());
+        }
+        else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
 }
