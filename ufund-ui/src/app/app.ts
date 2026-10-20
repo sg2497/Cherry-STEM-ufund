@@ -15,7 +15,17 @@ export class App {
   constructor(private userService: UserService, private router: Router) {}
 
   logout() {
-    this.userService.logout();
-    this.router.navigate(['/signin']);
+    this.userService.logout().subscribe(
+      {
+        next: () => {
+          console.log('Logged out successfully');
+          this.router.navigate(['/signin']);
+        },
+        error: (err) => {
+          console.error('Logout failed', err);
+          this.router.navigate(['/signin']);
+        }
+      }
+    );
   }
 }
