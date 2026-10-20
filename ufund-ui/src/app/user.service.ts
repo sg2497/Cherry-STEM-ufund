@@ -1,6 +1,6 @@
 import { Service, inject, Injectable, signal } from '@angular/core';
 import { SignInPage } from './sign-in-page/sign-in-page';
-import {Observable, tap} from 'rxjs';
+import {Observable, tap, finalize} from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Token } from '@angular/compiler';
 
@@ -22,14 +22,14 @@ export class UserService {
       this.token.set(res.token); this.role.set(res.role);
       sessionStorage.setItem('token', res.token);
       sessionStorage.setItem('role', res.role);
-      console.log(this.token, this.role);
+      console.log(this.token(), this.role());
       }));
     }
 
     logout() {
       return this.http.post<{token: string}>(
         'http://localhost:8080/users/logout', { token: this.token() }
-      ).pipe(tap(() => {
+      ).pipe(finalize(() => {
         this.token.set(null);
         this.role.set(null);
         sessionStorage.removeItem('token');
