@@ -20,5 +20,13 @@ public interface NeedRepository extends Repository<Need> {
      * 
      * @return The next available ID for a new need.
      */
-    int nextId();
+    long nextId();
+
+    /**
+     * Finds a {@linkplain Need need} by its ID.
+     * 
+     * @param id The ID of the need to find.
+     * @return The {@link Need need} with the specified ID, or null if not found.
+     */
+    Need findById(long id);
 }

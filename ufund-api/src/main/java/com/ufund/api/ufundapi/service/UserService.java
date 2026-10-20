@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.ufund.api.ufundapi.entity.FundingBasket;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
@@ -121,13 +122,28 @@ public class UserService {
     }
 
     /**
+     * Takes in a user and retrieves their funding basket as a map of need IDs to quantities.
+     * @param user | The user whose funding basket is to be retrieved
+     * @return | A map of need IDs to quantities representing the user's funding basket
+     */
+    public Map<Long, Long> getBasket(User user) {
+    synchronized (lock) {
+        FundingBasket basket = user.getBasket();
+        if (basket == null) {
+            return Map.of();
+        }
+        return basket.getBasketNeeds();     
+    }
+    }
+
+    /**
      * Adds the specified need to the specified user's funding basket
      * 
      * @param name | Name of the user
      * @param need | Need to add to funding basket
      * @return | Optional containing the user if the need was successfully added, or empty if it failed
      */
-    public Optional<User> addToBasket(String name, Need need){
+    public Optional<User> addToBasket(String name, long Needid, long quantity){
         synchronized(lock){
             Optional<User> found = userRepository.findByName(name);
 
@@ -137,8 +153,10 @@ public class UserService {
             }
 
             User user = found.get();
-            if (!user.addToBasket(need)){
+            if (user.getRole().equals(Role.MANAGER) || user.getRole() == null){
                 logger.warn("User of type: {}", user.getRole().toString());
+            } else {
+                user.getBasket().addNeed(Needid, quantity);
             }
             return Optional.of(userRepository.save(user));
         }
@@ -151,7 +169,7 @@ public class UserService {
      * @param need | Need to remove from funding basket
      * @return | Optional containing the user if the need was successfully removed, or empty if it failed
      */
-    public Optional<User> removeFromBasket(String name, Need need){
+    public Optional<User> removeFromBasket(String name, long Needid){
         synchronized(lock){
             Optional<User> found = userRepository.findByName(name);
 
@@ -161,10 +179,42 @@ public class UserService {
             }
 
             User user = found.get();
-            if (!user.removeFromBasket(need)){
+            if (user.getRole().equals(Role.MANAGER) || user.getRole() == null){
                 logger.warn("User of type: {}", user.getRole().toString());
+            } else {
+                user.getBasket().removeNeed(Needid);
             }
             return Optional.of(userRepository.save(user));
+        }
+    }
+
+    /**
+     * Clears the specified user's funding basket
+     * @param name | Name of the user
+     * @return | Optional containing the user if the basket was successfully cleared, or empty if it failed
+     */
+    public Optional<User> clearBasket(String name){
+        synchronized(lock){
+            Optional<User> found = userRepository.findByName(name);
+
+            if (found.isEmpty()){
+                logger.warn("User not found: {}", name);
+                return Optional.empty();
+            }
+
+            User user = found.get();
+            if (user.getRole().equals(Role.MANAGER) || user.getRole() == null){
+                logger.warn("User of type: {}", user.getRole().toString());
+            } else {
+                user.getBasket().clear();
+            }
+            return Optional.of(userRepository.save(user));
+        }
+    }
+
+    public Optional<User> getById(Long id) {
+        synchronized(lock) {
+            return userRepository.findById(id);
         }
     }
 }

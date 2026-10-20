@@ -146,7 +146,7 @@ public class NeedController {
     @PostMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> create(@RequestBody Need need){
     try {
-        if(need.getName() == null || need.getName().isBlank() || need.getCost() < 0 || need.getQuantity() == null || need.getQuantity() < 1){
+        if(need.getName() == null || need.getName().isBlank() || need.getCost() < 0 || need.getQuantity() < 1){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         Optional<Need> createdNeed = needService.create(need.getName(), need.getCost(), need.getQuantity(), need.getType());

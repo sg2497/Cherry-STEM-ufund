@@ -1,12 +1,15 @@
 package com.ufund.api.ufundapi.controller;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
- 
+
+import java.util.Map;
 import java.util.Optional;
  
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -17,8 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
+import com.ufund.api.ufundapi.interceptor.RoleRequired;
 import com.ufund.api.ufundapi.interceptor.UserInterceptor;
 import com.ufund.api.ufundapi.service.UserService;
+import com.ufund.api.ufundapi.service.BasketService;
 
 @RestController
 @RequestMapping("/users")
@@ -28,13 +33,15 @@ import com.ufund.api.ufundapi.service.UserService;
  */
 public class UserController {
     private final UserService userService;
+    private final BasketService basketService;
 
     /**
      * Constructs the UserController with the given UserService.
      * @param userService used to log users in and out
      */
-    public UserController(UserService userService) {
+    public UserController(UserService userService, BasketService basketService) {
         this.userService = userService;
+        this.basketService = basketService;
     }
 
     /**
@@ -43,6 +50,14 @@ public class UserController {
      * @param username | the username of the user logging in
      */
     public record LoginRequest(String username) {}
+
+    /**
+     * Represents the body of a request to the user basket
+     *
+     * @param needId | The ID of the need to add to the basket
+     * @param quantity | The quantity of the need to add to the basket
+     */
+    public record BasketRequest(long needId, long quantity) {}
 
     /**
      * Logs a user in with the matching username
@@ -88,45 +103,37 @@ public class UserController {
         return ResponseEntity.ok(new LoginResponse(token, user.getUsername(), user.getRole()));
     }
 
-    @PutMapping(value = "/add-to-basket", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<User> addToBasket(@RequestAttribute(UserInterceptor.USER) User user, @RequestBody Need need){
-        if (user.getUsername() == null || user.getUsername().isEmpty()){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-        if(need.getName() == null || need.getName().isEmpty()){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-        if(need.getCost() <= 0 || need.getQuantity() <= 0){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-
-        Optional<User> userAddedNeed = userService.addToBasket(user.getUsername(), need);
-        if (userAddedNeed.isPresent()) {
-            return ResponseEntity.status(HttpStatus.OK).body(userAddedNeed.get());
-        }
-        else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    @RoleRequired(Role.HELPER)
+    @GetMapping(value = "/basket", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<Long, Long>> getBasket(@RequestAttribute(UserInterceptor.USER) User user) {
+        return ResponseEntity.ok(basketService.getBasket(user.getId()));
     }
 
-    @PutMapping(value = "/remove-from-basket", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<User> removeFromBasket(@RequestAttribute(UserInterceptor.USER) User user, @RequestBody Need need){
-        if (user.getUsername() == null || user.getUsername().isEmpty()){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-        if(need.getName() == null || need.getName().isEmpty()){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-        if(need.getCost() <= 0 || need.getQuantity() <= 0){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-
-        Optional<User> userAddedNeed = userService.removeFromBasket(user.getUsername(), need);
-        if (userAddedNeed.isPresent()) {
-            return ResponseEntity.status(HttpStatus.OK).body(userAddedNeed.get());
-        }
-        else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    @RoleRequired(Role.HELPER)
+    @PutMapping(value = "/basket", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<Long, Long>> setBasketItem(@RequestAttribute(UserInterceptor.USER) User user,
+                                                        @RequestBody BasketRequest request) {
+        return switch (basketService.addItemToBasket(user.getId(), request.needId(), request.quantity())) {
+            case CLEAR -> ResponseEntity.ok(basketService.getBasket(user.getId()));
+            case NEED_NOT_FOUND, USER_NOT_FOUND -> ResponseEntity.notFound().build();
+            case QUANTITY_ERROR -> ResponseEntity.badRequest().build();
+        };
     }
+
+    @RoleRequired(Role.HELPER)
+    @DeleteMapping(value = "/basket/{needId}", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<Long, Long>> removeBasketItem(@RequestAttribute(UserInterceptor.USER) User user,
+                                                            @PathVariable long needId) {
+        basketService.removeItemFromBasket(user.getId(), needId);
+        return ResponseEntity.ok(basketService.getBasket(user.getId()));
+    }
+
+    @RoleRequired(Role.HELPER)
+    @PostMapping("/checkout")
+    public ResponseEntity<Void> checkout(@RequestAttribute(UserInterceptor.USER) User user) {
+        return basketService.checkout(user.getId())
+            ? ResponseEntity.ok().build()
+            : ResponseEntity.status(HttpStatus.CONFLICT).build();
+    }
+    
 }

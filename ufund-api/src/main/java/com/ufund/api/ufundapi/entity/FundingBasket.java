@@ -1,6 +1,8 @@
 package com.ufund.api.ufundapi.entity;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * Represents a funding basket
@@ -9,22 +11,28 @@ import java.util.List;
  */
 public class FundingBasket{
 
-    private List<Integer> needIds;
+    @JsonProperty("needs")
+    private HashMap<Long, Long> needs;
+
+
 
     /**
      * Creates a FundingBasket with no needId stored in needIds list
      */
     public FundingBasket(){
-        needIds = new ArrayList<>();
+        needs = new HashMap<>();
     }
 
     /**
      * Creates a FundingBasket with needIds copied and stored in needIds list
      * @param needIds
      */
-    public FundingBasket(List<Integer> needIds){
+    public FundingBasket(HashMap<Long, Long> needs){
         // Makes copy of needIds to ensure no unwanted altering
-        this.needIds = new ArrayList<>(needIds); 
+        this.needs = new HashMap<>();
+        for(long needId : needs.keySet()){
+            this.needs.put(needId, needs.get(needId));
+        }
     }
 
     /**
@@ -32,27 +40,30 @@ public class FundingBasket{
 
         @return needIds the ids that relate to needs
     */
-    public List<Integer> getBasketNeeds(){
-        return needIds;
+    @JsonIgnore
+    public Map<Long, Long> getBasketNeeds(){
+        return Map.copyOf(needs);
     }
 
     /**
-     * Adds reference to need to arraylist
+     * Adds reference to need to funding basket
      * 
      * @param needId needId to add
      */
-    public void addNeed(int needId){
-        if(!needIds.contains(needId)){
-            needIds.add(needId);
-        }
+    public void addNeed(long needId, long quantity){
+        needs.put(needId, quantity);
     }
 
     /**
-     * Removes needId from list
+     * Removes needId from funding basket
      * 
      * @param needId needId to remove
      */
-    public void removeNeed(int needId){
-        needIds.remove(Integer.valueOf(needId));
+    public void removeNeed(long needId){
+        needs.remove(needId);
+    }
+
+    public void clear(){
+        needs.clear();
     }
 }

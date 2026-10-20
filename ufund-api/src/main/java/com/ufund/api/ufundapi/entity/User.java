@@ -15,7 +15,7 @@ public class User {
     private String username;
 
     @JsonProperty("id")
-    private final int id;
+    private final long id;
 
     @JsonProperty("role")
     private Role role;
@@ -29,7 +29,7 @@ public class User {
      * @param id the ID of the user
      * @param role the role of the user
      */
-    public User(String username, int id, Role role) {
+    public User(String username, long id, Role role) {
         this.username = username;
         this.id = id;
         this.role = role;
@@ -46,7 +46,7 @@ public class User {
      * Returns the ID of the user.
      * @return id of the user
      */
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -74,20 +74,25 @@ public class User {
         this.username = username;
     }
 
-    public boolean addToBasket(Need need){
-        if (role.equals(Role.MANAGER)){
-            return false;
-        }
-        this.basket.addNeed(need.getId());
-        return true;
+    public FundingBasket getBasket() {
+        return basket;
     }
-    public boolean removeFromBasket(Need need){
-        if (role.equals(Role.MANAGER)){
-            return false;
-        }
-        this.basket.removeNeed(need.getId());
-        return true;
-    }
+
+    // public boolean addToBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.addNeed(need.getId(), need.getQuantity());
+    //     return true;
+    // }
+    
+    // public boolean removeFromBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.removeNeed(need.getId());
+    //     return true;
+    // }
 
     /** 
      * {@inheritDoc}
