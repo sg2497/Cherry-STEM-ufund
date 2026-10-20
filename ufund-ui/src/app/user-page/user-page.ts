@@ -1,23 +1,74 @@
-import { Component, inject, WritableSignal, signal } from '@angular/core';
+import { Component, inject, WritableSignal, signal, OnInit } from '@angular/core';
 import { Need } from '../need';
 import { CupboardService } from '../cupboard.service';
 import { RouterLink } from '@angular/router';
+import { UserService } from '../user.service';
+import { HelperTools} from '../helper-tools/helper-tools';
+import { ManagerTools } from '../manager-tools/manager-tools';
+import { FormsModule } from '@angular/forms';
+
 
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, HelperTools, ManagerTools, FormsModule],
   selector: 'app-user-page',
   styleUrl: './user-page.css',
   templateUrl: './user-page.html',
 })
-export class UserPage {
-  private cupboardService: CupboardService = inject(CupboardService)
+export class UserPage implements OnInit {
+  private cupboardService: CupboardService = inject(CupboardService);
+  protected userService: UserService = inject(UserService);
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
+  isEditing: boolean = false;
+  protected error = signal<string | null>(null);
 
 
+  ngOnInit(): void{
+    this.getNeeds();
+  }
+
+  toggleEdit(){
+    if (this.isEditing == true){
+      console.log("editing");
+    }
+    this.isEditing = !this.isEditing;
+  }
+
+  onInput(event: Event) {
+    const input = (event.target as HTMLInputElement).value.trim();
+
+    // If the input is empty, fetch all needs
+    if(!input){
+      this.getNeeds();
+      return;
+    }
+    
+    // Otherwise, search for needs matching the input
+    this.cupboardService.searchNeeds(input)
+      .subscribe(needs => this.needs.set(needs));
+  }
+  
   getNeeds(): void{
     this.cupboardService.getNeeds()
       .subscribe(needs => this.needs.set(needs));
+  }
+
+  deleteNeed(needName: string): void{
+    this.cupboardService.deleteNeed(needName)
+      .subscribe(() => this.getNeeds());
+  }
+
+  updateNeed(need: Need): void{
+    if (need.cost <= 0){
+        this.error.set('All fields are required');
+        return;
+    }
+    this.cupboardService.updateNeed(need)
+      .subscribe(() => this.getNeeds());
+  }
+
+  addToFundingBasket(need:string, amount:string): void{
+      console.log(need, +amount);
   }
 
 }

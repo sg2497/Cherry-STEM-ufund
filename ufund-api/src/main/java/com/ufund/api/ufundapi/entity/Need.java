@@ -11,12 +11,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Need {
 
     private static final String STRING_FORMAT = "Need [%s]";
-    private static int nextId = 1;
     @JsonProperty("name")
     private String name;
 
     @JsonProperty("id")
-    private int id;
+    private final int id;
 
     @JsonProperty("cost")
     private double cost;
@@ -33,10 +32,12 @@ public class Need {
      * @param name The name of the need
      * @param cost The cost of the need
      * @param quantity The amount of the need
+     * @param type The type of the need
+     * @param id The ID of the need
      */
-    public Need(String name, double cost, Long quantity, String type){
+    public Need(String name, double cost, Long quantity, String type, int id){
         this.name=name;
-        this.id = 0;
+        this.id = id;
         this.cost=cost;
         this.quantity=quantity;
         this.type=type;
@@ -108,9 +109,7 @@ public class Need {
     public void setType(String type){
         this.type=type;
     }
-    public void setId(){
-        this.id=nextId++;
-    }
+
     /**
      * {@inheritDoc}
      */

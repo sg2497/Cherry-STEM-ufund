@@ -6,5 +6,5 @@ import com.ufund.api.ufundapi.entity.User;
  * UserRepository
  */
 public interface UserRepository extends Repository<User> {
-    
+    int nextId();
 }

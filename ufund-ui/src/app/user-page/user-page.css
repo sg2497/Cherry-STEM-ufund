@@ -1,22 +1,89 @@
-/*Classes*/
+:root{
+    --backgroundColor: rgb(240, 204, 216);
+}
 
+button{
+  border-radius: 5px;
+}
+
+
+/*Classes*/
+.need{
+    background-color: tomato;
+    width: 13vw;
+    height: 25vh;
+    margin-right: 2vw;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    border-radius: 5px;
+
+}
+
+
+/*Need Classes*/
+.needName{
+    text-align: center;
+}
+
+.needAttributes{
+    /* background-color: yellow; */
+    display: flex;
+    flex-direction: row;
+}
+
+.attribute{
+    width: 50%;
+    text-align: center;
+}
+
+.needButtons{
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.button{
+    margin-left: 2vw;
+}
 
 /*Ids*/
 #userPage{
     display: flex;
     flex-direction: row;
-    background-color: black;
 }
 
 #needsCupboard {
-    background-color: rgb(255, 224, 248);
+    background-color: var(--backgroundColor);
     width: 60%;
-    display: flex;
+    display: flex; 
     flex-direction: column;
-    height: 100dvh;
+    padding-left: 2vw;
+    padding-right: 2vw;
 }
 
 #needs{
-    background-color: aquamarine;
+    background-color: var(--backgroundColor);
     flex:1;
+    display: grid;
+  /* Automatically wraps items into columns that are at least 150px wide */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 10px;
+    height: 100dvh;
+}
+
+#userTools{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    background-color: var(--backgroundColor);
+}
+
+#amountInput{
+    margin: 2%;
+    width: 20%;
+}
+
+
+.editInput{
+    width:40%;
 }

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.OptionalInt;
  
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
@@ -18,6 +20,7 @@ public class UserFileRepository implements UserRepository {
     private final Path path;
     private final Map<String, User> users;
     private final ObjectMapper objectMapper;
+    private int nextId;
 
     public UserFileRepository(@Value("${user.file}") String filename, ObjectMapper objectMapper) {
         this.path = Path.of(filename);
@@ -27,7 +30,22 @@ public class UserFileRepository implements UserRepository {
 
     private Map<String, User> load() {
         List<User> list = objectMapper.readerForListOf(User.class).readValue(path);
+
+        // Turn the list of users into a stream of just their ids
+        IntStream ids = list.stream().mapToInt(User::getId);
+
+        // Find the largest id out of the current users
+        OptionalInt maxId = ids.max();
+
+        // Set the next ID to the current highest and add 1
+        nextId = maxId.orElse(0) + 1;
+
         return list.stream().collect(Collectors.toMap(u -> u.getUsername().toLowerCase(), u -> u));
+    }
+
+    @Override 
+    public int nextId() {
+        return nextId++;
     }
 
     private void writeToFile(){

@@ -140,8 +140,7 @@ public class NeedService {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
-            Need createdNeed = new Need(name, cost, quantity, type);
-            createdNeed.setId();
+            Need createdNeed = new Need(name, cost, quantity, type, needRepository.nextId());
             needRepository.save(createdNeed);
             logger.info("Need created: {}", name);
             return Optional.of(createdNeed);

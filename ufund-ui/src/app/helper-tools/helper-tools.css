@@ -1,0 +1,68 @@
+
+button{
+  border-radius: 5px;
+}
+
+
+#fundingBasket{
+    display: flex;
+    flex-direction: column;
+    margin: 1vh;
+    
+}
+
+.need{
+    display: flex;
+    flex-direction: row;
+    width: 90%;
+    border: 2px solid black;
+    border-radius: 5px;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+}
+
+.attribute{
+    margin-left: 0.5vw;
+    margin-right: 0.5vw;
+    width: 25%;
+    
+}
+
+#deleteButton {
+    margin: 1vh;
+}
+
+#checkout{
+    width: 90%;
+    margin: 1vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: 2px solid black;
+    margin-left: 5%;
+    margin-right: 5%;
+    
+}
+
+.checkoutInfo{
+    margin: 1vh;
+    width: 40%;
+}
+ 
+#amount{
+    display:flex;
+    flex-direction: row;
+    width: 35%;
+}
+
+#amountButtons{
+    margin: 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+.amountButton{
+    height: 40%;
+}
