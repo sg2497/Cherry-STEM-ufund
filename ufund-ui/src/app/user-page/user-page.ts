@@ -3,6 +3,7 @@ import { Need } from '../need';
 import { CupboardService } from '../cupboard.service';
 import { RouterLink } from '@angular/router';
 import { UserService } from '../user.service';
+import { BasketService } from '../basket.service';
 import { HelperTools} from '../helper-tools/helper-tools';
 import { ManagerTools } from '../manager-tools/manager-tools';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +17,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './user-page.html',
 })
 export class UserPage implements OnInit {
+  private basketService: BasketService = inject(BasketService);
   private cupboardService: CupboardService = inject(CupboardService);
   protected userService: UserService = inject(UserService);
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
@@ -63,8 +65,9 @@ export class UserPage implements OnInit {
       .subscribe(() => this.getNeeds());
   }
 
-  addToFundingBasket(need:string, amount:string): void{
-      console.log(need, +amount);
+  addToFundingBasket(id:number, amount:string): void{
+    this.basketService.addToBasket(id, +amount)
+      .subscribe(() => this.basketService.getNeeds())
   }
 
 }
