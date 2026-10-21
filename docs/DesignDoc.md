@@ -25,6 +25,8 @@ This is a summary of the project.
 >  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
 
+Currently the project has a functioning UI for user facing interactions. 
+
 ### Glossary and Acronyms
 > _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
 
@@ -43,6 +45,19 @@ This section describes the features of the application.
 
 ### Definition of MVP
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
+
+- Users and Managers must be able to sign in 
+- Managers ~
+  ~ Must be able to see all the needs in the cupboard
+  ~ Must be able to sign in with 'admin' username
+  ~ Must be able to edit needs in the cupboard
+  ~ Must be able to add needs to the cupboard
+  ~ Must be able to delete needs in the cupboard
+- Helpers ~
+  ~ Must be able to see all the needs in the cupboard
+  ~ Must be able to sign in with any other username
+  ~ Must be able to add needs to their funding basket
+  ~ Must be able to remove needs from their funding basket
 
 ### MVP Features
 >  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
@@ -97,6 +112,8 @@ This section describes the web interface and flow; this is how the user views an
 >  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
 
 
+
+
 ### Presentation Tier
 > _**[Sprint 4]** Provide a summary of the Presentation Tier UI of your architecture.
 > Describe the types of components in the tier and describe their
@@ -124,6 +141,8 @@ This section describes the web interface and flow; this is how the user views an
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 >   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
+
+TODO!!!!!! (1)
 > 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -142,6 +161,9 @@ This section describes the web interface and flow; this is how the user views an
 >UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
+
+TODO!!!!!! (2)
+
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 > 
@@ -149,8 +171,13 @@ This section describes the web interface and flow; this is how the user views an
 
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
+
+TODO!!!! (3)
 >
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
+
+
+TODO!!!!! (4)
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -162,6 +189,9 @@ This section describes the web interface and flow; this is how the user views an
 > section will follow the same instructions that are given for the Presentation
 > Tier above._
 > 
+
+TODO!!!!! (5)
+
 ## OO Design Principles
 
 > _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
@@ -175,6 +205,8 @@ This section describes the web interface and flow; this is how the user views an
 > Law of demeter: NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
+
+TODO!!!!! (6)
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
@@ -196,6 +228,8 @@ This section describes the web interface and flow; this is how the user views an
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
+
+TODO!!!!! (7)
 ### Unit Testing and Code Coverage
 > _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
 > achieved from unit testing of the code base. Discuss the team's
@@ -204,6 +238,9 @@ This section describes the web interface and flow; this is how the user views an
 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+
+TODO!!!!(8)
+
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
