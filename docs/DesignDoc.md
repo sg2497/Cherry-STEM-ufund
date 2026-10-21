@@ -76,6 +76,7 @@ This section describes the application domain.
 > can discuss the more important domain entities and their relationship
 > to each other._
 
+This application has 3 main entities, a funding basket, a cupboard, and users. The funding basket and the cupboard contain need entities. There are 2 different types of users, a manager and a helper. A helper can see the needs in the cupboard, but cannot edit them. A helper can edit a funding basket, and can add needs from the cupboard to the funding basket. A manager manages the needs cupboard, and can edit the needs within it. 
 
 ## Architecture and Design
 
@@ -111,7 +112,7 @@ This section describes the web interface and flow; this is how the user views an
 > _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
 >  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
 
-
+The UI will start at the sign in page, and redirect depending on the username that is given in the input. If the user enters 'admin' into the username field, the application will direct them to the user page that loads the manager tools menu on the right. If the user enters anything else into the username feild, the application will direct them to the user page that loads the helper tools menu on the right. The user can press the logout button to go back to the sign in page.  
 
 
 ### Presentation Tier
@@ -204,7 +205,7 @@ This section describes the web interface and flow; this is how the user views an
 > Tier above._
 > 
 
-TODO!!!!! (5)
+The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the usernames of people who have logged in. 
 
 ## OO Design Principles
 
@@ -221,7 +222,6 @@ TODO!!!!! (5)
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
 
-TODO!!!!! (6)
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
