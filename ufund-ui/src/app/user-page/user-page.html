@@ -26,10 +26,10 @@
                         </div>  
                         <div class = needAttributes>
                             <div class = attribute id = quantity>
-                                <p># Needed: <input class = editInput type="number" min=0 max=1000 oninput="if(parseFloat(this.value) > max) this.value = max;" required [(ngModel)]="need.quantity" /></p>
+                                <p># Needed: <input class = editInput type="number" min=0 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" /></p>
                             </div>
                             <div class = attribute id = cost>
-                                <p>Cost: $ <input class = editInput type="number"min="0" max="1000" oninput="if(parseFloat(this.value) > max) this.value = max;" required [(ngModel)]="need.cost" /></p>
+                                <p>Cost: $ <input class = editInput type="number"min="0" max="1000" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" /></p>
                             </div>
                         </div>
                     }
