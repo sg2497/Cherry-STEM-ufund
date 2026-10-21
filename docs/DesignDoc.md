@@ -139,10 +139,14 @@ This section describes the web interface and flow; this is how the user views an
 > 
 #### API Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
->   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
+  The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
-TODO!!!!!! (1)
+~ NeedController
+~ UserController
+~ LogIntercepter
+~ UserInterceptor
+
 > 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -152,17 +156,23 @@ TODO!!!!!! (1)
 
 #### Business Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
->The business layer is using layered structure.
->Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
->Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
->Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
->Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
->Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
->UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
+~ The business layer is using layered structure.
+~ Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
+~ Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
+~ Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
+~ Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
+~ Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
+~ UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
+~ BasketService
+~ NeedService
+~ UserService
+~ FundingBasket
+~ Need
+~ User
 
-TODO!!!!!! (2)
+
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -172,12 +182,16 @@ TODO!!!!!! (2)
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 
-TODO!!!! (3)
+~ NeedRepository
+~ NeedFileRepository
+~ Repository
+~ UserFileRespository
+~ UserRepository
+
 >
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
 
-TODO!!!!! (4)
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -195,14 +209,15 @@ TODO!!!!! (5)
 ## OO Design Principles
 
 > _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
-> Single Responsibility: NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
-> Open/Closed: NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
-> Low Coupling: NeedService depends on NeedRepository instead of directly using the NeedFileRepository
-> Information Expert: NeedFileRepository has the information that you would need to find and update needs that are stored in the data
-> Dependency Inversion/Injection: NeedService has a NeedRepository received through the constructor instead of creating it itself
-> Controller: NeedController receives HTTP requests and handles what the appropriate HTTP response is
-> Pure fabrication: NeedService has the business logic that would not belong in Need or the repository
-> Law of demeter: NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
+
+~ Single Responsibility: NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
+~ Open/Closed: NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
+~ Low Coupling: NeedService depends on NeedRepository instead of directly using the NeedFileRepository
+~ Information Expert: NeedFileRepository has the information that you would need to find and update needs that are stored in the data
+~ Dependency Inversion/Injection: NeedService has a NeedRepository received through the constructor instead of creating it itself
+~ Controller: NeedController receives HTTP requests and handles what the appropriate HTTP response is
+~ Pure fabrication: NeedService has the business logic that would not belong in Need or the repository
+~ Law of demeter: NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
 
@@ -244,6 +259,6 @@ TODO!!!!(8)
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
-> 2026/09/20: Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
-> 2026/09/24: Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
-> 2026/09/29: Sprint 1: Sprint 1 completed
+~ 2026/09/20: Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
+~ 2026/09/24: Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
+~ 2026/09/29: Sprint 1: Sprint 1 completed
