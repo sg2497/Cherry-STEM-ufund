@@ -81,4 +81,7 @@ export class UserPage implements OnInit {
       .subscribe(() => this.basketService.getBasket());
   }
 
+  isInBasket(needId: number): boolean {
+    return needId in this.basketService.basket();
+  }
 }

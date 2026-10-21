@@ -49,8 +49,8 @@
                     }
                     @else {
                         <div class = needButtons>
-                            <input id = amountInput type="number" min="0" max={{need.quantity}} oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
-                            <button (click)="addToFundingBasket(need.id, amount.value)">Add to Basket</button>
+                            <input id = amountInput type="number" min="0" max={{need.quantity}} oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#" [disabled]="isInBasket(need.id)">
+                            <button (click)="addToFundingBasket(need.id, amount.value)" [disabled]="isInBasket(need.id)">{{ isInBasket(need.id) ? 'In Basket ✓' : 'Add to Basket' }}</button>
                         </div>
                     }        
                 </div>
