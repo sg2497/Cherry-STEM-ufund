@@ -9,34 +9,60 @@ import { ManagerTools } from '../manager-tools/manager-tools';
 import { FormsModule } from '@angular/forms';
 
 
-
 @Component({
   imports: [RouterLink, HelperTools, ManagerTools, FormsModule],
   selector: 'app-user-page',
   styleUrl: './user-page.css',
   templateUrl: './user-page.html',
 })
+
+/**
+ * The purpose of the UserPage component is to provide the functional user interface for both managers 
+ * and helpers when concerning needs in the cupboard and how they can manage and fulfill them.
+ */
 export class UserPage implements OnInit {
+
+  // Services injected for managing the user's basket, cupboard, and information.
   private basketService: BasketService = inject(BasketService);
   private cupboardService: CupboardService = inject(CupboardService);
   protected userService: UserService = inject(UserService);
+
+  // Signal holding the list of needs for the user.
   protected needs : WritableSignal<Need[]> = signal<Need[]>([]);
+
+  // Whether a user is currently editing a need
   isEditing: boolean = false;
+
+
+  // Signal holding any error messages related to user actions.
   protected error = signal<string | null>(null);
 
 
+  // On initialization, get all needs from the cupboard
   ngOnInit(): void{
     this.getNeeds();
   }
 
+  // Toggle the editing state for a need.
   toggleEdit(){
+
+    // Log the current editing state before toggling it.
     if (this.isEditing == true){
       console.log("editing");
     }
+
+    // Then toggle the editing state.
     this.isEditing = !this.isEditing;
   }
 
+  /**
+   * Handles input in the searchbox when a user is searching for needs
+   * @param event | The input event triggered by the user typing in the searchbox.
+   * @returns | void
+   */
   onInput(event: Event) {
+
+    // Extract the input value from the event and trim all whitespace
     const input = (event.target as HTMLInputElement).value.trim();
 
     // If the input is empty, fetch all needs
@@ -50,23 +76,40 @@ export class UserPage implements OnInit {
       .subscribe(needs => this.needs.set(needs));
   }
   
+  // Fetch the list of needs from the cupboard.
   getNeeds(): void{
     this.cupboardService.getNeeds()
       .subscribe(needs => this.needs.set(needs));
   }
 
+  /**
+   * Deletes a need from the cupboard by its name.
+   * @param needName | A string representing the need's name
+   */
   deleteNeed(needName: string): void{
     this.cupboardService.deleteNeed(needName)
       .subscribe(() => this.getNeeds());
   }
 
+  /**
+   * Updates an existing need in the cupboard.
+   * @param need | The need object containing updated information.
+   */
   updateNeed(need: Need): void{
     this.cupboardService.updateNeed(need)
       .subscribe(() => this.getNeeds());
   }
 
+  /**
+   * Adds a need, via Id and specified quantity, to a helper's funding basket, ensuring the quantity is valid before attempting to add.
+   * @param id | The id of the need to be added to the funding basket
+   * @param amount | The specified quantity of the need to be added to the funding basket (as a string on input).
+   * @returns | void
+   */
   addToFundingBasket(id:number, amount:string): void{
+    // Log the action of adding a need to the funding basket.
     console.log(`Adding need with ID ${id} and amount ${amount} to funding basket.`);
+
     // Convert the amount to a number
     const quantity = Number(amount);
 
@@ -81,6 +124,11 @@ export class UserPage implements OnInit {
       .subscribe(() => this.basketService.getBasket());
   }
 
+  /**
+   * Helper method to check if a need is already in the funding basket.
+   * @param needId | The ID of the need to check in the funding basket.
+   * @returns | A boolean indicating whether that need is in the funding basket.
+   */
   isInBasket(needId: number): boolean {
     return needId in this.basketService.basket();
   }
