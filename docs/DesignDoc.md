@@ -143,10 +143,11 @@ The UI will start at the sign in page, and redirect depending on the username th
   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
-~ NeedController
-~ UserController
-~ LogIntercepter
-~ UserInterceptor
+~ NeedController - This class is responsible for processing requests relating to Needs and returning a HTTP status
+~ UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
+~ LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
+~ UserInterceptor - This class is responsible for inspecting or modifying incoming HTTP requests into UserService and outgoing
+
 
 > 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
@@ -166,12 +167,12 @@ The UI will start at the sign in page, and redirect depending on the username th
 ~ UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
-~ BasketService
-~ NeedService
-~ UserService
-~ FundingBasket
-~ Need
-~ User
+~ BasketService - This class is responsible for the business logic of the funding basket entity.
+~ NeedService - This class is responsible for the business logic of the need entity.
+~ UserService - This class is responsible for the business logic of the user entity.
+~ FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
+~ Need - This class is an entity that contains information of a need that users can access and manipulate through the ui.
+~ User - This class is an entity that represents the user of the application who is either a helper or manager.
 
 
 
@@ -183,11 +184,12 @@ The UI will start at the sign in page, and redirect depending on the username th
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 
-~ NeedRepository
-~ NeedFileRepository
-~ Repository
-~ UserFileRespository
-~ UserRepository
+~ NeedRepository - This interface allows for Open/Closed principle and it disallows directly accessing the NeedFileRepository
+~ NeedFileRepository - This class is responsible for fetching and handling data in the JSON for Needs
+~ Repository - This interface makes it so no changes are necessary in the future and other Repository types can implement it
+~ UserFileRespository - This class is responsible for fetching and handling data in the JSON for Users
+~ UserRepository - This interface allows for Open/Closed principle and it disallows directly accessing the UserFileRepository
+
 
 >
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
@@ -262,3 +264,6 @@ TODO!!!!(8)
 ~ 2026/09/20: Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
 ~ 2026/09/24: Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
 ~ 2026/09/29: Sprint 1: Sprint 1 completed
+~ 2026/10/1: Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
+~ 2026/10/8: Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
+~ 2026/10/21: Sprint 2: Sprint 2 completed
