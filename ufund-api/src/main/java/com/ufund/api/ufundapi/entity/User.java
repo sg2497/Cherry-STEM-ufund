@@ -15,10 +15,13 @@ public class User {
     private String username;
 
     @JsonProperty("id")
-    private final int id;
+    private final long id;
 
     @JsonProperty("role")
     private Role role;
+
+    @JsonProperty("basket")
+    private FundingBasket basket;
 
     /**
      * Constructs a new User with the specified username, new ID, and role.
@@ -26,17 +29,24 @@ public class User {
      * @param id the ID of the user
      * @param role the role of the user
      */
-    public User(String username, int id, Role role) {
+    public User(String username, long id, Role role) {
         this.username = username;
         this.id = id;
         this.role = role;
+
+        if(role.equals(Role.HELPER)){
+            this.basket = new FundingBasket();
+        }
+        else{
+            this.basket = null;
+        }
     }
 
     /**
      * Returns the ID of the user.
      * @return id of the user
      */
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -63,6 +73,26 @@ public class User {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    public FundingBasket getBasket() {
+        return basket;
+    }
+
+    // public boolean addToBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.addNeed(need.getId(), need.getQuantity());
+    //     return true;
+    // }
+    
+    // public boolean removeFromBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.removeNeed(need.getId());
+    //     return true;
+    // }
 
     /** 
      * {@inheritDoc}

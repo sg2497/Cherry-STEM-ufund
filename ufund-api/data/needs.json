@@ -1,1 +1,1 @@
-[{"name":"help","cost":60.0,"quantity":200,"type":"test","id":4},{"name":"computer","cost":4.0,"quantity":6,"type":"tech","id":13},{"name":"composition book","cost":4.0,"quantity":3,"type":"book","id":14}]
+[{"name":"ipads","cost":100.0,"quantity":6,"type":"Electronics","id":2},{"name":"chromebooks","cost":200.0,"quantity":25,"type":"Electronics","id":1}]

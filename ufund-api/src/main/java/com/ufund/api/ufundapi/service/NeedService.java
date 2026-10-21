@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
+import java.util.Map;
 
 /**
  * 
@@ -146,4 +147,63 @@ public class NeedService {
             return Optional.of(createdNeed);
         }
     }
+
+    /**
+     * Retrieves a need by its ID. Returns an empty Optional if the need is not found.
+     * @param id | ID of the need to retrieve
+     * @return | An Optional containing the need if found, or empty if not found
+     */
+    public Optional<Need> getById(Long id) {
+        synchronized (lock) {
+            Need need = needRepository.findById(id);
+            if (need == null) {
+                return Optional.empty();
+            }
+            return Optional.of(need);
+        }
+    }
+
+    /**
+ * Funds the given needs from a helper's basket.
+ * Every item is checked before anything changes, so either the whole basket is
+ * funded or nothing is.
+ *
+ * @param items | needId -> quantity being funded
+ * @return | true if every item was funded, false if any need is missing or doesn't
+ *           need that many anymore (nothing is changed in that case)
+ */
+public boolean fund(Map<Long, Long> needs) {
+    synchronized (lock) {
+        // 1. Check everything first
+        for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
+            Need need = needRepository.findById(needEntry.getKey());
+            long amount = needEntry.getValue();
+
+            if (need == null) {
+                logger.warn("Checkout failed, need no longer exists: {}", needEntry.getKey());
+                return false;
+            }
+            if (amount < 1 || amount > need.getQuantity()) {
+                logger.warn("Checkout failed, invalid amount {} for {}", amount, need.getName());
+                return false;
+            }
+        }
+
+        // 2. Everything is valid, so apply it
+        for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
+            Need need = needRepository.findById(needEntry.getKey());
+            long remaining = need.getQuantity() - needEntry.getValue();
+
+            if (remaining == 0) {
+                needRepository.delete(need.getName());      // fully funded, so remove it from the cupboard
+                logger.info("Need fully funded and removed: {}", need);
+            } else {
+                need.setQuantity(remaining);                // partly funded, so lower the quantity
+                needRepository.save(need);
+                logger.info("Need partially funded: {} ({} still needed)", need, remaining);
+            }
+        }
+        return true;
+    }
+}
 }
