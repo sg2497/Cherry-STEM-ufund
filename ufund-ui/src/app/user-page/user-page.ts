@@ -66,8 +66,19 @@ export class UserPage implements OnInit {
   }
 
   addToFundingBasket(id:number, amount:string): void{
-    this.basketService.addToBasket(id, +amount)
-      .subscribe(() => this.basketService.getNeeds())
+    console.log(`Adding need with ID ${id} and amount ${amount} to funding basket.`);
+    // Convert the amount to a number
+    const quantity = Number(amount);
+
+    // Check if the quantity is a valid integer that is greater than 1
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      console.error(`Invalid quantity: ${amount}`);
+      return;
+    }
+
+    // If passes the test then add to basket
+    this.basketService.addToBasket(id, quantity)
+      .subscribe(() => this.basketService.getBasket());
   }
 
 }

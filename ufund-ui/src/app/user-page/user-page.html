@@ -64,7 +64,7 @@
             <app-manager-tools (needCreated)="getNeeds()"></app-manager-tools>
         }
         @else(){
-            <app-helper-tools></app-helper-tools>
+            <app-helper-tools [needs]="needs()" (checkedOut)="getNeeds()"></app-helper-tools>
         }
     </div>
 </div>

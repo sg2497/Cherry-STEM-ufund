@@ -16,16 +16,18 @@ export class BasketService {
     }
 
 
-    getNeeds(): Observable<Basket> {
+    getBasket(): Observable<Basket> {
         console.log("HELP");
         return this.http.get<Basket>(`http://localhost:8080/users/basket`).pipe(
             tap(basket => this.basket.set(basket))
         );
     }
 
-    addToBasket(id:number, amount:number): Observable<Basket> {
-        console.log(id, amount);
-        return this.http.put<Basket>(`http://localhost:8080/users/basket`, {id, amount}, this.httpOptions);
+    addToBasket(needId:number, quantity:number): Observable<Basket> {
+        console.log(needId, quantity);
+        return this.http.put<Basket>(`http://localhost:8080/users/basket`, {needId, quantity}, this.httpOptions).pipe(
+            tap(basket => this.basket.set(basket))
+        );
     }
 
     removeFromBasket(id:number): Observable<Basket> {
@@ -33,14 +35,9 @@ export class BasketService {
             tap(basket => this.basket.set(basket))
         );
     }
-    clearBasket(): Observable<Basket> {
-        return this.http.delete<Basket>(`http://localhost:8080/users/basket`, this.httpOptions).pipe(
-            tap(basket => this.basket.set(basket))
+    checkout(): Observable<void> {
+        return this.http.post<void>(`http://localhost:8080/users/checkout`, null).pipe(
+            tap(() => this.basket.set({}))
         );
     }
-
-
-
-
-
 }

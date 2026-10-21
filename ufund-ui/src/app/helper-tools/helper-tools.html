@@ -1,21 +1,24 @@
 <h4>Funding Basket</h4>
-<div id = fundingBasket>
-    @for (need of needs(); track need.id){
-        <div class = need>
-            <p class = attribute> {{need.name}} </p>
-            <div class = attribute id = amount>
-                <p>Amount: 20</p> 
-                <div id = amountButtons>
-                    <button class = amountButton>+</button>
-                    <button class = amountButton>-</button>
-                </div>
-            </div>
-            <p class = attribute>Total: 20</p>
-            <button id = deleteButton>🗑️</button>
+@for (item of items(); track item.need!.id) {
+  <div class="need">
+    <p>{{ item.need!.name }}</p>
+    <div class = attribute id = amount>
+        <p>Amount: {{ item.quantity }}</p>
+        <div id = amountButtons>
+            <button class = amountButton>+</button>
+            <button class = amountButton>-</button>
         </div>
-    }
-</div>
-<div id = "checkout">
-    <p class = checkoutInfo>Total: 1 million doll hairs</p>
-    <button class = checkoutInfo id = checkoutButton>Checkout 🛒</button>
+    </div>
+    <p>Total: ${{ item.need!.cost * item.quantity }}</p>
+    <button (click)="basketService.removeFromBasket(item.need!.id).subscribe()">🗑️</button>
+  </div>
+} @empty {
+  <p>Your basket is empty.</p>
+}
+
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+<div id="checkout">
+  <p>Total: ${{ total() }}</p>
+  <button (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
 </div>
