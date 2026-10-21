@@ -78,22 +78,6 @@ public class User {
         return basket;
     }
 
-    // public boolean addToBasket(Need need){
-    //     if (role.equals(Role.MANAGER)){
-    //         return false;
-    //     }
-    //     this.basket.addNeed(need.getId(), need.getQuantity());
-    //     return true;
-    // }
-    
-    // public boolean removeFromBasket(Need need){
-    //     if (role.equals(Role.MANAGER)){
-    //         return false;
-    //     }
-    //     this.basket.removeNeed(need.getId());
-    //     return true;
-    // }
-
     /** 
      * {@inheritDoc}
      */
