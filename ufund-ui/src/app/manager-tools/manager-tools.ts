@@ -8,6 +8,8 @@ import { CupboardService } from '../cupboard.service';
   styleUrl: './manager-tools.css',
   templateUrl: './manager-tools.html',
 })
+
+// Handles all of the things the manager will need to do from the manager tools page
 export class ManagerTools {
   private cupboardService: CupboardService = inject(CupboardService);
   protected error = signal<string | null>(null);

@@ -4,27 +4,36 @@ import { UserPage } from './user-page/user-page';
 import { ManagerTools } from './manager-tools/manager-tools';
 import { HelperTools } from './helper-tools/helper-tools';
 
+
+// Defines all of the routes for the UI
 export const routes: Routes = [
+    // Route for the sign-in page
     {
         path: 'signin', 
         component: SignInPage,
     },
 
+    // Route for the user page, which will contain a manager or a helper page
     {
         path: 'user', 
         component: UserPage,  
     },
 
+    // Route for the manager tools page, which will be displayed when a manager is logged in
     {
         path: 'user/manager',
         component: ManagerTools,
     },
 
+
+    // Route for the helper tools page, which will be displayed when a helper is logged in
     {
         path: 'user/helper',
         component: HelperTools,
     },
 
+
+    // Default route, to be redirected to the sign in page
     {
         path: '',
         redirectTo: 'signin',

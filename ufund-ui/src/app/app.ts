@@ -14,6 +14,10 @@ export class App {
 
   constructor(private userService: UserService, private router: Router) {}
 
+
+  /**
+   * Logs the current user out
+   */
   logout() {
     this.userService.logout().subscribe(
       {
