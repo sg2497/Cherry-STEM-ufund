@@ -6,7 +6,7 @@
 
 /* Ids */
 #signInBox {
-    background-color: antiquewhite;
+    background-color: var(--pageBackgroundColor);
     width: 20vw;
     height: 10vw; 
     margin-left: 40%;
@@ -20,16 +20,15 @@
 
 
 #signInTitle{
-    background: rgb(93, 26, 37);
-    border: 2px solid black;
+    color: var(--pageBackgroundColor);
+    background: var(--pageBackgroundColor);
     text-align: center;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
-    color: rgb(218, 165, 183);
     height: 50%;
 }
 
 #signInQuery{
-    background-color:antiquewhite;
+    background-color: var(--pageBackgroundColor);
     text-align: center;
 }

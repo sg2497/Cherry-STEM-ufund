@@ -1,10 +1,18 @@
 <div class = "Page">
   <div id = "header">
-    <img src="/images/Cherry_STEM_Logo.png" id = "logoImg">
-    @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
-      <p>{{this.userService.username()}}</p>
-      <button id="logout" type = "button" (click)="logout()">Log Out</button>
-    }
+    <div id = logoImg>
+      <img src="/images/Cherry_STEM_Logo.png" id = "logoImg">
+    </div>
+      @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
+        <div id = userInfo>
+          <div id = userName>
+            <p>Username: {{this.userService.username()}}</p>
+          </div>
+          <div id = logout>
+            <button id="logoutButton" type = "button" (click)="logout()">Log Out</button>
+          </div>
+        </div>
+      }
   </div>
   <div id = "currentPage">
     <router-outlet></router-outlet>

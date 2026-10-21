@@ -1,7 +1,7 @@
 <h4>Funding Basket</h4>
 @for (item of items(); track item.need!.id) {
   <div class="need">
-    <p>{{ item.need!.name }}</p>
+    <p class = attribute>{{ item.need!.name }}</p>
     <div class = attribute id = amount>
         <p>Amount: {{ item.quantity }}</p>
         <div id = amountButtons>
@@ -9,8 +9,8 @@
             <button class = amountButton (click)="basketService.addToBasket(item.need!.id, item.quantity - 1).subscribe()">-</button>
         </div>
     </div>
-    <p>Total: ${{ item.need!.cost * item.quantity }}</p>
-    <button (click)="basketService.removeFromBasket(item.need!.id).subscribe()">🗑️</button>
+    <p id = attribute>Total: ${{ item.need!.cost * item.quantity }}</p>
+    <button id = amountButtons (click)="basketService.removeFromBasket(item.need!.id).subscribe()">🗑️</button>
   </div>
 } @empty {
   <p>Your basket is empty.</p>
@@ -19,6 +19,10 @@
 @if (error()) { <p class="error">{{ error() }}</p> }
 
 <div id="checkout">
-  <p>Total: ${{ total() }}</p>
-  <button (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
+  <div id = total>
+    <p>Total: ${{ total() }}</p>
+  </div>
+  <div id = checkoutButton>
+    <button (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
+  </div>
 </div>

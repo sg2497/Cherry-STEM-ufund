@@ -1,57 +1,33 @@
-:root{
-    --backgroundColor: rgb(240, 204, 216);
-}
-
-button{
-  border-radius: 5px;
-}
-
-
-/*Classes*/
-.need{
-    background-color: tomato;
-    width: 13vw;
-    height: 25vh;
-    margin-right: 2vw;
-    margin-top: 2vh;
-    margin-bottom: 2vh;
-    border-radius: 5px;
-
-}
-
-
-/*Need Classes*/
-.needName{
-    text-align: center;
-}
-
-.needAttributes{
-    /* background-color: yellow; */
-    display: flex;
-    flex-direction: row;
-}
-
-.attribute{
-    width: 50%;
-    text-align: center;
-}
-
-.needButtons{
-    text-align: center;
-    display: flex;
-    flex-direction: row;
-}
-
 .button{
     margin-left: 2vw;
 }
 
-/*Ids*/
 #userPage{
     display: flex;
     flex-direction: row;
 }
 
+
+#userTools{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    background-color: var(--backgroundColor);
+}
+
+#amountInput{
+    margin: 2%;
+    width: 20%;
+}
+
+
+.editInput{
+    width:40%;
+}
+
+
+/*-------------------------------------Styling for need cupboard---------------------------------------- */
+/* Entire needs cupboard */
 #needsCupboard {
     background-color: var(--backgroundColor);
     width: 60%;
@@ -70,20 +46,40 @@ button{
     gap: 10px;
     height: 100dvh;
 }
+/*-------------------------------------Styling for each need card---------------------------------------- */
+/*Entire need card*/
+.need{
+    background-color: var(--needColor);
+    width: 13vw;
+    height: 25vh;
+    margin-right: 2vw;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    border-radius: 5px;
 
-#userTools{
+}
+
+/*div with name of need*/
+.needName{
+    text-align: center;
+}
+
+/*div with cost and quantity fields*/
+.needAttributes{
     display: flex;
-    flex-direction: column;
-    width: 40%;
-    background-color: var(--backgroundColor);
+    flex-direction: row;
 }
 
-#amountInput{
-    margin: 2%;
-    width: 20%;
+/*individual cost and quantity fields*/
+.attribute{
+    width: 50%;
+    text-align: center;
 }
 
-
-.editInput{
-    width:40%;
+/*buttons to edit the need*/
+.needButtons{
+    text-align: center;
+    display: flex;
+    flex-direction: row;
 }
+

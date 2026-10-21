@@ -16,6 +16,6 @@ button{
 }
 
 .error{
-  color: red;
+  color: var(--errorTextColor);
   font-weight: bold;
 }
