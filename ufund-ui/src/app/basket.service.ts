@@ -1,24 +1,46 @@
-import { Service,inject } from '@angular/core';
+import { Service,inject, signal } from '@angular/core';
 import { Need } from './need'
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+export type Basket = Record<number, number>;
 
 @Service()
 export class BasketService {
     private http: HttpClient = inject(HttpClient);
+
+    readonly basket = signal<Basket>({});
+
     private httpOptions = {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' })
     }
 
 
-    getNeeds(): Observable<Need[]> {
+    getNeeds(): Observable<Basket> {
         console.log("HELP");
-        return this.http.get<Need[]>(`http://localhost:8080/users/basket`);
+        return this.http.get<Basket>(`http://localhost:8080/users/basket`).pipe(
+            tap(basket => this.basket.set(basket))
+        );
     }
 
-    addToBasket(id:number, amount:number): Observable<Need> {
+    addToBasket(id:number, amount:number): Observable<Basket> {
         console.log(id, amount);
-        return this.http.post<Need>(`http://localhost:8080/users/basket`, {id, amount}, this.httpOptions);
+        return this.http.put<Basket>(`http://localhost:8080/users/basket`, {id, amount}, this.httpOptions);
     }
+
+    removeFromBasket(id:number): Observable<Basket> {
+        return this.http.delete<Basket>(`http://localhost:8080/users/basket/${id}`, this.httpOptions).pipe(
+            tap(basket => this.basket.set(basket))
+        );
+    }
+    clearBasket(): Observable<Basket> {
+        return this.http.delete<Basket>(`http://localhost:8080/users/basket`, this.httpOptions).pipe(
+            tap(basket => this.basket.set(basket))
+        );
+    }
+
+
+
+
 
 }
