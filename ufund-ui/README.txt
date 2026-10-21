@@ -26,4 +26,16 @@ UserPage - Helper Version
     all of the elements currently in the users funding basket, and show the current total along with a checkout 
     button. These functionalities are handled by the 'basket.service.ts' file, which manages all of the helper 
     actions.
+Resources:
+- https://angular.love/tap-rxjs-reference
+- https://angular.dev/guide/templates/pipes
+- https://www.delftstack.com/howto/angular/session-storage-in-angular/ 
+- https://angular.dev/api/common/http/withInterceptors
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent 
+- https://angularindepth.com/article/angular-signals-complete-guide/ 
+- https://angular.dev/guide/http/setup
+- https://angular.dev/guide/templates/control-flow 
+- https://angular.dev/guide/routing/navigate-to-routes 
+- https://blog.angular-university.io/angular-jwt-authentication/
+- https://v17.angular.io/api/core/computed
 
