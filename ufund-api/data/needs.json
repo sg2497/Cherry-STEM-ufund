@@ -1,1 +1,5 @@
-[{"name":"ipads","cost":100.0,"quantity":10,"type":"Electronics","id":2},{"name":"chromebooks","cost":200.0,"quantity":25,"type":"Electronics","id":1}]
+<<<<<<< HEAD
+[{"name":"ipads","cost":100.0,"quantity":6,"type":"Electronics","id":2},{"name":"chromebooks","cost":200.0,"quantity":25,"type":"Electronics","id":1}]
+=======
+[]
+>>>>>>> 20f4bdb2e4e452a69589b6d0f3ca35de92960bfe

@@ -1,0 +1,21 @@
+html, body {
+  width: 10%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ensures padding doesn't add to total width */
+}
+
+#id{
+  display:flex;
+  flex-direction: column;
+}
+
+
+button{
+  border-radius: 5px;
+}
+
+.error{
+  color: var(--errorTextColor);
+  font-weight: bold;
+}

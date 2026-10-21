@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root{
+    --textColor:  rgb(32, 0, 2);
+    --navBackgroundColor:  rgb(173, 201, 173);
+    --needColor: tomato;
+    --pageBackgroundColor: rgb(240, 204, 216);
+    --errorTextColor: tomato;
+}
+
+*{
+    color: var(--textColor);
+}
+
+
+button{
+  border-radius: 5px;
+}

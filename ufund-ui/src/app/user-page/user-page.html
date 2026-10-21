@@ -1,13 +1,76 @@
 <div id="userPage">
     <div id="needsCupboard">
-        <h3>Needs Cupboard</h3>
+        <div class = "title">
+            <h3>Needs Cupboard</h3>
+        </div>
+        Search Needs: <input type="search" placeholder="Need Name" id="search-box"(input)="onInput($event)" />
         <div id="needs">
             @for (need of needs(); track need.id){
-                <a [routerLink] = "['/needs',need.name]">{{need.id}} {{need.name}}</a>
+                <div class = need> 
+                    @if (!isEditing){
+                        <div class = needName>
+                            <p>{{need.name}}</p>
+                        </div>  
+                        <div class = needAttributes>
+                            <div class = attribute id = quantity>
+                                <p># Needed: {{need.quantity}}</p>
+                            </div>
+                            <div class = attribute id = cost>
+                                <p>Cost: ${{need.cost}}</p>
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class = needName>
+                            <p>{{need.name}}</p>
+                        </div>  
+                        <div class = needAttributes>
+                            <div class = attribute id = quantity>
+                                <p># Needed: <input class = editInput type="number" min=0 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" /></p>
+                            </div>
+                            <div class = attribute id = cost>
+                                <p>Cost: $ <input class = editInput type="number"min="0" max="1000" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" /></p>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (userService.role() === 'MANAGER'){
+                        @if (!isEditing) {
+                            <div class = needButtons>
+                                <button class = button type="button" (click)="deleteNeed(need.name)">🗑️</button>
+                                <button class = button type="button" (click)="toggleEdit()">✏️</button>
+                            </div>
+                        }
+                        @else {
+                            <div  class = needButtons>
+                                <button  class = button type="button" (click)="toggleEdit(); updateNeed(need)">💾</button>
+                            </div>
+                        }
+                    }
+                    @else {
+                        <div class = needButtons>
+                            @if(!isInBasket(need.id)){
+                                <input id = amountInput type="number" min="0" max={{need.quantity}} oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
+                                <button (click)="addToFundingBasket(need.id, amount.value)">Add to basket</button>
+                        
+                            } 
+                            @else {
+                                <p>Item already in basket</p>
+                            }
+                        </div>
+                    }        
+                </div>
+            } @empty {
+                <p> No needs found. </p>
             }
         </div>
     </div>
     <div id="userTools">
-            
+        @if (userService.role() === 'MANAGER'){
+            <app-manager-tools (needCreated)="getNeeds()"></app-manager-tools>
+        }
+        @else(){
+            <app-helper-tools [needs]="needs()" (checkedOut)="getNeeds()"></app-helper-tools>
+        }
     </div>
 </div>

@@ -35,7 +35,7 @@ public class UserInterceptor implements HandlerInterceptor {
         this.userService = userService;
     }
 
-    /**    (non-Javadoc)
+    /**   
      * Intercepts the incoming request and runs before the controller.
      * It checks if the desired action is applicable within the role. 
      * Returning false will stop the request entirely.
@@ -52,18 +52,20 @@ public class UserInterceptor implements HandlerInterceptor {
         }
         String token = extractToken(request);
         Optional<User> user = userService.getUserForToken(token);
+        // If the user is not found, reject the request immediately
         if (user.isEmpty()){
             logger.warn("Rejected unauthenticated request: {} {}", request.getMethod(), request.getRequestURI());
             response.setStatus(HttpStatus.FORBIDDEN.value());
             return false;
         }
+        // Check for role requirements if any
         RoleRequired roleRequired = findRequiredRole(method);
         if (roleRequired != null && user.get().getRole() != roleRequired.value()){
             logger.warn("Rejected {} for {} {}", user.get(), request.getMethod(), request.getRequestURI());
             response.setStatus(HttpStatus.FORBIDDEN.value());
             return false;
         }
-
+        // Attach the user and token to the request which will be used in the controller methods
         request.setAttribute(USER, user.get());
         request.setAttribute(TOKEN, token);
         return true;

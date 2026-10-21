@@ -9,17 +9,19 @@ import java.util.Objects;
 
 public class User {
 
-    private static final String STRING_FORMAT = "Need [%s]";
-    private static int nextId = 0;
+    private static final String STRING_FORMAT = "User [%s]";
    
     @JsonProperty("username")
     private String username;
 
     @JsonProperty("id")
-    private long id;
+    private final long id;
 
     @JsonProperty("role")
     private Role role;
+
+    @JsonProperty("basket")
+    private FundingBasket basket;
 
     /**
      * Constructs a new User with the specified username, new ID, and role.
@@ -27,11 +29,17 @@ public class User {
      * @param id the ID of the user
      * @param role the role of the user
      */
-    public User(String username, Role role) {
+    public User(String username, long id, Role role) {
         this.username = username;
-        this.id = nextId;
-        nextId++;
+        this.id = id;
         this.role = role;
+
+        if(role.equals(Role.HELPER)){
+            this.basket = new FundingBasket();
+        }
+        else{
+            this.basket = null;
+        }
     }
 
     /**
@@ -65,6 +73,26 @@ public class User {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    public FundingBasket getBasket() {
+        return basket;
+    }
+
+    // public boolean addToBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.addNeed(need.getId(), need.getQuantity());
+    //     return true;
+    // }
+    
+    // public boolean removeFromBasket(Need need){
+    //     if (role.equals(Role.MANAGER)){
+    //         return false;
+    //     }
+    //     this.basket.removeNeed(need.getId());
+    //     return true;
+    // }
 
     /** 
      * {@inheritDoc}

@@ -1,16 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, inject,output } from '@angular/core';
+import {debounceTime, distinctUntilChanged, Subject} from 'rxjs';
+import { SignInBox } from '../sign-in-box/sign-in-box';
+import { UserService } from '../user.service';
+import { Router, RouterLink } from '@angular/router';
+
 
 @Component({
-  imports: [],
+  imports: [SignInBox],
   selector: 'app-sign-in-page',
   styleUrl: './sign-in-page.css',
   templateUrl: './sign-in-page.html',
 })
 export class SignInPage {
+  private userService: UserService = inject(UserService);
 
-  onInput(event: Event) {
-    const input = event.target as HTMLInputElement;
-    console.log(input.value)
-  }
+  private router = inject(Router);
+
+  // Method to handle sign-in action
+  signIn(username: string) {
+    console.log(this.userService.role);
+    username = username.trim();
+    if (!username) return;
+    // Login with the given usrname in the UserSevice.ts
+    this.userService.login(username).subscribe({
+      next: () => this.router.navigate(['/user']),
+      error: (err) => { /* Handle error */ }
+  });
+}
 
 }

@@ -11,18 +11,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Need {
 
     private static final String STRING_FORMAT = "Need [%s]";
-    private static int nextId = 1;
     @JsonProperty("name")
     private String name;
 
     @JsonProperty("id")
-    private int id;
+    private final long id;
 
     @JsonProperty("cost")
     private double cost;
 
     @JsonProperty("quantity")
-    private Long quantity;
+    private long quantity;
 
     @JsonProperty("type")
     private String type;
@@ -33,10 +32,12 @@ public class Need {
      * @param name The name of the need
      * @param cost The cost of the need
      * @param quantity The amount of the need
+     * @param type The type of the need
+     * @param id The ID of the need
      */
-    public Need(String name, double cost, Long quantity, String type){
+    public Need(String name, double cost, long quantity, String type, long id){
         this.name=name;
-        this.id = 0;
+        this.id = id;
         this.cost=cost;
         this.quantity=quantity;
         this.type=type;
@@ -56,7 +57,7 @@ public class Need {
      * 
      * @return The id of the need
      */
-    public int getId(){
+    public long getId(){
         return this.id;
     }
     /**
@@ -90,7 +91,7 @@ public class Need {
      * 
      * @return The quantity of the need
      */
-    public Long getQuantity(){
+    public long getQuantity(){
         return this.quantity;
     }
     /**
@@ -98,7 +99,7 @@ public class Need {
      * 
      * @param quantity Amount to be set
      */
-    public void setQuantity(Long quantity){
+    public void setQuantity(long quantity){
         this.quantity=quantity;
     }
 
@@ -108,9 +109,7 @@ public class Need {
     public void setType(String type){
         this.type=type;
     }
-    public void setId(){
-        this.id=nextId++;
-    }
+
     /**
      * {@inheritDoc}
      */

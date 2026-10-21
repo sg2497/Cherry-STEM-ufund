@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.OptionalLong;
+import java.util.stream.LongStream;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
@@ -22,6 +24,8 @@ public class NeedFileRepository implements NeedRepository {
 
     private final Path path;
 
+    private long nextId;
+
     public NeedFileRepository(@Value("${needs.file}") String filename, ObjectMapper objectMapper){
         this.path = Path.of(filename);
         this.objectMapper=objectMapper;
@@ -30,6 +34,16 @@ public class NeedFileRepository implements NeedRepository {
 
     private Map<String, Need> load(){
         List<Need> list = objectMapper.readerForListOf(Need.class).readValue(path);
+        
+        // Turn the list of needs into a stream of just their ids
+        LongStream ids = list.stream().mapToLong(Need::getId);
+
+        // Find the largest id out of the current needs
+        OptionalLong maxId = ids.max();
+
+        // Set the next ID to the current highest and add 1
+        nextId = maxId.orElse(0) + 1;
+
         return list.stream().collect(Collectors.toMap(n -> n.getName().toLowerCase(), n -> n));
     }
 
@@ -37,6 +51,25 @@ public class NeedFileRepository implements NeedRepository {
         objectMapper.writeValue(path, needs.values());
     }
 
+    @Override 
+    public long nextId() {
+        return nextId++;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Need findById(long id) {
+        // Find the need with the matching ID
+        // Stream through all the needs and filter by the given ID
+        // A little more complicated then finding by the name since the map does not include IDs
+        // May change to just finding by id in a future implementation to improve efficiency
+        return needs.values().stream()
+                .filter(n -> n.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
 
     /**
      * {@inheritDoc}
