@@ -59,10 +59,6 @@ export class UserPage implements OnInit {
   }
 
   updateNeed(need: Need): void{
-    if (need.cost <= 0){
-        this.error.set('All fields are required');
-        return;
-    }
     this.cupboardService.updateNeed(need)
       .subscribe(() => this.getNeeds());
   }

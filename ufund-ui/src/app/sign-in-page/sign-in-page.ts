@@ -18,6 +18,7 @@ export class SignInPage {
 
   // Method to handle sign-in action
   signIn(username: string) {
+    console.log(this.userService.role);
     username = username.trim();
     if (!username) return;
     // Login with the given usrname in the UserSevice.ts
