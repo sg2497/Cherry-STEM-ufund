@@ -22,7 +22,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectReader;
 
 /**
- * The unit test suite for the NeedService class
+ * The unit test suite for the UserFileRepository class
  *
  * @author Shaurya Gupta
  */

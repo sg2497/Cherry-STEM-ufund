@@ -12,9 +12,10 @@ geometry: margin=1in
 * Team name: CherrySTEM
 * Team members
   * NATHAN
-  * MEMBER2
-  * MEMBER3
-  * MEMBER4
+  * SHAURYA
+  * IZZY
+  * ODIN
+  * CAMERON
 
 ## Executive Summary
 
