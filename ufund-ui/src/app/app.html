@@ -2,7 +2,8 @@
   <div id = "header">
     <img src="/images/Cherry_STEM_Logo.png" id = "logoImg">
     @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
-        <button id="logout" type = "button" (click)="logout()">Log Out</button>
+      <p>{{this.userService.username()}}</p>
+      <button id="logout" type = "button" (click)="logout()">Log Out</button>
     }
   </div>
   <div id = "currentPage">

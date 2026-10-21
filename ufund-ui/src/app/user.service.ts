@@ -12,6 +12,7 @@ export class UserService {
     // Signals to store the authentication token and user role
     readonly token = signal<string | null>(sessionStorage.getItem('token'));
     readonly role  = signal<'MANAGER' | 'HELPER' | null>(sessionStorage.getItem('role') as any);
+    readonly username = signal<string | null>(sessionStorage.getItem('username'));
 
     // Login method takes in a username and returns an observable that emits the authentication response
     login(username: string) {
@@ -19,10 +20,11 @@ export class UserService {
       'http://localhost:8080/users/login', { username })
       // On tap the signal values are updated and stored in the sessionStorage
       .pipe(tap(res => {
-      this.token.set(res.token); this.role.set(res.role);
+      this.token.set(res.token); this.role.set(res.role); this.username.set(res.username);
       sessionStorage.setItem('token', res.token);
       sessionStorage.setItem('role', res.role);
-      console.log(this.token(), this.role());
+      sessionStorage.setItem('username', res.username);
+      console.log(this.token(), this.role(), this.username());
       }));
     }
 
@@ -32,6 +34,7 @@ export class UserService {
       ).pipe(finalize(() => {
         this.token.set(null);
         this.role.set(null);
+        this.username.set(null);
         sessionStorage.removeItem('token');
         sessionStorage.removeItem('role');
       }));
