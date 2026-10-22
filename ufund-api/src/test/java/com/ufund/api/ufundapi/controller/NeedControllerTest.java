@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
 import java.util.Collections;
 
 
@@ -59,7 +60,6 @@ public class NeedControllerTest {
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertEquals(need, response.getBody());
     }
-
     @Test 
     public void create_duplicate(){
         // setup
@@ -73,7 +73,6 @@ public class NeedControllerTest {
         // check
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
     }
-
     @Test
     public void create_missing() {
         // Setup
@@ -166,9 +165,7 @@ public class NeedControllerTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(need, response.getBody());
     }
-
-
-     @Test
+    @Test
     public void update_emptyName_badRequest() {
         // Setup
         Need need = new Need("", (double)12, (long)6,"tech", needRepositoryMock.nextId());
@@ -177,6 +174,31 @@ public class NeedControllerTest {
         ResponseEntity<Need> response = needController.update(need);
         // check
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+
+        need = new Need(null, (double)12, (long)6,"tech", needRepositoryMock.nextId());
+
+        response = needController.update(need);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+    @Test
+    public void updateZeroNegVal() {
+        Need need = new Need("Test", -1, 1,"tech", 0);
+
+        ResponseEntity<Need> response = needController.update(need);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+
+        need = new Need("Test", 1, -1,"tech", 0);
+
+        response = needController.update(need);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+    @Test 
+    public void updateNotFound(){
+        Need need = new Need("Test", 1, 1,"tech", 0);
+        when(needServiceMock.update(need.getName(), need.getCost(), need.getQuantity(), need.getType())).thenReturn(Optional.empty());
+
+        ResponseEntity<Need> response = needController.update(need);
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
 
@@ -215,5 +237,33 @@ public class NeedControllerTest {
 
         // check
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test 
+    public void getSuccess(){
+        Need need = new Need("test", 0, 0, "test", 0);
+        when(needServiceMock.get(need.getName())).thenReturn(Optional.of(need));
+
+        ResponseEntity<Need> response = needController.get(need.getName());
+        assertEquals(need, response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+    @Test 
+    public void getNotFound(){
+        Need need = new Need("test", 0, 0, "test", 0);
+        when(needServiceMock.get(need.getName())).thenReturn(Optional.empty());
+
+        ResponseEntity<Need> response = needController.get(need.getName());
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+
+    @Test 
+    public void listTest(){
+        when(needServiceMock.getAllNeeds()).thenReturn(new ArrayList<Need>());
+
+        ResponseEntity<List<Need>> response = needController.list();
+        assertEquals(new ArrayList<Need>(), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 }
