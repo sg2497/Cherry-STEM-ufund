@@ -16,7 +16,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-
 import com.ufund.api.ufundapi.entity.Need;
 
 import tools.jackson.databind.ObjectMapper;
@@ -87,12 +86,44 @@ class NeedFileRepositoryTest {
     }
 
     @Test
+    public void testfindById() {
+        Need result = NeedFileRepository.findById(1);
+
+        assertEquals(testNeeds.get(0), result);
+    }
+
+    @Test
+    public void testnextId() {
+        long result = NeedFileRepository.nextId();
+
+        assertEquals(3L,result);
+    }
+    @Test
+    public void testfindByIdNotFound() {
+        Need result = NeedFileRepository.findById(3);
+
+        assertEquals(null,result);
+    }
+
+    @Test
     public void testFindByNameNotFound() {
         Optional<Need> result=NeedFileRepository.findByName("Charlie");
 
         assertTrue(result.isEmpty());
     }
 
+    @Test
+    public void testFindByNameContaining() {
+        List<Need> result = NeedFileRepository.findByNameContaining("Ali");
+
+        assertEquals(testNeeds.get(0), result.get(0));
+    }
+
+    public void testFindByNameContainingNotFound() {
+        List<Need> result = NeedFileRepository.findByNameContaining("cameron");
+
+        assertTrue(result.isEmpty());
+    }
 
     @Test
     public void testSave() {

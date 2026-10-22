@@ -4,8 +4,8 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.OptionalLong;
+import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -79,6 +79,7 @@ public class NeedFileRepository implements NeedRepository {
         return Optional.ofNullable(needs.get(name.toLowerCase()));
     }
     
+
 
     /**
      * {@inheritDoc}
