@@ -58,6 +58,44 @@ public class UserControllerTest {
     }
 
     @Test 
+    public void loginSuccess(){
+        when(userServiceMOCK.login(user.getUsername())).thenReturn(Optional.of(new UserService.Session(null, user)));
+        loginRequest = new LoginRequest(user.getUsername());
+
+        ResponseEntity<LoginResponse> response = userController.login(loginRequest);
+        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole()), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+    @Test 
+    public void loginNull(){
+        ResponseEntity<LoginResponse> response = userController.login(null);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+    @Test 
+    public void loginEmpty(){
+        when(userServiceMOCK.login(user.getUsername())).thenReturn(Optional.empty());
+        loginRequest = new LoginRequest(user.getUsername());
+
+        ResponseEntity<LoginResponse> response = userController.login(loginRequest);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test 
+    public void logoutTest(){
+        when(userServiceMOCK.logout(null)).thenReturn(true);
+
+        ResponseEntity<Void> response = userController.logout(null);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test 
+    public void meTest(){
+        ResponseEntity<LoginResponse> response = userController.me(user, null);
+        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole()), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test 
     public void getBasketSuccess(){
         when(basketServiceMOCK.getBasket(user.getId())).thenReturn(basket.getBasketNeeds());
         
