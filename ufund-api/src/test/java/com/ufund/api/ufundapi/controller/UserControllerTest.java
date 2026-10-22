@@ -1,0 +1,124 @@
+package com.ufund.api.ufundapi.controller;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import com.ufund.api.ufundapi.controller.UserController.BasketRequest;
+import com.ufund.api.ufundapi.controller.UserController.LoginRequest;
+import com.ufund.api.ufundapi.controller.UserController.LoginResponse;
+import com.ufund.api.ufundapi.entity.FundingBasket;
+import com.ufund.api.ufundapi.entity.Need;
+import com.ufund.api.ufundapi.entity.Role;
+import com.ufund.api.ufundapi.entity.User;
+import com.ufund.api.ufundapi.repository.UserRepository;
+import com.ufund.api.ufundapi.service.BasketService;
+import com.ufund.api.ufundapi.service.UserService;
+import com.ufund.api.ufundapi.service.BasketService.Condition;
+
+@Tag ("API-layer")
+public class UserControllerTest {
+    private UserController userController;
+    private UserService userServiceMOCK;
+    private UserRepository userRepositoryMOCK;
+    private BasketService basketServiceMOCK;
+
+    private LoginRequest loginRequest;
+    private LoginResponse loginResponse;
+    private BasketRequest basketRequest;
+
+    private User user;
+    private FundingBasket basket;
+    private Need need;
+
+
+    @BeforeEach
+    public void setupUserGroup(){
+        userRepositoryMOCK = mock(UserRepository.class);
+        userServiceMOCK = mock(UserService.class);
+        basketServiceMOCK = mock(BasketService.class);
+        userController = new UserController(userServiceMOCK, basketServiceMOCK);
+
+        user = new User("PNThrop", 0, Role.HELPER);
+        basket = new FundingBasket();
+        need = new Need("tst", 0, 0, null, 0);
+
+        basketRequest = new BasketRequest(0, 0);
+    }
+
+    @Test 
+    public void getBasketSuccess(){
+        when(basketServiceMOCK.getBasket(user.getId())).thenReturn(basket.getBasketNeeds());
+        
+        ResponseEntity<Map<Long, Long>> response = userController.getBasket(user);
+        assertEquals(basket.getBasketNeeds(), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test 
+    public void setBasketItemTest(){
+        when(basketServiceMOCK.addItemToBasket(user.getId(), basketRequest.needId(), basketRequest.quantity())).thenReturn(Condition.CLEAR);
+        
+        ResponseEntity<Map<Long, Long>> response = userController.setBasketItem(user, basketRequest);
+        assertEquals(basket.getBasketNeeds(), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+    @Test 
+    public void setBasketItemNeedNotFound(){
+        when(basketServiceMOCK.addItemToBasket(user.getId(), basketRequest.needId(), basketRequest.quantity())).thenReturn(Condition.NEED_NOT_FOUND);
+        
+        ResponseEntity<Map<Long, Long>> response = userController.setBasketItem(user, basketRequest);
+        assertEquals(ResponseEntity.notFound().build(), response);
+    }
+     @Test 
+    public void setBasketItemUserNotFound(){
+        when(basketServiceMOCK.addItemToBasket(user.getId(), basketRequest.needId(), basketRequest.quantity())).thenReturn(Condition.USER_NOT_FOUND);
+        
+        ResponseEntity<Map<Long, Long>> response = userController.setBasketItem(user, basketRequest);
+        assertEquals(ResponseEntity.notFound().build(), response);
+    }
+     @Test 
+    public void setBasketItemQtyErr(){
+        when(basketServiceMOCK.addItemToBasket(user.getId(), basketRequest.needId(), basketRequest.quantity())).thenReturn(Condition.QUANTITY_ERROR);
+        
+        ResponseEntity<Map<Long, Long>> response = userController.setBasketItem(user, basketRequest);
+        assertEquals(ResponseEntity.badRequest().build(), response);
+    }
+
+
+    @Test 
+    public void removeBasketItemTest(){
+        when(basketServiceMOCK.getBasket(user.getId())).thenReturn(basket.getBasketNeeds());
+        
+        ResponseEntity<Map<Long, Long>> response = userController.removeBasketItem(user,need.getId());
+        assertEquals(basket.getBasketNeeds(), response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+
+    @Test 
+    public void checkoutSuccess(){
+        when(basketServiceMOCK.checkout(user.getId())).thenReturn(true);
+        
+        ResponseEntity<Void> response = userController.checkout(user);
+        assertEquals(ResponseEntity.ok().build(), response);
+    }
+    @Test 
+    public void checkoutFailure(){
+        when(basketServiceMOCK.checkout(user.getId())).thenReturn(false);
+        
+        ResponseEntity<Void> response = userController.checkout(user);
+        assertEquals(ResponseEntity.status(HttpStatus.CONFLICT).build(), response);
+    }
+}
