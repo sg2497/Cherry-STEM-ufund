@@ -268,3 +268,4 @@ We achieved 83% code coverage, our target was 90%. We were very close to the tar
 ~ 2026/10/1: Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
 ~ 2026/10/8: Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
 ~ 2026/10/21: Sprint 2: Sprint 2 completed
+~ 2026/10/22: Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
