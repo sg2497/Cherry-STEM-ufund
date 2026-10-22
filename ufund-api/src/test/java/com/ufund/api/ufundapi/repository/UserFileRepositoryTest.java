@@ -129,4 +129,19 @@ class UserFileRepositoryTest {
         assertEquals(1, userFileRepository.findAll().size());
     }
 
+    @Test
+    public void testNextId(){
+        long nextId = userFileRepository.nextId();
+        assertEquals(1, nextId); 
+    }
+
+    // @Test 
+    // public void testFindById(){
+
+    //     Optional<User> result = userFileRepository.findById(1L);
+
+    //     assertTrue(result.isPresent());
+    //     assertEquals(testUsers.get(0), result.get());
+    // }
+
 }
