@@ -255,8 +255,9 @@ TODO!!!!! (7)
 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+![Code coverage report](CodeCoverageReport.png) 
 
-TODO!!!!(8)
+We achieved 83% code coverage, our target was 90%. We were very close to the target but due to timing constraints we did not have time to implement more test.
 
 
 ## Ongoing Rationale
