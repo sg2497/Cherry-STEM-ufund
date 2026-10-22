@@ -245,8 +245,8 @@ The data tier of our architecture stores all of the information that needs to be
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
+We have 12 user stories and all of them passed all of there acceptance criteria tests.
 
-TODO!!!!! (7)
 ### Unit Testing and Code Coverage
 > _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
 > achieved from unit testing of the code base. Discuss the team's
