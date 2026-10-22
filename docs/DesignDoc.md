@@ -255,10 +255,33 @@ We have 12 user stories and all of them passed all of there acceptance criteria 
 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
-![Code coverage report](CodeCoverageReport.png) 
+![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint2.png) 
 
-We achieved 83% code coverage, our target was 90%. We were very close to the target but due to timing constraints we did not have time to implement more test.
+We achieved 90% code coverage, which hits our goal. Our unit testing strategy entialed analyzing each method within each class, and seeing where response could differ based on the content and quality of given parameters. Due to the existence of our UserInterceptor class and it's importnace to authenticating HTTP Requests based on user tokens testing this class after implementation of SpringSecurity in Sprint 3 will be crucial. However, for this sprint we decided to not write any tests for our interceptors due to the time-consuming and complex nature of these tests. Examining the coverage report it can be seen that all layers have above 90% coverage besides the interceptor as adressed above. Now, we will look at each section's coverage in descending order.
 
+![Code Coverage Report Entity](CoverageScreenshots/CodeCoverageSprint2-Entity.png) 
+
+To begin, our entity elements have 99% coverage. The only notable gap is in the .equals method of the User class. Otherwise, all elements are tested properly in this section.
+
+![Code Coverage Report Controller](CoverageScreenshots/CodeCoverageSprint2-Controller.png) 
+
+The controller elements have 98% coverage. The only prevalent gaps are in the NeedController class with minimal testing on the catch section of the create method for the needs. All other Controller classes have 100% coverage.
+
+![Code Coverage Report Service](CoverageScreenshots/CodeCoverageSprint2-Service.png) 
+
+The service elements have 97% coverage. The only gap is in the NeedService class where there is zero coverage on the .getById(long) method. Once architectural mistakes on the backend are fixed in Sprint 3, this method will be tested thoroughly as we are moving to primarily finding needs by id instead of name.
+
+![Code Coverage Report Repository](CoverageScreenshots/CodeCoverageSprint2-Entity.png) 
+
+The repository elements have 93% coverage. The only gap is in the UserFileRepository class, and similar to the NeedService class thethere is no coverage on the .findById(long) method. Once we switch over to a primarily id approach on the backend this method will be thoroughly tested (and there will be no need for the lambda function).
+
+![Code Coverage Report UfundApi](CoverageScreenshots/CodeCoverageSprint2-UfundApi.png) 
+
+The uFundApi class has 93% coverage, which is expected due to the lack of coverage on the main call. This gap will most likely not be fixed in future sprints.
+
+![Code Coverage Report Interceptor](CoverageScreenshots/CodeCoverageSprint2-Interceptor.png) 
+
+Finally, as stated above the interceptor elements have an extremely low coverage of only 10%. Due to time constraints the LogInterceptor and UserInterceptor were not tested thoroughly, but they will be by the end of Sprint 3.
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
