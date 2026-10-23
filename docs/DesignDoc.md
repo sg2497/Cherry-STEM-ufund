@@ -46,18 +46,18 @@ This section describes the features of the application.
 ### Definition of MVP
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
 
-- Users and Managers must be able to sign in 
-- Managers ~
-  ~ Must be able to see all the needs in the cupboard
-  ~ Must be able to sign in with 'admin' username
-  ~ Must be able to edit needs in the cupboard
-  ~ Must be able to add needs to the cupboard
-  ~ Must be able to delete needs in the cupboard
-- Helpers ~
-  ~ Must be able to see all the needs in the cupboard
-  ~ Must be able to sign in with any other username
-  ~ Must be able to add needs to their funding basket
-  ~ Must be able to remove needs from their funding basket
+* Users and Managers must be able to sign in 
+* Managers ~
+  * Must be able to see all the needs in the cupboard
+  * Must be able to sign in with 'admin' username
+  * Must be able to edit needs in the cupboard
+  * Must be able to add needs to the cupboard
+  * Must be able to delete needs in the cupboard
+* Helpers ~
+  * Must be able to see all the needs in the cupboard
+  * Must be able to sign in with any other username
+  * Must be able to add needs to their funding basket
+  * Must be able to remove needs from their funding basket
 
 ### MVP Features
 >  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
@@ -140,13 +140,15 @@ The UI will start at the sign in page, and redirect depending on the username th
 > 
 #### API Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
+
   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
+
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
-~ NeedController - This class is responsible for processing requests relating to Needs and returning a HTTP status
-~ UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
-~ LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
-~ UserInterceptor - This class is responsible for inspecting or modifying incoming HTTP requests into UserService and outgoing
+* NeedController - This class is responsible for processing requests relating to Needs and returning a HTTP status
+* UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
+* LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
+* UserInterceptor - This class is responsible for inspecting or modifying incoming HTTP requests into UserService and outgoing
 
 
 > 
@@ -158,21 +160,23 @@ The UI will start at the sign in page, and redirect depending on the username th
 
 #### Business Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
-~ The business layer is using layered structure.
-~ Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
-~ Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
-~ Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
-~ Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
-~ Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
-~ UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
+
+* The business layer is using layered structure.
+* Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
+* Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
+* Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
+* Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
+* Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
+* UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
+
 > _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
-~ BasketService - This class is responsible for the business logic of the funding basket entity.
-~ NeedService - This class is responsible for the business logic of the need entity.
-~ UserService - This class is responsible for the business logic of the user entity.
-~ FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
-~ Need - This class is an entity that contains information of a need that users can access and manipulate through the ui.
-~ User - This class is an entity that represents the user of the application who is either a helper or manager.
+* BasketService - This class is responsible for the business logic of the funding basket entity.
+* NeedService - This class is responsible for the business logic of the need entity.
+* UserService - This class is responsible for the business logic of the user entity.
+* FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
+* Need - This class is an entity that contains information of a need that users can access and manipulate through the ui.
+* User - This class is an entity that represents the user of the application who is either a helper or manager.
 
 
 
@@ -184,11 +188,11 @@ The UI will start at the sign in page, and redirect depending on the username th
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 
-~ NeedRepository - This interface allows for Open/Closed principle and it disallows directly accessing the NeedFileRepository
-~ NeedFileRepository - This class is responsible for fetching and handling data in the JSON for Needs
-~ Repository - This interface makes it so no changes are necessary in the future and other Repository types can implement it
-~ UserFileRespository - This class is responsible for fetching and handling data in the JSON for Users
-~ UserRepository - This interface allows for Open/Closed principle and it disallows directly accessing the UserFileRepository
+* NeedRepository - This interface allows for Open/Closed principle and it disallows directly accessing the NeedFileRepository
+* NeedFileRepository - This class is responsible for fetching and handling data in the JSON for Needs
+* Repository - This interface makes it so no changes are necessary in the future and other Repository types can implement it
+* UserFileRespository - This class is responsible for fetching and handling data in the JSON for Users
+* UserRepository - This interface allows for Open/Closed principle and it disallows directly accessing the UserFileRepository
 
 
 >
@@ -213,14 +217,23 @@ The data tier of our architecture stores all of the information that needs to be
 
 > _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
 
-~ Single Responsibility: NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
-~ Open/Closed: NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
-~ Low Coupling: NeedService depends on NeedRepository instead of directly using the NeedFileRepository
-~ Information Expert: NeedFileRepository has the information that you would need to find and update needs that are stored in the data
-~ Dependency Inversion/Injection: NeedService has a NeedRepository received through the constructor instead of creating it itself
-~ Controller: NeedController receives HTTP requests and handles what the appropriate HTTP response is
-~ Pure fabrication: NeedService has the business logic that would not belong in Need or the repository
-~ Law of demeter: NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
+* Single Responsibility: 
+  *NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
+* Open/Closed: 
+  *NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
+* Low Coupling: 
+  *NeedService depends on NeedRepository instead of directly using the NeedFileRepository
+* Information Expert: 
+  *NeedFileRepository has the information that you would need to find and update needs that are stored in the data
+* Dependency Inversion/Injection: 
+  *NeedService has a NeedRepository received through the constructor instead of creating it itself
+* Controller: 
+  *NeedController receives HTTP requests and handles what the appropriate HTTP response is
+* Pure fabrication: 
+  *NeedService has the business logic that would not belong in Need or the repository
+* Law of demeter: 
+  *NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
+
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
 
@@ -255,6 +268,7 @@ We have 12 user stories and all of them passed all of there acceptance criteria 
 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+
 ![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint2.png) 
 
 We achieved 90% code coverage, which hits our goal. Our unit testing strategy entialed analyzing each method within each class, and seeing where response could differ based on the content and quality of given parameters. Due to the existence of our UserInterceptor class and it's importnace to authenticating HTTP Requests based on user tokens testing this class after implementation of SpringSecurity in Sprint 3 will be crucial. However, for this sprint we decided to not write any tests for our interceptors due to the time-consuming and complex nature of these tests. Examining the coverage report it can be seen that all layers have above 90% coverage besides the interceptor as adressed above. Now, we will look at each section's coverage in descending order.
@@ -285,10 +299,18 @@ Finally, as stated above the interceptor elements have an extremely low coverage
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
-~ 2026/09/20: Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
-~ 2026/09/24: Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
-~ 2026/09/29: Sprint 1: Sprint 1 completed
-~ 2026/10/1: Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
-~ 2026/10/8: Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
-~ 2026/10/21: Sprint 2: Sprint 2 completed
-~ 2026/10/22: Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
+
+* 2026/09/20: 
+  *Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
+* 2026/09/24: 
+  *Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
+* 2026/09/29:
+  *Sprint 1: Sprint 1 completed
+* 2026/10/1: 
+  *Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
+* 2026/10/8: 
+  *Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
+* 2026/10/21: 
+  *Sprint 2: Sprint 2 completed
+* 2026/10/22: 
+  *Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
