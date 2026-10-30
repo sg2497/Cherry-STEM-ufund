@@ -1,0 +1,38 @@
+package com.ufund.api.ufundapi.entity;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/**
+ * 
+ * Contribution made by a user
+ * 
+ * @author Nathan Delehanty
+ */
+public class Contribution {
+     @JsonProperty("id")
+    private final long id;
+
+    @JsonProperty("userId")
+    private final long userId;
+
+    @JsonProperty("amount")
+    private final double amount;
+
+    public Contribution(long id, long userId, double amount){
+        this.id = id;
+        this.userId = userId;
+        this.amount = amount;
+    }
+
+    public long getId(){
+        return id;
+    }
+
+    public long getUserId(){
+        return userId;
+    }
+
+    public double getAmount(){
+        return amount;
+    }
+}
