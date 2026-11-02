@@ -19,14 +19,35 @@ public class ContributionService {
     }
 
     public Contribution recordContribution(long userId, double amount) {
-        return null;
+        Contribution contribution = new Contribution(contributionRepository.nextId(), userId, amount);
+        return contributionRepository.save(contribution);
     }
 
     public double getTotalContribution(long userId) {
-        return 2.0;
+        List<Contribution> contributions = contributionRepository.findByUserId(userId);
+
+        double total = 0.0;
+
+        for (Contribution contribution : contributions) {
+            total += contribution.getAmount();
+        }
+
+        return total;
     }
 
     public Map<Long, Double> getAllContributionTotals() {
-        return null;
+        List<Contribution> contributions = contributionRepository.findAll();
+        Map<Long, Double> totals = new HashMap<>();
+
+        for (Contribution contribution : contributions) {
+            long userId = contribution.getUserId();
+            double amount = contribution.getAmount();
+
+            double currentTotal = totals.getOrDefault(userId, 0.0);
+
+            totals.put(userId, currentTotal + amount);
+        }
+
+        return totals;
     }
 }

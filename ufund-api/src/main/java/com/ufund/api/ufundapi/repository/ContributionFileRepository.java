@@ -5,6 +5,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
+import java.util.stream.Collectors;
+import java.util.stream.LongStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -78,12 +82,31 @@ public class ContributionFileRepository implements ContributionRepository {
 
     @Override
     public long nextId() {
-        return 0;
+        return nextId++;
     }
 
     /**
      * Loads contributions from the JSON file.
      */
     private void load() throws IOException {
+         Path path = Path.of(filename);
+
+        if (!Files.exists(path)) {
+            return;
+        }
+
+        List<Contribution> list = objectMapper.readerForListOf(Contribution.class).readValue(path);
+
+        // Turn the list of contributions into a stream of just their IDs
+        LongStream ids = list.stream().mapToLong(c -> c.getId());
+
+        // Find the largest ID
+        OptionalLong maxId = ids.max();
+
+        // Set the next ID to the current highest plus 1
+        nextId = maxId.orElse(0) + 1;
+
+        // Store contributions in the map using their IDs
+        contributions = list.stream().collect(Collectors.toMap(c -> c.getId(), c -> c));
     }
 }
