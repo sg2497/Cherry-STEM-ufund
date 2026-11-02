@@ -31,7 +31,7 @@ public class UserService {
     private final UserRepository userRepository;
 
     // Maps a token to a corresponding username for active sessions
-    private final Map<String, String> sessions = new ConcurrentHashMap<>();
+    private final Map<String, Long> sessions = new ConcurrentHashMap<>();
 
     /**
      * Constructs a UserService with the given UserRepository.
@@ -65,7 +65,7 @@ public class UserService {
         User user;
         synchronized (lock) {
             // Look for an existing user with the given username
-            Optional<User> existing = userRepository.findByName(trimUsername);
+            Optional<User> existing = userRepository.findByUsername(trimUsername);
             // If the user exists then get its data
             if (existing.isPresent()) {
                 user = existing.get();
@@ -78,7 +78,7 @@ public class UserService {
         }    
         // Generate a new session token
         String token = UUID.randomUUID().toString();
-        sessions.put(token, user.getUsername());
+        sessions.put(token, user.getId());
         logger.info("User logged in: {}", user);
         return Optional.of(new Session(token, user));
     }
@@ -94,9 +94,9 @@ public class UserService {
             return false;
         }
         //Remove the token from the session and return the username and set it to a variable
-        String username = sessions.remove(token);
-        if (username != null){
-            logger.info("User logged out: {}", username);
+        Long userId = sessions.remove(token);
+        if (userId != null){
+            logger.info("User logged out: {}", userId);
         }
         return true;
     }
@@ -111,13 +111,13 @@ public class UserService {
         if (token == null || token.isEmpty()) {
             return Optional.empty();
         }
-        String username = sessions.get(token);
-        if (username == null) {
+        Long userId = sessions.get(token);
+        if (userId == null) {
             return Optional.empty();
         }
         // Put this in a lock since only one user can be found at a time
         synchronized (lock) {
-            return userRepository.findByName(username);
+            return userRepository.findById(userId);
         }
     }
 
@@ -139,16 +139,16 @@ public class UserService {
     /**
      * Adds the specified need to the specified user's funding basket
      * 
-     * @param name | Name of the user
+     * @param id | ID of the user
      * @param need | Need to add to funding basket
      * @return | Optional containing the user if the need was successfully added, or empty if it failed
      */
-    public Optional<User> addToBasket(String name, long Needid, long quantity){
+    public Optional<User> addToBasket(long id, long Needid, long quantity){
         synchronized(lock){
-            Optional<User> found = userRepository.findByName(name);
+            Optional<User> found = userRepository.findById(id);
 
             if (found.isEmpty()){
-                logger.warn("User not found: {}", name);
+                logger.warn("User not found: {}", id);
                 return Optional.empty();
             }
 
@@ -165,16 +165,16 @@ public class UserService {
     /**
      * Removes the specified need to the specified user's funding basket
      * 
-     * @param name | Name of the user
+     * @param id | ID of the user
      * @param need | Need to remove from funding basket
      * @return | Optional containing the user if the need was successfully removed, or empty if it failed
      */
-    public Optional<User> removeFromBasket(String name, long Needid){
+    public Optional<User> removeFromBasket(long id, long Needid){
         synchronized(lock){
-            Optional<User> found = userRepository.findByName(name);
+            Optional<User> found = userRepository.findById(id);
 
             if (found.isEmpty()){
-                logger.warn("User not found: {}", name);
+                logger.warn("User not found: {}", id);
                 return Optional.empty();
             }
 
@@ -190,15 +190,15 @@ public class UserService {
 
     /**
      * Clears the specified user's funding basket
-     * @param name | Name of the user
+     * @param id | ID of the user
      * @return | Optional containing the user if the basket was successfully cleared, or empty if it failed
      */
-    public Optional<User> clearBasket(String name){
+    public Optional<User> clearBasket(long id){
         synchronized(lock){
-            Optional<User> found = userRepository.findByName(name);
+            Optional<User> found = userRepository.findById(id);
 
             if (found.isEmpty()){
-                logger.warn("User not found: {}", name);
+                logger.warn("User not found: {}", id);
                 return Optional.empty();
             }
 
@@ -212,6 +212,11 @@ public class UserService {
         }
     }
 
+    /**
+     * Retrieves a user by their ID from the repository.
+     * @param id | ID of the user to retrieve
+     * @return | Optional containing the user if found, or empty if not found
+     */
     public Optional<User> getById(Long id) {
         synchronized(lock) {
             return userRepository.findById(id);

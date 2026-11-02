@@ -7,7 +7,10 @@ import java.util.Optional;
  * UserRepository
  */
 public interface UserRepository extends Repository<User> {
-    long nextId();
-
-    Optional<User> findById(long id);
+    /**
+     * Finds a user by their username.
+     * @param username The username of the user to search for
+     * @return An optional containing the user if found, or an empty optional if not
+     */
+    Optional<User> findByUsername(String username);
 }

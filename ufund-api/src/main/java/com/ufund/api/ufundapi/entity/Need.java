@@ -116,7 +116,7 @@ public class Need {
     @Override
     public boolean equals(Object obj){
         if (obj instanceof Need need){
-            return name.equals(need.name);
+            return id == need.id;
         }
         return false;
     }
@@ -126,7 +126,7 @@ public class Need {
      */
     @Override
     public int hashCode(){
-        return name.hashCode();
+        return Long.hashCode(id);
     }
 
     /** 
