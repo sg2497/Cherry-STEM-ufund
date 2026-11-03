@@ -9,6 +9,14 @@
     --errorTextColor: tomato;
 }
 
+/* body{
+    background-image: url('/images/BGVersion2.png');
+    background-position: center;
+    background-size: cover;
+    background-position: fixed;
+    background-repeat: repeat;
+} */
+
 *{
     color: var(--textColorDark);
 }
