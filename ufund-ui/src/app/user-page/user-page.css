@@ -29,12 +29,14 @@
 /*-------------------------------------Styling for need cupboard---------------------------------------- */
 /* Entire needs cupboard */
 #needsCupboard {
-    background-color: var(--backgroundColor);
+    background-color: var(--divBackground);
     width: 60%;
     display: flex; 
     flex-direction: column;
     padding-left: 2vw;
     padding-right: 2vw;
+    border-radius: 5px;
+    margin: 5vw;
 }
 
 #needs{

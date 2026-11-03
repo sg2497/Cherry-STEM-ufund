@@ -7,15 +7,17 @@
     --needColor: tomato;
     --pageBackgroundColor: rgb(240, 204, 216);
     --errorTextColor: tomato;
+    --divBackground:#099e6f92;
 }
 
-/* body{
+body{
+    background-color: var(--navBackgroundColor);
     background-image: url('/images/BGVersion2.png');
     background-position: center;
     background-size: cover;
     background-position: fixed;
-    background-repeat: repeat;
-} */
+    background-repeat: repeat; 
+} 
 
 *{
     color: var(--textColorDark);

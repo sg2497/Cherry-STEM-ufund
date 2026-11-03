@@ -1,8 +1,8 @@
 .Page {
     display: flex;
     flex-direction: column;
-    /* background-color: var(--pageBackgroundColor); */
-    /* background-image: url('/images/CherrySTEMbg.png');
+    /* background-color: var(--pageBackgroundColor);  */
+    /*background-image: url('/images/CherrySTEMbg.png');
     background-position: center;
     background-size: cover;
     background-position: fixed;
