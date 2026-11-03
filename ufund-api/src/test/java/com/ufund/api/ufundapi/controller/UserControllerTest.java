@@ -63,7 +63,7 @@ public class UserControllerTest {
         loginRequest = new LoginRequest(user.getUsername());
 
         ResponseEntity<LoginResponse> response = userController.login(loginRequest);
-        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole()), response.getBody());
+        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole(), user.getId()), response.getBody());
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
     @Test 
@@ -91,7 +91,7 @@ public class UserControllerTest {
     @Test 
     public void meTest(){
         ResponseEntity<LoginResponse> response = userController.me(user, null);
-        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole()), response.getBody());
+        assertEquals(new LoginResponse(null, user.getUsername(), user.getRole(), user.getId()), response.getBody());
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 

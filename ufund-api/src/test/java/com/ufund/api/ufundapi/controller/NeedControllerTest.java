@@ -156,10 +156,10 @@ public class NeedControllerTest {
         Need need = new Need("Breadboard", (double)12, (long)6,"tech", needRepositoryMock.nextId());
         // when update is called, return an Optional of the update hero simulating successful
         // update and save
-        when(needServiceMock.update(need.getName(), need.getCost(), need.getQuantity(), need.getType())).thenReturn(Optional.of(need));
+        when(needServiceMock.update(need.getId(), need.getCost(), need.getQuantity(), need.getType())).thenReturn(Optional.of(need));
 
         // Invoke
-        ResponseEntity<Need> response = needController.update(need);
+        ResponseEntity<Need> response = needController.update(need.getId(),need);
 
         // check
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -171,33 +171,33 @@ public class NeedControllerTest {
         Need need = new Need("", (double)12, (long)6,"tech", needRepositoryMock.nextId());
 
         // Invoke
-        ResponseEntity<Need> response = needController.update(need);
+        ResponseEntity<Need> response = needController.update(need.getId(), need);
         // check
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 
         need = new Need(null, (double)12, (long)6,"tech", needRepositoryMock.nextId());
 
-        response = needController.update(need);
+        response = needController.update(need.getId(), need);
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
     }
     @Test
     public void updateZeroNegVal() {
         Need need = new Need("Test", -1, 1,"tech", 0);
 
-        ResponseEntity<Need> response = needController.update(need);
+        ResponseEntity<Need> response = needController.update(need.getId(), need);
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 
         need = new Need("Test", 1, -1,"tech", 0);
 
-        response = needController.update(need);
+        response = needController.update(need.getId(), need);
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
     }
     @Test 
     public void updateNotFound(){
         Need need = new Need("Test", 1, 1,"tech", 0);
-        when(needServiceMock.update(need.getName(), need.getCost(), need.getQuantity(), need.getType())).thenReturn(Optional.empty());
+        when(needServiceMock.update(need.getId(), need.getCost(), need.getQuantity(), need.getType())).thenReturn(Optional.empty());
 
-        ResponseEntity<Need> response = needController.update(need);
+        ResponseEntity<Need> response = needController.update(need.getId(), need);
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
@@ -206,16 +206,16 @@ public class NeedControllerTest {
     @Test
     public void delete_existingId_ok() {
         // Setup
-        String name = "Breadboard";
+        long id =  needRepositoryMock.nextId();
         List<Need> fakeNeeds = List.of(
-                new Need("Breadboard", (double)15, (long)6,"tech", needRepositoryMock.nextId()),
+                new Need("Breadboard", (double)15, (long)6,"tech", id),
                 new Need("Computer", (double)120, (long)6,"tech", needRepositoryMock.nextId()),
                 new Need("Composition-Book", (double)10, (long)6,"tech", needRepositoryMock.nextId())
         );
-        when(needServiceMock.delete(name)).thenReturn(true);
+        when(needServiceMock.delete(id)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<Void> response = needController.delete(name);
+        ResponseEntity<Void> response = needController.delete(id);
 
         // check
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -224,16 +224,16 @@ public class NeedControllerTest {
     @Test
     public void delete_nonExistentId_notFound() {
         // Setup
-        String name = "Screen";
+        long id =  needRepositoryMock.nextId();
         List<Need> fakeNeeds = List.of(
                 new Need("Breadboard", (double)15, (long)6,"tech", needRepositoryMock.nextId()),
                 new Need("Computer", (double)120, (long)6,"tech", needRepositoryMock.nextId()),
                 new Need("Composition-Book", (double)10, (long)6,"tech", needRepositoryMock.nextId())
         );
-        when(needServiceMock.delete(name)).thenReturn(false);
+        when(needServiceMock.delete(id)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<Void> response = needController.delete(name);
+        ResponseEntity<Void> response = needController.delete(id);
 
         // check
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
@@ -242,18 +242,18 @@ public class NeedControllerTest {
     @Test 
     public void getSuccess(){
         Need need = new Need("test", 0, 0, "test", 0);
-        when(needServiceMock.get(need.getName())).thenReturn(Optional.of(need));
+        when(needServiceMock.get(need.getId())).thenReturn(Optional.of(need));
 
-        ResponseEntity<Need> response = needController.get(need.getName());
+        ResponseEntity<Need> response = needController.get(need.getId());
         assertEquals(need, response.getBody());
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
     @Test 
     public void getNotFound(){
         Need need = new Need("test", 0, 0, "test", 0);
-        when(needServiceMock.get(need.getName())).thenReturn(Optional.empty());
+        when(needServiceMock.get(need.getId())).thenReturn(Optional.empty());
 
-        ResponseEntity<Need> response = needController.get(need.getName());
+        ResponseEntity<Need> response = needController.get(need.getId());
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 

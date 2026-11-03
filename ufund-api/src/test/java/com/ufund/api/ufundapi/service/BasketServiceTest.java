@@ -49,21 +49,21 @@ public class BasketServiceTest {
 
         // Configure mock behavior for retrieving users and needs by ID
         when(userServiceMock.getById(1L)).thenReturn(Optional.of(testHelper));
-        when(needServiceMock.getById(2L)).thenReturn(Optional.of(ipads));
-        when(needServiceMock.getById(1L)).thenReturn(Optional.of(chromebooks));
+        when(needServiceMock.get(2L)).thenReturn(Optional.of(ipads));
+        when(needServiceMock.get(1L)).thenReturn(Optional.of(chromebooks));
 
         // Make the mocked UserService basket methods actually change the helper's
         // basket, so tests can check what the basket looks like afterwards.
         // This simulates the behavior of the real UserService methods.
-        when(userServiceMock.addToBasket(eq("Helper1"), anyLong(), anyLong())).thenAnswer(invocation -> {
+        when(userServiceMock.addToBasket(eq(1L), anyLong(), anyLong())).thenAnswer(invocation -> {
             testHelper.getBasket().addNeed(invocation.getArgument(1), invocation.getArgument(2));
             return Optional.of(testHelper);
         });
-        when(userServiceMock.removeFromBasket(eq("Helper1"), anyLong())).thenAnswer(invocation -> {
+        when(userServiceMock.removeFromBasket(1L, anyLong())).thenAnswer(invocation -> {
             testHelper.getBasket().removeNeed(invocation.getArgument(1));
             return Optional.of(testHelper);
         });
-        when(userServiceMock.clearBasket("Helper1")).thenAnswer(invocation -> {
+        when(userServiceMock.clearBasket(1L)).thenAnswer(invocation -> {
             testHelper.getBasket().clear();
             return Optional.of(testHelper);
         });
@@ -78,7 +78,7 @@ public class BasketServiceTest {
 
         // Analyze
         assertEquals(Condition.CLEAR, result);
-        verify(userServiceMock).addToBasket("Helper1", 2L, 3L);
+        verify(userServiceMock).addToBasket(1L, 2L, 3L);
         assertEquals(Map.of(2L, 3L), testHelper.getBasket().getBasketNeeds());
     }
 
@@ -89,7 +89,7 @@ public class BasketServiceTest {
 
         // Analyze
         assertEquals(Condition.CLEAR, result);
-        verify(userServiceMock).addToBasket("Helper1", 2L, 10L);
+        verify(userServiceMock).addToBasket(1L, 2L, 10L);
     }
 
     @Test
@@ -99,7 +99,7 @@ public class BasketServiceTest {
 
         // Analyze
         assertEquals(Condition.QUANTITY_ERROR, result);
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     @Test
@@ -109,7 +109,7 @@ public class BasketServiceTest {
 
         // Analyze
         assertEquals(Condition.QUANTITY_ERROR, result);
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     @Test
@@ -119,20 +119,20 @@ public class BasketServiceTest {
 
         // Analyze
         assertEquals(Condition.QUANTITY_ERROR, result);
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     @Test
     public void addItemToBasket_needNotFound() {
         // Setup
-        when(needServiceMock.getById(99L)).thenReturn(Optional.empty());
+        when(needServiceMock.get(99L)).thenReturn(Optional.empty());
 
         // Invoke
         Condition result = basketService.addItemToBasket(1L, 99L, 1L);
 
         // Analyze
         assertEquals(Condition.NEED_NOT_FOUND, result);
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     @Test
@@ -145,8 +145,8 @@ public class BasketServiceTest {
 
         // Analyze: stops before even looking up the need
         assertEquals(Condition.USER_NOT_FOUND, result);
-        verify(needServiceMock, never()).getById(anyLong());
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(needServiceMock, never()).get(anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     // ----- removeItemFromBasket -----
@@ -161,7 +161,7 @@ public class BasketServiceTest {
         basketService.removeItemFromBasket(1L, 2L);
 
         // Analyze: only the removed need is gone
-        verify(userServiceMock).removeFromBasket("Helper1", 2L);
+        verify(userServiceMock).removeFromBasket(1L, 2L);
         assertEquals(Map.of(1L, 5L), testHelper.getBasket().getBasketNeeds());
     }
 
@@ -178,8 +178,8 @@ public class BasketServiceTest {
 
         // Analyze: nothing needed fixing, so no changes were made
         assertEquals(Map.of(2L, 3L, 1L, 5L), basket);
-        verify(userServiceMock, never()).removeFromBasket(anyString(), anyLong());
-        verify(userServiceMock, never()).addToBasket(anyString(), anyLong(), anyLong());
+        verify(userServiceMock, never()).removeFromBasket(anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
     }
 
     @Test
@@ -196,13 +196,13 @@ public class BasketServiceTest {
         // Setup: need 99 was funded or deleted after the helper added it
         testHelper.getBasket().addNeed(99L, 3L);
         testHelper.getBasket().addNeed(2L, 4L);
-        when(needServiceMock.getById(99L)).thenReturn(Optional.empty());
+        when(needServiceMock.get(99L)).thenReturn(Optional.empty());
 
         // Invoke
         Map<Long, Long> basket = basketService.getBasket(1L);
 
         // Analyze
-        verify(userServiceMock).removeFromBasket("Helper1", 99L);
+        verify(userServiceMock).removeFromBasket(1L, 99L);
         assertEquals(Map.of(2L, 4L), basket);
     }
 
@@ -211,13 +211,13 @@ public class BasketServiceTest {
         // Setup: helper has 8 ipads, but another helper funded some and only 5 are still needed
         testHelper.getBasket().addNeed(2L, 8L);
         Need reducedIpads = new Need("ipads", 100.0, 5L, "Electronics", 2L);
-        when(needServiceMock.getById(2L)).thenReturn(Optional.of(reducedIpads));
+        when(needServiceMock.get(2L)).thenReturn(Optional.of(reducedIpads));
 
         // Invoke
         Map<Long, Long> basket = basketService.getBasket(1L);
 
         // Analyze
-        verify(userServiceMock).addToBasket("Helper1", 2L, 5L);
+        verify(userServiceMock).addToBasket(1L, 2L, 5L);
         assertEquals(Map.of(2L, 5L), basket);
     }
 
@@ -227,8 +227,8 @@ public class BasketServiceTest {
         testHelper.getBasket().addNeed(99L, 1L);   // deleted from the cupboard
         testHelper.getBasket().addNeed(2L, 8L);    // more than the 5 still needed
         testHelper.getBasket().addNeed(1L, 5L);    // fine
-        when(needServiceMock.getById(99L)).thenReturn(Optional.empty());
-        when(needServiceMock.getById(2L)).thenReturn(Optional.of(new Need("ipads", 100.0, 5L, "Electronics", 2L)));
+        when(needServiceMock.get(99L)).thenReturn(Optional.empty());
+        when(needServiceMock.get(2L)).thenReturn(Optional.of(new Need("ipads", 100.0, 5L, "Electronics", 2L)));
 
         // Invoke
         Map<Long, Long> basket = basketService.getBasket(1L);
@@ -252,7 +252,7 @@ public class BasketServiceTest {
         // Analyze: the basket is funded, then cleared
         assertTrue(result);
         verify(needServiceMock).fund(items);
-        verify(userServiceMock).clearBasket("Helper1");
+        verify(userServiceMock).clearBasket(1L);
         assertTrue(testHelper.getBasket().getBasketNeeds().isEmpty());
     }
 
@@ -267,7 +267,7 @@ public class BasketServiceTest {
 
         // Analyze: the basket must not be cleared if nothing was funded
         assertFalse(result);
-        verify(userServiceMock, never()).clearBasket(anyString());
+        verify(userServiceMock, never()).clearBasket(anyLong());
         assertEquals(Map.of(2L, 3L), testHelper.getBasket().getBasketNeeds());
     }
 
@@ -279,7 +279,7 @@ public class BasketServiceTest {
         // Analyze: nothing to fund, so the cupboard is never touched
         assertFalse(result);
         verify(needServiceMock, never()).fund(anyMap());
-        verify(userServiceMock, never()).clearBasket(anyString());
+        verify(userServiceMock, never()).clearBasket(anyLong());
     }
 
     @Test
@@ -293,6 +293,6 @@ public class BasketServiceTest {
         // Analyze
         assertFalse(result);
         verify(needServiceMock, never()).fund(anyMap());
-        verify(userServiceMock, never()).clearBasket(anyString());
+        verify(userServiceMock, never()).clearBasket(anyLong());
     }
 }

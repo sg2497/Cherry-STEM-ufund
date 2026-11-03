@@ -78,16 +78,8 @@ class NeedFileRepositoryTest {
     }
 
     @Test
-    public void testFindByName() {
-        Optional<Need> result = NeedFileRepository.findByName("Alice");
-
-        assertTrue(result.isPresent());
-        assertEquals(testNeeds.get(0), result.get());
-    }
-
-    @Test
     public void testfindById() {
-        Need result = NeedFileRepository.findById(1);
+        Optional<Need> result = NeedFileRepository.findById(1);
 
         assertEquals(testNeeds.get(0), result);
     }
@@ -100,14 +92,7 @@ class NeedFileRepositoryTest {
     }
     @Test
     public void testfindByIdNotFound() {
-        Need result = NeedFileRepository.findById(3);
-
-        assertEquals(null,result);
-    }
-
-    @Test
-    public void testFindByNameNotFound() {
-        Optional<Need> result=NeedFileRepository.findByName("Charlie");
+        Optional<Need> result = NeedFileRepository.findById(3);
 
         assertTrue(result.isEmpty());
     }
@@ -119,6 +104,7 @@ class NeedFileRepositoryTest {
         assertEquals(testNeeds.get(0), result.get(0));
     }
 
+    @Test
     public void testFindByNameContainingNotFound() {
         List<Need> result = NeedFileRepository.findByNameContaining("cameron");
 
@@ -134,7 +120,7 @@ class NeedFileRepositoryTest {
 
         assertEquals(newNeed, result);
         assertEquals(3, NeedFileRepository.findAll().size());
-        assertEquals(newNeed,NeedFileRepository.findByName("Champak").get());
+        assertEquals(newNeed,NeedFileRepository.findById(3).get());
     }
 
     @Test
@@ -146,13 +132,13 @@ class NeedFileRepositoryTest {
 
         assertEquals(newNeed, result);
         assertEquals(2, NeedFileRepository.findAll().size());
-        assertEquals(newNeed,NeedFileRepository.findByName("alice").get());
+        assertEquals(newNeed,NeedFileRepository.findById(1).get());
     }
 
     @Test
     public void testDelete() {
-        NeedFileRepository.delete("Alice");
-        assertTrue(NeedFileRepository.findByName("Alice").isEmpty());
+        NeedFileRepository.delete(1);
+        assertTrue(NeedFileRepository.findById(1).isEmpty());
         assertEquals(1, NeedFileRepository.findAll().size());
 
         verify(mockObjectMapper).writeValue(eq(Path.of("data.json")), any());
@@ -160,14 +146,14 @@ class NeedFileRepositoryTest {
 
     @Test
     public void testDeleteNotFound() {
-        NeedFileRepository.delete("Champak");
+        NeedFileRepository.delete(3);
         assertEquals(2, NeedFileRepository.findAll().size());
     }
 
     @Test
     public void testDeleteCaseInsensitive() {
-        NeedFileRepository.delete("ALICE");
-        assertTrue(NeedFileRepository.findByName("alice").isEmpty());
+        NeedFileRepository.delete(1);
+        assertTrue(NeedFileRepository.findById(1).isEmpty());
         assertEquals(1, NeedFileRepository.findAll().size());
     }
 
