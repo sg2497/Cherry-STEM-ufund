@@ -1,15 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root{
-    --textColor:  rgb(32, 0, 2);
-    --navBackgroundColor:  rgb(173, 201, 173);
+    --textColorDark:  rgb(32, 0, 2);
+    --navBackgroundColor:  #3c0a03;
+    --textColorLight: #478a38;
     --needColor: tomato;
     --pageBackgroundColor: rgb(240, 204, 216);
     --errorTextColor: tomato;
 }
 
 *{
-    color: var(--textColor);
+    color: var(--textColorDark);
 }
 
 
