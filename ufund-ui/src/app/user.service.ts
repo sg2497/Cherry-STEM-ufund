@@ -1,6 +1,7 @@
 import { Service, inject, signal } from '@angular/core';
 import { tap, finalize} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import si from '@angular/common/locales/extra/si';
 
 /**
  * User service handles authentication through the login and logout operations and keeps track 
@@ -15,6 +16,7 @@ export class UserService {
     readonly token = signal<string | null>(sessionStorage.getItem('token'));
     readonly role  = signal<'MANAGER' | 'HELPER' | null>(sessionStorage.getItem('role') as any);
     readonly username = signal<string | null>(sessionStorage.getItem('username'));
+    readonly id = signal<number | null>(sessionStorage.getItem('id') ? Number(sessionStorage.getItem('id')) : null);
 
     // Login method takes in a username and returns an observable that emits the authentication response
     login(username: string) {
