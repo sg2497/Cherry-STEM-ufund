@@ -42,7 +42,7 @@ public class ContributionFileRepository implements ContributionRepository {
     }
 
     private Contribution store(Contribution c) {
-        contributions.put(nextId, c);
+        contributions.put(c.getId(), c);
         writeToFile();
         return c;
     }
@@ -53,7 +53,7 @@ public class ContributionFileRepository implements ContributionRepository {
 
     @Override
     public Optional<Contribution> findById(long id) {
-        return Optional.of(contributions.get(id));
+        return Optional.ofNullable(contributions.get(id));
     }
 
     @Override
@@ -72,12 +72,9 @@ public class ContributionFileRepository implements ContributionRepository {
     }
 
     @Override
-    public Optional<Contribution> findByName(String name) {
-        return Optional.empty();
-    }
-
-    @Override
-    public void delete(String name) {
+    public void delete(long id) {
+        contributions.remove(id);
+        writeToFile();
     }
 
     @Override
@@ -97,13 +94,13 @@ public class ContributionFileRepository implements ContributionRepository {
 
         List<Contribution> list = objectMapper.readerForListOf(Contribution.class).readValue(path);
 
-        // Turn the list of contributions into a stream of just their IDs
+        // Turn the list of contributions into a stream of just their ids
         LongStream ids = list.stream().mapToLong(c -> c.getId());
 
-        // Find the largest ID
+        // Find the largest ID out of the current contributions
         OptionalLong maxId = ids.max();
 
-        // Set the next ID to the current highest plus 1
+        // Set the next ID to the current highest and add 1
         nextId = maxId.orElse(0) + 1;
 
         // Store contributions in the map using their IDs
