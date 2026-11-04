@@ -59,11 +59,11 @@ public class BasketServiceTest {
             testHelper.getBasket().addNeed(invocation.getArgument(1), invocation.getArgument(2));
             return Optional.of(testHelper);
         });
-        when(userServiceMock.removeFromBasket(1L, anyLong())).thenAnswer(invocation -> {
+        when(userServiceMock.removeFromBasket(eq(1L), anyLong())).thenAnswer(invocation -> {
             testHelper.getBasket().removeNeed(invocation.getArgument(1));
             return Optional.of(testHelper);
         });
-        when(userServiceMock.clearBasket(1L)).thenAnswer(invocation -> {
+        when(userServiceMock.clearBasket(eq(1L))).thenAnswer(invocation -> {
             testHelper.getBasket().clear();
             return Optional.of(testHelper);
         });

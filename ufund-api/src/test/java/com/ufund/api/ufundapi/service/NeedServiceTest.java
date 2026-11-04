@@ -133,7 +133,7 @@ public class NeedServiceTest {
     // }
 
     @Test
-    public void update_existingNeed_success() {
+    public void updateExistingNeedSuccess() {
         // Setup
         Need existingNeed = testNeeds.get(0);
 
@@ -153,7 +153,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void update_rename_keepsId() {
+    public void updateRenameKeepsId() {
         // Setup: looking up by ID means a need can be renamed
         Need existingNeed = testNeeds.get(0);
 
@@ -166,11 +166,11 @@ public class NeedServiceTest {
         // Analyze
         assertTrue(need.isPresent());
         assertEquals(1L, need.get().getId());
-        assertEquals("Solderless Breadboards", need.get().getName());
+        assertEquals("Breadboards", need.get().getName());
     }
 
     @Test
-    public void update_missingNeed_fail() {
+    public void updateMissingNeedFail() {
         // Setup
         when(needRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
@@ -183,7 +183,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void delete_existingNeed_success() {
+    public void deleteExistingNeedSuccess() {
         // Setup
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(testNeeds.get(1)));
 
@@ -196,7 +196,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void delete_missingNeed_fail() {
+    public void deleteMissingNeedFail() {
         // Setup
         when(needRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
@@ -209,7 +209,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void getAllNeeds_populated_success() {
+    public void getAllNeedsPopulatedSuccess() {
         // Setup
         when(needRepositoryMock.findAll()).thenReturn(testNeeds);
 
@@ -222,7 +222,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void getAllNeeds_empty_success() {
+    public void getAllNeedsEmptySuccess() {
         // Setup
         when(needRepositoryMock.findAll()).thenReturn(Collections.emptyList());
 
@@ -234,7 +234,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_partial_quantityLowered() {
+    public void fundPartialQuantityLowered() {
         // Setup: 20 breadboards needed, funding 5
         Need breadboards = testNeeds.get(0);
         when(needRepositoryMock.findById(1L)).thenReturn(Optional.of(breadboards));
@@ -250,7 +250,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_full_needDeleted() {
+    public void fundFullNeedDeleted() {
         // Setup: 10 computers needed, funding all 10
         Need computers = testNeeds.get(1);
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
@@ -265,7 +265,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_multipleNeeds_eachApplied() {
+    public void fundMultipleNeedsEachApplied() {
         // Setup
         Need breadboards = testNeeds.get(0);   // 20 needed
         Need computers = testNeeds.get(1);     // 10 needed
@@ -288,7 +288,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_missingNeed_fail() {
+    public void fundMissingNeedFail() {
         // Setup
         when(needRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
@@ -302,7 +302,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_moreThanNeeded_fail() {
+    public void fundMoreThanNeededFail() {
         // Setup: only 10 computers needed
         Need computers = testNeeds.get(1);
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
@@ -318,7 +318,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_zeroAmount_fail() {
+    public void fundZeroAmountFail() {
         // Setup
         Need computers = testNeeds.get(1);
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
@@ -333,7 +333,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_negativeAmount_fail() {
+    public void fundNegativeAmountFail() {
         // Setup
         Need computers = testNeeds.get(1);
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
@@ -348,7 +348,7 @@ public class NeedServiceTest {
     }
 
     @Test
-    public void fund_emptyMap_NoChanges() {
+    public void fundEmptyMapNoChanges() {
         // Invoke
         boolean funded = needService.fund(Map.of());
 

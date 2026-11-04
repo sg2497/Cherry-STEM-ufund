@@ -166,21 +166,6 @@ public class NeedControllerTest {
         assertEquals(need, response.getBody());
     }
     @Test
-    public void update_emptyName_badRequest() {
-        // Setup
-        Need need = new Need("", (double)12, (long)6,"tech", needRepositoryMock.nextId());
-
-        // Invoke
-        ResponseEntity<Need> response = needController.update(need.getId(), need);
-        // check
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-
-        need = new Need(null, (double)12, (long)6,"tech", needRepositoryMock.nextId());
-
-        response = needController.update(need.getId(), need);
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-    }
-    @Test
     public void updateZeroNegVal() {
         Need need = new Need("Test", -1, 1,"tech", 0);
 

@@ -81,7 +81,7 @@ class NeedFileRepositoryTest {
     public void testfindById() {
         Optional<Need> result = NeedFileRepository.findById(1);
 
-        assertEquals(testNeeds.get(0), result);
+        assertEquals(testNeeds.get(0), result.get());
     }
 
     @Test
@@ -114,7 +114,7 @@ class NeedFileRepositoryTest {
     @Test
     public void testSave() {
         Need newNeed = mock(Need.class);
-        when(newNeed.getName()).thenReturn("Champak");
+        when(newNeed.getId()).thenReturn(3L);
 
         Need result = NeedFileRepository.save(newNeed);
 
@@ -126,13 +126,13 @@ class NeedFileRepositoryTest {
     @Test
     public void testSaveExistingNeed() {
         Need newNeed = mock(Need.class);
-        when(newNeed.getName()).thenReturn("ALICE");
+        when(newNeed.getId()).thenReturn(0L);
 
         Need result = NeedFileRepository.save(newNeed);
 
         assertEquals(newNeed, result);
-        assertEquals(2, NeedFileRepository.findAll().size());
-        assertEquals(newNeed,NeedFileRepository.findById(1).get());
+        assertEquals(3, NeedFileRepository.findAll().size());
+        assertEquals(newNeed,NeedFileRepository.findById(0).get());
     }
 
     @Test

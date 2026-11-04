@@ -48,6 +48,8 @@ class UserFileRepositoryTest {
 
         when(user1.getUsername()).thenReturn("Alice");
         when(user2.getUsername()).thenReturn("MODI");
+        when(user1.getId()).thenReturn(1L);
+        when(user2.getId()).thenReturn(2L); 
 
 		testUsers = new ArrayList<>();
 		testUsers.add(user1);
@@ -71,7 +73,7 @@ class UserFileRepositoryTest {
     @Test
     public void testSave() {
         User newUser = mock(User.class);
-        when(newUser.getUsername()).thenReturn("Champak");
+        when(newUser.getId()).thenReturn(3L);
 
         User result = userFileRepository.save(newUser);
 
@@ -83,7 +85,7 @@ class UserFileRepositoryTest {
     @Test
     public void testSaveExistingUser() {
         User newUser = mock(User.class);
-        when(newUser.getUsername()).thenReturn("ALICE");
+        when(newUser.getId()).thenReturn(1L);
 
         User result = userFileRepository.save(newUser);
 
