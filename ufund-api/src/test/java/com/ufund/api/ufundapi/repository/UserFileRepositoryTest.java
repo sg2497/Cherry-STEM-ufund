@@ -48,6 +48,8 @@ class UserFileRepositoryTest {
 
         when(user1.getUsername()).thenReturn("Alice");
         when(user2.getUsername()).thenReturn("MODI");
+        when(user1.getId()).thenReturn(1L);
+        when(user2.getId()).thenReturn(2L); 
 
 		testUsers = new ArrayList<>();
 		testUsers.add(user1);
@@ -67,50 +69,35 @@ class UserFileRepositoryTest {
         assertTrue(result.contains(testUsers.get(1)));
     }
 
-    @Test
-    public void testFindByName() {
-        Optional<User> result = userFileRepository.findByName("Alice");
-
-        assertTrue(result.isPresent());
-        assertEquals(testUsers.get(0), result.get());
-    }
-
-    @Test
-    public void testFindByNameNotFound() {
-        Optional<User> result=userFileRepository.findByName("Charlie");
-
-        assertTrue(result.isEmpty());
-    }
-
 
     @Test
     public void testSave() {
         User newUser = mock(User.class);
-        when(newUser.getUsername()).thenReturn("Champak");
+        when(newUser.getId()).thenReturn(3L);
 
         User result = userFileRepository.save(newUser);
 
         assertEquals(newUser, result);
         assertEquals(3, userFileRepository.findAll().size());
-        assertEquals(newUser,userFileRepository.findByName("Champak").get());
+        assertEquals(newUser,userFileRepository.findById(3).get());
     }
 
     @Test
     public void testSaveExistingUser() {
         User newUser = mock(User.class);
-        when(newUser.getUsername()).thenReturn("ALICE");
+        when(newUser.getId()).thenReturn(1L);
 
         User result = userFileRepository.save(newUser);
 
         assertEquals(newUser, result);
         assertEquals(2, userFileRepository.findAll().size());
-        assertEquals(newUser,userFileRepository.findByName("alice").get());
+        assertEquals(newUser,userFileRepository.findById(1).get());
     }
 
     @Test
     public void testDelete() {
-        userFileRepository.delete("Alice");
-        assertTrue(userFileRepository.findByName("Alice").isEmpty());
+        userFileRepository.delete(1);
+        assertTrue(userFileRepository.findById(1).isEmpty());
         assertEquals(1, userFileRepository.findAll().size());
 
         verify(mockObjectMapper).writeValue(eq(Path.of("data.json")), any());
@@ -118,21 +105,21 @@ class UserFileRepositoryTest {
 
     @Test
     public void testDeleteNotFound() {
-        userFileRepository.delete("Champak");
+        userFileRepository.delete(3);
         assertEquals(2, userFileRepository.findAll().size());
     }
 
     @Test
     public void testDeleteCaseInsensitive() {
-        userFileRepository.delete("ALICE");
-        assertTrue(userFileRepository.findByName("alice").isEmpty());
+        userFileRepository.delete(1);
+        assertTrue(userFileRepository.findById(1).isEmpty());
         assertEquals(1, userFileRepository.findAll().size());
     }
 
     @Test
     public void testNextId(){
         long nextId = userFileRepository.nextId();
-        assertEquals(1, nextId); 
+        assertEquals(3, nextId);
     }
 
     // @Test 

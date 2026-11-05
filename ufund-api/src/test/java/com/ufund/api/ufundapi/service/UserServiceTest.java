@@ -50,7 +50,7 @@ public class UserServiceTest {
     @Test
     public void login_existingUsername_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findByUsername("Helper1")).thenReturn(Optional.of(testUser));
 
         // Invoke
         Optional<UserService.Session> session = userService.login("Helper1");
@@ -66,7 +66,7 @@ public class UserServiceTest {
     public void login_newUsername_success() {
         // Setup
         String username = "Helper2";
-        when(userRepositoryMock.findByName(username)).thenReturn(Optional.empty());
+        when(userRepositoryMock.findByUsername(username)).thenReturn(Optional.empty());
         when(userRepositoryMock.nextId()).thenReturn(2L);
 
         // Invoke
@@ -85,7 +85,7 @@ public class UserServiceTest {
     @Test
     public void login_usernameWithSpaces_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findByUsername("Helper1")).thenReturn(Optional.of(testUser));
 
         // Invoke
         Optional<UserService.Session> session = userService.login("  Helper1  ");
@@ -102,7 +102,7 @@ public class UserServiceTest {
 
         // Analyze
         assertTrue(session.isEmpty());
-        verify(userRepositoryMock, never()).findByName(anyString());
+        verify(userRepositoryMock, never()).findByUsername(anyString());
     }
 
     @Test
@@ -112,7 +112,7 @@ public class UserServiceTest {
 
         // Analyze
         assertTrue(session.isEmpty());
-        verify(userRepositoryMock, never()).findByName(anyString());
+        verify(userRepositoryMock, never()).findByUsername(anyString());
     }
 
     // ----- logout -----
@@ -120,7 +120,7 @@ public class UserServiceTest {
     @Test
     public void logout_validToken_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findByUsername("Helper1")).thenReturn(Optional.of(testUser));
         String token = userService.login("Helper1").get().token();
 
         // Invoke
@@ -151,7 +151,8 @@ public class UserServiceTest {
     @Test
     public void getUserForToken_validToken_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findByUsername("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
         String token = userService.login("Helper1").get().token();
 
         // Invoke
@@ -180,7 +181,9 @@ public class UserServiceTest {
     @Test
     public void getUserForToken_userNotFound_fail() {
         // Setup: login registers the user, but the user is gone by the time the token is used
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.empty());
+        when(userRepositoryMock.findByUsername("Helper1")).thenReturn(Optional.empty());
+        when(userRepositoryMock.nextId()).thenReturn(1L);
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.empty());
         String token = userService.login("Helper1").get().token();
 
         // Invoke
@@ -258,10 +261,10 @@ public class UserServiceTest {
     @Test
     public void addToBasket_validUser_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
 
         // Invoke
-        Optional<User> result = userService.addToBasket("Helper1", 1L, 5L);
+        Optional<User> result = userService.addToBasket(1L, 1L, 5L);
 
         // Analyze
         assertTrue(result.isPresent());
@@ -272,11 +275,11 @@ public class UserServiceTest {
     @Test
     public void addToBasket_existingItem_replacesQuantity() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
-        userService.addToBasket("Helper1", 1L, 5L);
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
+        userService.addToBasket(1L, 1L, 5L);
 
         // Invoke
-        userService.addToBasket("Helper1", 1L, 8L);
+        userService.addToBasket(1L, 1L, 8L);
 
         // Analyze: adding again sets the new amount, it doesn't add to it
         assertEquals(Map.of(1L, 8L), userService.getBasket(testUser));
@@ -285,10 +288,10 @@ public class UserServiceTest {
     @Test
     public void addToBasket_manager_unchanged() {
         // Setup: the service looks the user up by name, so the manager must be findable
-        when(userRepositoryMock.findByName("Manager")).thenReturn(Optional.of(testManager));
+        when(userRepositoryMock.findById(0L)).thenReturn(Optional.of(testManager));
 
         // Invoke
-        userService.addToBasket("Manager", 1L, 5L);
+        userService.addToBasket(0L, 1L, 5L);
 
         // Analyze
         assertNull(testManager.getBasket());
@@ -298,10 +301,10 @@ public class UserServiceTest {
     @Test
     public void addToBasket_userNotFound_fail() {
         // Setup
-        when(userRepositoryMock.findByName("Nobody")).thenReturn(Optional.empty());
+        when(userRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
         // Invoke
-        Optional<User> result = userService.addToBasket("Nobody", 1L, 5L);
+        Optional<User> result = userService.addToBasket(99L, 1L, 5L);
 
         // Analyze
         assertTrue(result.isEmpty());
@@ -313,12 +316,12 @@ public class UserServiceTest {
     @Test
     public void removeFromBasket_validUser_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
-        userService.addToBasket("Helper1", 1L, 5L);
-        userService.addToBasket("Helper1", 2L, 3L);
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
+        userService.addToBasket(1L, 1L, 5L);
+        userService.addToBasket(1L, 2L, 3L);
 
         // Invoke
-        Optional<User> result = userService.removeFromBasket("Helper1", 1L);
+        Optional<User> result = userService.removeFromBasket(1L, 1L);
 
         // Analyze: only the removed need is gone
         assertTrue(result.isPresent());
@@ -328,11 +331,11 @@ public class UserServiceTest {
     @Test
     public void removeFromBasket_itemNotInBasket_unchanged() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
-        userService.addToBasket("Helper1", 1L, 5L);
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
+        userService.addToBasket(1L, 1L, 5L);
 
         // Invoke
-        userService.removeFromBasket("Helper1", 99L);
+        userService.removeFromBasket(1L, 99L);
 
         // Analyze
         assertEquals(Map.of(1L, 5L), userService.getBasket(testUser));
@@ -341,10 +344,10 @@ public class UserServiceTest {
     @Test
     public void removeFromBasket_manager_unchanged() {
         // Setup
-        when(userRepositoryMock.findByName("Manager")).thenReturn(Optional.of(testManager));
+        when(userRepositoryMock.findById(0L)).thenReturn(Optional.of(testManager));
 
         // Invoke
-        userService.removeFromBasket("Manager", 1L);
+        userService.removeFromBasket(0L, 1L);
 
         // Analyze
         assertNull(testManager.getBasket());
@@ -354,10 +357,10 @@ public class UserServiceTest {
     @Test
     public void removeFromBasket_userNotFound_fail() {
         // Setup
-        when(userRepositoryMock.findByName("Nobody")).thenReturn(Optional.empty());
+        when(userRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
         // Invoke
-        Optional<User> result = userService.removeFromBasket("Nobody", 1L);
+        Optional<User> result = userService.removeFromBasket(99L, 1L);
 
         // Analyze
         assertTrue(result.isEmpty());
@@ -369,12 +372,12 @@ public class UserServiceTest {
     @Test
     public void clearBasket_validUser_success() {
         // Setup
-        when(userRepositoryMock.findByName("Helper1")).thenReturn(Optional.of(testUser));
-        userService.addToBasket("Helper1", 1L, 5L);
-        userService.addToBasket("Helper1", 2L, 3L);
+        when(userRepositoryMock.findById(1L)).thenReturn(Optional.of(testUser));
+        userService.addToBasket(1L, 1L, 5L);
+        userService.addToBasket(1L, 2L, 3L);
 
         // Invoke
-        Optional<User> result = userService.clearBasket("Helper1");
+        Optional<User> result = userService.clearBasket(1L);
 
         // Analyze
         assertTrue(result.isPresent());
@@ -384,10 +387,10 @@ public class UserServiceTest {
     @Test
     public void clearBasket_manager_unchanged() {
         // Setup
-        when(userRepositoryMock.findByName("Manager")).thenReturn(Optional.of(testManager));
+        when(userRepositoryMock.findById(0L)).thenReturn(Optional.of(testManager));
 
         // Invoke
-        userService.clearBasket("Manager");
+        userService.clearBasket(0L);
 
         // Analyze
         assertNull(testManager.getBasket());
@@ -397,10 +400,10 @@ public class UserServiceTest {
     @Test
     public void clearBasket_userNotFound_fail() {
         // Setup
-        when(userRepositoryMock.findByName("Nobody")).thenReturn(Optional.empty());
+        when(userRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
         // Invoke
-        Optional<User> result = userService.clearBasket("Nobody");
+        Optional<User> result = userService.clearBasket(99L);
 
         // Analyze
         assertTrue(result.isEmpty());
