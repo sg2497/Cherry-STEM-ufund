@@ -32,14 +32,14 @@ public class BasketService {
         if (user.isEmpty()) {
             return Condition.USER_NOT_FOUND;
         }
-        Optional<Need> need = needService.getById(needId);
+        Optional<Need> need = needService.get(needId);
         if (need.isEmpty()) {
             return Condition.NEED_NOT_FOUND;
         }
         if (quantity <= 0 || quantity > need.get().getQuantity()) {
             return Condition.QUANTITY_ERROR;
         }
-        userService.addToBasket(user.get().getUsername(), need.get().getId(), quantity);
+        userService.addToBasket(userId, needId, quantity);
         return Condition.CLEAR; 
     }
 
@@ -50,9 +50,7 @@ public class BasketService {
      * @return | Condition indicating the result of the operation (CLEAR, NEED_NOT_FOUND, USER_NOT_FOUND)
      */
     public void removeItemFromBasket(long userId, long needId) {
-        Optional<User> user = userService.getById(userId);
-        Optional<Need> need = needService.getById(needId);
-        userService.removeFromBasket(user.get().getUsername(), need.get().getId());
+        userService.removeFromBasket(userId, needId);
         
     }
 
@@ -65,18 +63,23 @@ public class BasketService {
         for (Map.Entry<Long, Long> need : userService.getById(userId).orElseThrow().getBasket().getBasketNeeds().entrySet()) {
             long needIdInBasket = need.getKey();
             long quantityInBasket = need.getValue();
-            Optional<Need> needInCupboard = needService.getById(needIdInBasket);
+            Optional<Need> needInCupboard = needService.get(needIdInBasket);
 
             if (needInCupboard.isEmpty()) {
-                userService.removeFromBasket(userService.getById(userId).orElseThrow().getUsername(), needIdInBasket);
+                userService.removeFromBasket(userId, needIdInBasket);
             }
             else if (quantityInBasket > needInCupboard.get().getQuantity()){
-                userService.addToBasket(userService.getById(userId).orElseThrow().getUsername(), needIdInBasket, needInCupboard.get().getQuantity());
+                userService.addToBasket(userId, needIdInBasket, needInCupboard.get().getQuantity());
             }
         }
         return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
     }
 
+    /**
+     * Checks out the user's basket by funding the items in the basket and clearing the basket if successful.
+     * @param userId | The ID of the user whose basket is being checked out
+     * @return | true if the checkout was successful, false otherwise
+     */
     public boolean checkout(long userId){
         Optional<User> user = userService.getById(userId);
         if (user.isEmpty()) {
@@ -89,7 +92,7 @@ public class BasketService {
         if (!needService.fund(items)) {
             return false;
         }
-        userService.clearBasket(user.get().getUsername());
+        userService.clearBasket(userId);
         return true;
     }
 }

@@ -10,17 +10,17 @@ import java.util.Optional;
  */
 public interface Repository<T> {
     /**
-     * Finds an item in the repository by its name
-     * @param item | The item to search for by its name
+     * Finds an item in the repository by its ID
+     * @param id | The ID of the item to search for
      * @return | An optional containing the item if found, or an empty optional if not
      */
-    Optional<T> findByName(String name);
+    Optional<T> findById(long id);
 
     /**
-     * Deletes the item with the provided item from the repository
-     * @param item | The item to be deleted
+     * Deletes the item with the provided ID from the repository
+     * @param id | The ID of the item to be deleted
      */
-    void delete(String name);
+    void delete(long id);
 
     /**
      * Retrieves all items from the repository
@@ -34,4 +34,11 @@ public interface Repository<T> {
      * @return | The created and saved item
      */
     T save(T item);
+
+    /**
+     * Retrieves the next available ID for a new entity of type T.
+     * 
+     * @return The next available ID for a new entity of type T.
+     */
+    long nextId();
 }

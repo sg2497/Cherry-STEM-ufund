@@ -66,7 +66,7 @@ public class UserController {
      * @param username | the username of the logged-in user
      * @param role
      */
-    public record LoginResponse(String token, String username, Role role) {}
+    public record LoginResponse(String token, String username, Role role, long id) {}
 
     /**
      * Logs a user in with the provided username.
@@ -84,7 +84,7 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         User user = session.get().user();
-        return ResponseEntity.ok(new LoginResponse(session.get().token(), user.getUsername(), user.getRole()));
+        return ResponseEntity.ok(new LoginResponse(session.get().token(), user.getUsername(), user.getRole(), user.getId()));
     }
 
     /**
@@ -100,7 +100,7 @@ public class UserController {
 
     @GetMapping(value = "/me", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<LoginResponse> me(@RequestAttribute(UserInterceptor.USER) User user, @RequestAttribute(UserInterceptor.TOKEN) String token){
-        return ResponseEntity.ok(new LoginResponse(token, user.getUsername(), user.getRole()));
+        return ResponseEntity.ok(new LoginResponse(token, user.getUsername(), user.getRole(), user.getId()));
     }
 
     @RoleRequired(Role.HELPER)

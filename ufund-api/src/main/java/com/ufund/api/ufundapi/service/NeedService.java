@@ -31,19 +31,19 @@ public class NeedService {
     }
 
     /**
-     * Retrieves and need by its name
+     * Retrieves and need by its ID
      * 
-     * @param name | Name of the need being retireved
-     * @return | optional containing the need retireved, empty if need not found
+     * @param id | ID of the need being retrieved
+     * @return | optional containing the need retrieved, empty if need not found
      */
-    public Optional<Need> get(String name){
+    public Optional<Need> get(long id){
         synchronized (lock){
-            Optional<Need> need = needRepository.findByName(name);
+            Optional<Need> need = needRepository.findById(id);
             if (need.isEmpty()){
-                logger.warn("Need not found: {}", name);
+                logger.warn("Need not found: {}", id);
                 return Optional.empty();
             }
-            logger.info("Need found: {}", name);
+            logger.info("Need found: {}", id);
             return need;
         }
     }
@@ -52,8 +52,8 @@ public class NeedService {
     /**
      * Retrieves needs by its name
      * 
-     * @param names | Names of the needs being retireved
-     * @return | list of optionals containing the need retireved, empty list if needs not found
+     * @param text | Text to match against the names of the needs
+     * @return | list of optionals containing the need retrieved, empty list if needs not found
      */
     public List<Need> search(String text){
         synchronized (lock){
@@ -68,23 +68,24 @@ public class NeedService {
     /**
      * Finds a need by its name and updates it cost and quantity
      * 
-     * @param name | name of the need to update
+     * @param id | ID of the need to update
      * @param cost | new cost of the need
      * @param quantity | new quantity of need
+     * @param type | new type of the need
      * @return | optional containing updated Need if Need was found, or empty if not found
      */
-    public Optional<Need> update(String name, double cost, Long quantity, String type) {
+    public Optional<Need> update(long id, double cost, Long quantity, String type) {
         synchronized (lock){
-            // Search repository for need with a given name
-            Optional<Need> found = needRepository.findByName(name);
+            // Search repository for need with a given ID
+            Optional<Need> found = needRepository.findById(id);
 
             // If need not found, log warning and return empty optional
             if(found.isEmpty()) {
-                logger.warn("Need not found: {}", name);
+                logger.warn("Need not found: {}", id);
                 return Optional.empty();
             }
 
-            // If need found, update its cost, quantity, and type
+            // If need found, update its name, cost, quantity, and type
             Need need = found.get();
             need.setCost(cost);
             need.setQuantity(quantity);
@@ -99,16 +100,16 @@ public class NeedService {
     /**
      * Deletes need with the given name
      * 
-     * @param name | Name of the need to be deleted
+     * @param id | ID of the need to be deleted
      * @return | True if need was found and deleted
      */
-    public boolean delete(String name){
+    public boolean delete(long id){
         synchronized (lock){
-            if (needRepository.findByName(name).isEmpty()){
+            if (needRepository.findById(id).isEmpty()){
                 return false;
             }
 
-            needRepository.delete(name);
+            needRepository.delete(id);
             return true;
         }
     }
@@ -137,7 +138,7 @@ public class NeedService {
      */
     public Optional<Need> create(String name, double cost, Long quantity, String type) {
         synchronized (lock){
-            if (needRepository.findByName(name).isPresent()) {
+            if (needRepository.findAll().stream().anyMatch(n -> n.getName().equalsIgnoreCase(name))) {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
@@ -145,21 +146,6 @@ public class NeedService {
             needRepository.save(createdNeed);
             logger.info("Need created: {}", name);
             return Optional.of(createdNeed);
-        }
-    }
-
-    /**
-     * Retrieves a need by its ID. Returns an empty Optional if the need is not found.
-     * @param id | ID of the need to retrieve
-     * @return | An Optional containing the need if found, or empty if not found
-     */
-    public Optional<Need> getById(Long id) {
-        synchronized (lock) {
-            Need need = needRepository.findById(id);
-            if (need == null) {
-                return Optional.empty();
-            }
-            return Optional.of(need);
         }
     }
 
@@ -176,31 +162,31 @@ public boolean fund(Map<Long, Long> needs) {
     synchronized (lock) {
         // 1. Check everything first
         for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
-            Need need = needRepository.findById(needEntry.getKey());
+            Optional<Need> need = needRepository.findById(needEntry.getKey());
             long amount = needEntry.getValue();
 
-            if (need == null) {
+            if (need.isEmpty()) {
                 logger.warn("Checkout failed, need no longer exists: {}", needEntry.getKey());
                 return false;
             }
-            if (amount < 1 || amount > need.getQuantity()) {
-                logger.warn("Checkout failed, invalid amount {} for {}", amount, need.getName());
+            if (amount < 1 || amount > need.get().getQuantity()) {
+                logger.warn("Checkout failed, invalid amount {} for {}", amount, need.get().getName());
                 return false;
             }
         }
 
         // 2. Everything is valid, so apply it
         for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
-            Need need = needRepository.findById(needEntry.getKey());
-            long remaining = need.getQuantity() - needEntry.getValue();
+            Optional<Need> need = needRepository.findById(needEntry.getKey());
+            long remaining = need.get().getQuantity() - needEntry.getValue();
 
             if (remaining == 0) {
-                needRepository.delete(need.getName());      // fully funded, so remove it from the cupboard
-                logger.info("Need fully funded and removed: {}", need);
+                needRepository.delete(need.get().getId());      // fully funded, so remove it from the cupboard
+                logger.info("Need fully funded and removed: {}", need.get());
             } else {
-                need.setQuantity(remaining);                // partly funded, so lower the quantity
-                needRepository.save(need);
-                logger.info("Need partially funded: {} ({} still needed)", need, remaining);
+                need.get().setQuantity(remaining);                // partly funded, so lower the quantity
+                needRepository.save(need.get());
+                logger.info("Need partially funded: {} ({} still needed)", need.get(), remaining);
             }
         }
         return true;

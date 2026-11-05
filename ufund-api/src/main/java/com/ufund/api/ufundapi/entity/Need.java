@@ -23,6 +23,12 @@ public class Need {
     @JsonProperty("quantity")
     private long quantity;
 
+    @JsonProperty("currentQuantity")
+    private long currentQuantity;
+
+    @JsonProperty("subscribers")
+    private int subscribers;
+
     @JsonProperty("type")
     private String type;
     
@@ -40,6 +46,8 @@ public class Need {
         this.id = id;
         this.cost=cost;
         this.quantity=quantity;
+        this.currentQuantity = 0L;
+        this.subscribers = 0;
         this.type=type;
     }
 
@@ -103,9 +111,68 @@ public class Need {
         this.quantity=quantity;
     }
 
+    /**
+     * Retrieves the current quantity of the need
+     * 
+     * @return The current quantity of the need
+     */
+    public long getcurrentQuantity(){
+        return this.currentQuantity;
+    }
+    /**
+     * ADDS to the current quantity of the need
+     * 
+     * @param quantity Amount to be added
+     */
+    public void addcurrentQuantity(long quantity){
+        this.currentQuantity +=quantity;
+    }
+
+    /**
+     * sets to the current quantity of the need
+     * 
+     * @param quantity Amount to be added
+     */
+    public void setcurrentQuantity(long quantity){
+        this.currentQuantity =quantity;
+    }
+    /**
+     * subtracts from the current quantity of the need
+     * 
+     * @param quantity Amount to be added
+     */
+    public void subtractcurrentQuantity(long quantity){
+        this.currentQuantity +=quantity;
+    }
+    /**
+     * Retrieves the no of subscribers to the need
+     * 
+     * @return The subscribers to the need
+     */
+    public int getSubscribers(){
+        return this.subscribers;
+    }
+    /**
+     * increments no. of subcribers to the need
+     * 
+     */
+    public void incrementSubscribers(){
+        this.subscribers++;
+    }
+
+    /**
+     * decrements no. of subcribers to the need
+     * 
+     */
+    public void decrementSubscribers(){
+        this.subscribers--;
+    }
+
     public String getType(){
         return this.type;
     }
+
+
     public void setType(String type){
         this.type=type;
     }
@@ -116,7 +183,7 @@ public class Need {
     @Override
     public boolean equals(Object obj){
         if (obj instanceof Need need){
-            return name.equals(need.name);
+            return id == need.id;
         }
         return false;
     }
@@ -126,7 +193,7 @@ public class Need {
      */
     @Override
     public int hashCode(){
-        return name.hashCode();
+        return Long.hashCode(id);
     }
 
     /** 

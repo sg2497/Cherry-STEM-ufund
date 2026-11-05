@@ -18,7 +18,7 @@ import tools.jackson.databind.ObjectMapper;
 @Repository
 public class NeedFileRepository implements NeedRepository {
 
-    private Map<String, Need> needs;
+    private Map<Long, Need> needs;
 
     private final ObjectMapper objectMapper;
 
@@ -32,7 +32,7 @@ public class NeedFileRepository implements NeedRepository {
         this.needs = load();
     }
 
-    private Map<String, Need> load(){
+    private Map<Long, Need> load(){
         List<Need> list = objectMapper.readerForListOf(Need.class).readValue(path);
         
         // Turn the list of needs into a stream of just their ids
@@ -44,7 +44,7 @@ public class NeedFileRepository implements NeedRepository {
         // Set the next ID to the current highest and add 1
         nextId = maxId.orElse(0) + 1;
 
-        return list.stream().collect(Collectors.toMap(n -> n.getName().toLowerCase(), n -> n));
+        return list.stream().collect(Collectors.toMap(Need::getId, n -> n));
     }
 
     private void writeToFile(){
@@ -60,27 +60,12 @@ public class NeedFileRepository implements NeedRepository {
      * {@inheritDoc}
      */
     @Override
-    public Need findById(long id) {
+    public Optional<Need> findById(long id) {
         // Find the need with the matching ID
-        // Stream through all the needs and filter by the given ID
-        // A little more complicated then finding by the name since the map does not include IDs
-        // May change to just finding by id in a future implementation to improve efficiency
-        return needs.values().stream()
-                .filter(n -> n.getId() == id)
-                .findFirst()
-                .orElse(null);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Optional<Need> findByName(String name) {
-        return Optional.ofNullable(needs.get(name.toLowerCase()));
+        // If no need is found return an optional with a value of null
+        return Optional.ofNullable(needs.get(id));
     }
     
-
-
     /**
      * {@inheritDoc}
      */
@@ -96,7 +81,7 @@ public class NeedFileRepository implements NeedRepository {
      */
     @Override
     public Need save(Need need) {
-        needs.put(need.getName().toLowerCase(), need);
+        needs.put(need.getId(), need);
         writeToFile();
         return need;
     }
@@ -105,8 +90,8 @@ public class NeedFileRepository implements NeedRepository {
      * {@inheritDoc}
      */
     @Override
-    public void delete(String name){
-        needs.remove(name.toLowerCase());
+    public void delete(long id){
+        needs.remove(id);
         writeToFile();
     }
 

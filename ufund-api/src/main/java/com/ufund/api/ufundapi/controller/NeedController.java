@@ -42,16 +42,16 @@ public class NeedController {
     }
 
     /**
-     * Retrieves a Need with the given name
+     * Retrieves a Need with the given ID
      * 
-     * @param name | Name of the need to be retrieved
-     * @return | The retireved need and/or:
+     * @param id | ID of the need to be retrieved
+     * @return | The retrieved need and/or:
      * A ResponseEntity with HTTP status of OK if the need was successfully retrieved
      * A ResponseEntity with HTTP status of NOT_FOUND if the need was not found
      */
-    @GetMapping(value = "/{name}", produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<Need> get(@PathVariable String name){
-        Optional<Need> need = needService.get(name);
+    @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<Need> get(@PathVariable long id){
+        Optional<Need> need = needService.get(id);
         if (need.isEmpty()){
             return ResponseEntity.notFound().build();
         }
@@ -86,16 +86,12 @@ public class NeedController {
      */
     @RoleRequired(Role.MANAGER)
     @PutMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<Need> update(@RequestBody Need need){
-        // Check need is valid before before updating
-        if(need.getName() == null || need.getName().isEmpty()){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
+    public ResponseEntity<Need> update(@PathVariable long id, @RequestBody Need need){
         if(need.getCost() <= 0 || need.getQuantity() <= 0){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         // Update need using name cost and quantity
-        Optional <Need> updatedNeed = needService.update(need.getName(), need.getCost(), need.getQuantity(), need.getType());
+        Optional <Need> updatedNeed = needService.update(id, need.getCost(), need.getQuantity(), need.getType());
         if(updatedNeed.isPresent()){
             return ResponseEntity.status(HttpStatus.OK).body(updatedNeed.get());
         }
@@ -105,16 +101,16 @@ public class NeedController {
     }
 
     /**
-     * Deletes the need with the given name
+     * Deletes the need with the given ID
      * 
-     * @param name | Name of the need to be deleted
+     * @param id | ID of the need to be deleted
      * @return | ResponseEntity with HTTP status of OK if deleted successfully
      * ResponseEntity with HTTP status of NOT_FOUND if not found
      */
     @RoleRequired(Role.MANAGER)
-    @DeleteMapping("/{name}")
-    public ResponseEntity<Void> delete(@PathVariable String name){
-        if (needService.delete(name)){
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable long id){
+        if (needService.delete(id)){
             return ResponseEntity.status(HttpStatus.OK).build();
         }
 

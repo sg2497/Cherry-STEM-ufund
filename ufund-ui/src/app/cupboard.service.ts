@@ -37,12 +37,12 @@ export class CupboardService {
     }
 
     /**
-     * deletes a need from the cupboard by name
-     * @param needName the name of the need to delete
+     * deletes a need from the cupboard by its ID
+     * @param needId the ID of the need to delete
      * @returns an observable that completes when the deletion is finished
      */
-    deleteNeed(needName: string): Observable<void> {
-        return this.http.delete<void>(`http://localhost:8080/needs/${needName}`, this.httpOptions);
+    deleteNeed(needId: number): Observable<void> {
+        return this.http.delete<void>(`http://localhost:8080/needs/${needId}`, this.httpOptions);
     }
     
     /**

@@ -83,11 +83,11 @@ export class UserPage implements OnInit {
   }
 
   /**
-   * Deletes a need from the cupboard by its name.
-   * @param needName | A string representing the need's name
+   * Deletes a need from the cupboard by its ID.
+   * @param needId | The ID of the need to delete
    */
-  deleteNeed(needName: string): void{
-    this.cupboardService.deleteNeed(needName)
+  deleteNeed(needId: number): void{
+    this.cupboardService.deleteNeed(needId)
       .subscribe(() => this.getNeeds());
   }
 
