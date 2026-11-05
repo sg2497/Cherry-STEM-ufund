@@ -32,4 +32,18 @@ export class App {
       }
     );
   }
+
+
+  goToLeaderboard() {
+    this.router.navigate(['/leaderboard']); 
+  }
+
+
+  goToSignIn() {
+    this.router.navigate(['/signin']); 
+  }
+
+  goToSignUp() {
+    this.router.navigate(['/signup']); 
+  }
 }

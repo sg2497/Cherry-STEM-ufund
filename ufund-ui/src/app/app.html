@@ -5,7 +5,7 @@
     </div>
     <div id = "otherNav">
       <div>
-        <p>Leaderboard</p>
+        <button (click)="goToLeaderboard()">Leaderboard</button>
       </div>
     </div>
       @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
@@ -15,6 +15,15 @@
           </div>
           <div id = logout>
             <button id="logoutButton" type = "button" (click)="logout()">Log Out</button>
+          </div>
+        </div>
+      } @else {
+        <div id = userInfo>
+          <div id = userName>
+            <button (click)="goToSignUp()">SignUp</button>
+          </div>
+          <div id = logout>
+            <button (click)="goToSignIn()">SignIn</button>
           </div>
         </div>
       }

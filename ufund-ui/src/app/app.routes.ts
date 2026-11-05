@@ -5,6 +5,7 @@ import { ManagerTools } from './manager-tools/manager-tools';
 import { HelperTools } from './helper-tools/helper-tools';
 import { WelcomePage } from './welcome-page/welcome-page';
 import { SignUpPage } from './sign-up-page/sign-up-page';
+import { Leaderboard } from './leaderboard/leaderboard';
 
 
 // Defines all of the routes for the UI
@@ -19,6 +20,12 @@ export const routes: Routes = [
     {
         path: 'signup', 
         component: SignUpPage,
+    },
+
+    // Route for the sign-up page
+    {
+        path: 'leaderboard', 
+        component: Leaderboard,
     },
 
     // Route for the user page, which will contain a manager or a helper page
