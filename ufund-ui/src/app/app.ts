@@ -46,4 +46,9 @@ export class App {
   goToSignUp() {
     this.router.navigate(['/signup']); 
   }
+
+
+  goHome() {
+    this.router.navigate(['/CherrySTEM']);
+  }
 }
