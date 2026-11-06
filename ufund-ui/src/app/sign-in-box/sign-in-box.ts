@@ -15,9 +15,19 @@ export class SignInBox {
   // response to data being entered in the username textbox from sign-in-page.html
   onInput(event: Event) {
     const input = event.target as HTMLInputElement;
-    //console.log(input.value)
+    console.log(input.value)
     this.userName.next(input.value);
   }
+
+  signIn(username: HTMLInputElement, password: HTMLInputElement) {
+    console.log("Sign in button clicked");
+    const usernameString = username.value.trim();
+    const passwordString = password.value.trim();
+    console.log("Username: ", usernameString, "Password: ", passwordString);
+    this.userName.next(usernameString);
+
+  }
+
 
 
   // Not really sure what this is for quite yet

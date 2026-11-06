@@ -7,10 +7,10 @@
 /* Ids */
 #signInBox {
     background-color: var(--divBackground);
-    width: 20vw;
-    height: 10vw; 
-    margin-left: 40%;
-    margin-right: 40%;
+    width: 30vw;
+    height: 30vw; 
+    margin-left: 35%;
+    margin-right: 20%;
     margin-top: 5%;
     border-radius: 10px;
     display: flex;

@@ -1,1 +1,9 @@
-<p>sign-up-page works!</p>
+<div id="signUpBox">
+    <div id = "signUpTitle">
+        <h2>Sign Up</h2>
+    </div>
+    <!-- this sign in box is the little box for username input (sends the data to sign-in-page.ts)-->
+    <div id="signUpQuery">
+        <app-sign-up-box (userInput)="signUp($event)"></app-sign-up-box>
+    </div>
+</div>

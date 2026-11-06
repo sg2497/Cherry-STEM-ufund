@@ -22,7 +22,7 @@ export const routes: Routes = [
         component: SignUpPage,
     },
 
-    // Route for the sign-up page
+    // Route for the leaderboard page
     {
         path: 'leaderboard', 
         component: Leaderboard,

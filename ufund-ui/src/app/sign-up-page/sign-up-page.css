@@ -1,0 +1,33 @@
+
+/* Classes */
+.BoxInfo{
+    align-items: center;
+}
+
+/* Ids */
+#signUpBox {
+    background-color: var(--divBackground);
+    width: 30vw;
+    height: 30vw; 
+    margin-left: 35%;
+    margin-right: 20%;
+    margin-top: 5%;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+
+#signUpTitle{
+    color: var(--divBackground);
+    /* background: var(--divBackground); */
+    text-align: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 50%;
+}
+
+#signUpQuery{
+    text-align: center;
+}
