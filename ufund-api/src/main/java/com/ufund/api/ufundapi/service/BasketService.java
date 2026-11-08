@@ -36,7 +36,7 @@ public class BasketService {
         if (need.isEmpty()) {
             return Condition.NEED_NOT_FOUND;
         }
-        if (quantity <= 0 || quantity > need.get().getQuantity()) {
+        if (quantity <= 0 ) {
             return Condition.QUANTITY_ERROR;
         }
         userService.addToBasket(userId, needId, quantity);
@@ -80,7 +80,7 @@ public class BasketService {
      * @param userId | The ID of the user whose basket is being checked out
      * @return | true if the checkout was successful, false otherwise
      */
-    public boolean checkout(long userId){
+    public boolean checkout(long userId, boolean anonymous){
         Optional<User> user = userService.getById(userId);
         if (user.isEmpty()) {
             return false;
@@ -89,7 +89,7 @@ public class BasketService {
         if (items.isEmpty()) {
             return false;
         }
-        if (!needService.fund(items)) {
+        if (!needService.fund(userId, anonymous, items)) {
             return false;
         }
         userService.clearBasket(userId);

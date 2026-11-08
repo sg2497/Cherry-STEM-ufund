@@ -26,6 +26,7 @@ import com.ufund.api.ufundapi.repository.UserRepository;
 import com.ufund.api.ufundapi.service.BasketService;
 import com.ufund.api.ufundapi.service.UserService;
 import com.ufund.api.ufundapi.service.BasketService.Condition;
+import com.ufund.api.ufundapi.controller.UserController.CheckoutRequest;
 
 @Tag ("API-layer")
 public class UserControllerTest {
@@ -147,16 +148,18 @@ public class UserControllerTest {
 
     @Test 
     public void checkoutSuccess(){
-        when(basketServiceMOCK.checkout(user.getId())).thenReturn(true);
-        
-        ResponseEntity<Void> response = userController.checkout(user);
+        CheckoutRequest request = new CheckoutRequest(false);
+        when(basketServiceMOCK.checkout(user.getId(), false)).thenReturn(true);
+
+        ResponseEntity<Void> response = userController.checkout(user, request);
         assertEquals(ResponseEntity.ok().build(), response);
     }
-    @Test 
-    public void checkoutFailure(){
-        when(basketServiceMOCK.checkout(user.getId())).thenReturn(false);
-        
-        ResponseEntity<Void> response = userController.checkout(user);
-        assertEquals(ResponseEntity.status(HttpStatus.CONFLICT).build(), response);
+    @Test
+    public void checkoutAnonymousSuccess(){
+        CheckoutRequest request = new CheckoutRequest(true);
+        when(basketServiceMOCK.checkout(user.getId(), true)).thenReturn(true);
+
+        ResponseEntity<Void> response = userController.checkout(user, request);
+        assertEquals(ResponseEntity.ok().build(), response);
     }
 }

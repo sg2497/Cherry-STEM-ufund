@@ -58,7 +58,12 @@ public class UserController {
      * @param quantity | The quantity of the need to add to the basket
      */
     public record BasketRequest(long needId, long quantity) {}
-
+    /**
+     * 
+     * CheckoutRequest
+     * @param anonymous | Is user anonymous?
+     */
+    public record CheckoutRequest(boolean anonymous) {}
     /**
      * Logs a user in with the matching username
      * LoginResponse
@@ -130,8 +135,13 @@ public class UserController {
 
     @RoleRequired(Role.HELPER)
     @PostMapping("/checkout")
-    public ResponseEntity<Void> checkout(@RequestAttribute(UserInterceptor.USER) User user) {
-        return basketService.checkout(user.getId())
+    public ResponseEntity<Void> checkout(
+            @RequestAttribute(UserInterceptor.USER) User user,
+            @RequestBody(required = false) CheckoutRequest request) {
+
+        boolean anonymous = request != null && request.anonymous();
+
+        return basketService.checkout(user.getId(), anonymous)
             ? ResponseEntity.ok().build()
             : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }

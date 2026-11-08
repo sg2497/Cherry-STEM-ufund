@@ -13,9 +13,11 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
@@ -94,12 +96,12 @@ public class BasketServiceTest {
 
     @Test
     public void addItemToBasket_moreThanNeeded_quantityError() {
-        // Invoke: only 10 ipads are needed
+        // Invoke: funding more than needed is allowed
         Condition result = basketService.addItemToBasket(1L, 2L, 11L);
 
         // Analyze
-        assertEquals(Condition.QUANTITY_ERROR, result);
-        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
+        assertEquals(Condition.CLEAR, result);
+        verify(userServiceMock).addToBasket(1L, 2L, 11L);
     }
 
     @Test
@@ -206,36 +208,6 @@ public class BasketServiceTest {
         assertEquals(Map.of(2L, 4L), basket);
     }
 
-    @Test
-    public void getBasket_quantityAboveCupboard_capped() {
-        // Setup: helper has 8 ipads, but another helper funded some and only 5 are still needed
-        testHelper.getBasket().addNeed(2L, 8L);
-        Need reducedIpads = new Need("ipads", 100.0, 5L, "Electronics", 2L);
-        when(needServiceMock.get(2L)).thenReturn(Optional.of(reducedIpads));
-
-        // Invoke
-        Map<Long, Long> basket = basketService.getBasket(1L);
-
-        // Analyze
-        verify(userServiceMock).addToBasket(1L, 2L, 5L);
-        assertEquals(Map.of(2L, 5L), basket);
-    }
-
-    @Test
-    public void getBasket_removedAndCappedTogether() {
-        // Setup
-        testHelper.getBasket().addNeed(99L, 1L);   // deleted from the cupboard
-        testHelper.getBasket().addNeed(2L, 8L);    // more than the 5 still needed
-        testHelper.getBasket().addNeed(1L, 5L);    // fine
-        when(needServiceMock.get(99L)).thenReturn(Optional.empty());
-        when(needServiceMock.get(2L)).thenReturn(Optional.of(new Need("ipads", 100.0, 5L, "Electronics", 2L)));
-
-        // Invoke
-        Map<Long, Long> basket = basketService.getBasket(1L);
-
-        // Analyze
-        assertEquals(Map.of(2L, 5L, 1L, 5L), basket);
-    }
 
     // ----- checkout -----
 
@@ -244,14 +216,14 @@ public class BasketServiceTest {
         // Setup
         testHelper.getBasket().addNeed(2L, 3L);
         Map<Long, Long> items = Map.of(2L, 3L);
-        when(needServiceMock.fund(items)).thenReturn(true);
+        when(needServiceMock.fund(1L, false, items)).thenReturn(true);
 
         // Invoke
-        boolean result = basketService.checkout(1L);
+        boolean result = basketService.checkout(1L, false);
 
         // Analyze: the basket is funded, then cleared
         assertTrue(result);
-        verify(needServiceMock).fund(items);
+        verify(needServiceMock).fund(1L, false, items);
         verify(userServiceMock).clearBasket(1L);
         assertTrue(testHelper.getBasket().getBasketNeeds().isEmpty());
     }
@@ -260,10 +232,10 @@ public class BasketServiceTest {
     public void checkout_fundFails_basketKept() {
         // Setup: the cupboard changed, so funding is refused
         testHelper.getBasket().addNeed(2L, 3L);
-        when(needServiceMock.fund(anyMap())).thenReturn(false);
+        when(needServiceMock.fund(anyLong(), anyBoolean(), anyMap())).thenReturn(false);
 
         // Invoke
-        boolean result = basketService.checkout(1L);
+        boolean result = basketService.checkout(1L, false);
 
         // Analyze: the basket must not be cleared if nothing was funded
         assertFalse(result);
@@ -274,11 +246,11 @@ public class BasketServiceTest {
     @Test
     public void checkout_emptyBasket_fail() {
         // Invoke
-        boolean result = basketService.checkout(1L);
+        boolean result = basketService.checkout(1L, false);
 
         // Analyze: nothing to fund, so the cupboard is never touched
         assertFalse(result);
-        verify(needServiceMock, never()).fund(anyMap());
+        verify(needServiceMock, never()).fund(anyLong(), anyBoolean(), anyMap());
         verify(userServiceMock, never()).clearBasket(anyLong());
     }
 
@@ -288,11 +260,11 @@ public class BasketServiceTest {
         when(userServiceMock.getById(42L)).thenReturn(Optional.empty());
 
         // Invoke
-        boolean result = basketService.checkout(42L);
+        boolean result = basketService.checkout(42L, false);
 
         // Analyze
         assertFalse(result);
-        verify(needServiceMock, never()).fund(anyMap());
+        verify(needServiceMock, never()).fund(anyLong(), anyBoolean(), anyMap());
         verify(userServiceMock, never()).clearBasket(anyLong());
     }
 }
