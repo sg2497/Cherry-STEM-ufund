@@ -15,4 +15,5 @@ body{
     border: 2px solid var(--textColorDark);
     border-radius: 12px;
     min-height: 20vh;
+    padding: 2vh 2vw;
 }
