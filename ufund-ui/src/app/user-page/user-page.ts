@@ -44,15 +44,15 @@ export class UserPage implements OnInit {
   }
 
   // Toggle the editing state for a need.
-  toggleEdit(){
+  toggleEdit(need: Need): void {
 
     // Log the current editing state before toggling it.
-    if (this.isEditing == true){
+    if (need.editing == true){
       console.log("editing");
     }
 
     // Then toggle the editing state.
-    this.isEditing = !this.isEditing;
+    need.editing = !need.editing;
   }
 
   /**

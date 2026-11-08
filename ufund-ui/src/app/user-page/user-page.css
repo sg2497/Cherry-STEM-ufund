@@ -1,5 +1,10 @@
-.button{
-    margin-left: 2vw;
+
+#search-box{
+    height: 5vh;
+}
+
+.title{
+    color: var(--textColorDark);
 }
 
 #userPage{
@@ -36,7 +41,6 @@
     padding-left: 2vw;
     padding-right: 2vw;
     border-radius: 5px;
-    margin: 5vw;
 }
 
 #needs{
@@ -44,31 +48,36 @@
     flex:1;
     display: grid;
   /* Automatically wraps items into columns that are at least 150px wide */
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
-    gap: 10px;
+    grid-template-columns: 1fr 1fr ;  
+    gap: 20px;
     height: 100dvh;
 }
 /*-------------------------------------Styling for each need card---------------------------------------- */
 /*Entire need card*/
 .need{
     background-color: var(--needColor);
-    width: 13vw;
-    height: 25vh;
+    border: 2px solid var(--bannerColor);
+    /* width: 13vw;
+    height: 25vh; */
+    padding: 15px;
     margin-right: 2vw;
     margin-top: 2vh;
     margin-bottom: 2vh;
-    border-radius: 5px;
+    border-radius: 12px;
+    align-items: center;
+    max-height: fit-content;
 }
 
 /*div with name of need*/
 .needName{
-    text-align: center;
+    text-align: left;
+    margin-right: 2vw;
 }
 
 /*div with cost and quantity fields*/
 .needAttributes{
-    display: flex;
-    flex-direction: row;
+    text-align: center;
+    align-items: center;
 }
 
 /*individual cost and quantity fields*/
@@ -80,7 +89,20 @@
 /*buttons to edit the need*/
 .needButtons{
     text-align: center;
-    display: flex;
-    flex-direction: row;
+}
+
+
+.needType{
+    background-color: var(--bannerColor);
+    max-width: fit-content;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.button{
+    background-color: var(--textColorDark);
+    color: var(--needColor);
+    border: 2px solid var(--textColorDark);
+    margin: 0 ;
 }
 
