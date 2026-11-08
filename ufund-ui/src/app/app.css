@@ -4,6 +4,13 @@
 }
 
 
+#topDonorBanner{
+    background-color: var(--bannerColor);
+    margin: 0;
+    text-align: center;
+    padding: 1vh 0px;
+}
+
 #header {
     display: flex;
     flex-wrap: wrap;
@@ -32,6 +39,17 @@
     color: var(--textColorLight);
 }
 
+
+#currentUser{
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: center;
+    gap: 16px;
+    background-color: transparent;
+    color: var(--textColorLight);
+}
+
 #navButtons{
     display: flex;
     flex-wrap: wrap;
@@ -39,6 +57,3 @@
     gap: 16px;
 }
 
-/* #currentUser{
-    
-} */
