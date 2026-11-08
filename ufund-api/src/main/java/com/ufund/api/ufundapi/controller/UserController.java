@@ -4,6 +4,9 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
  
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +27,7 @@ import com.ufund.api.ufundapi.interceptor.RoleRequired;
 import com.ufund.api.ufundapi.interceptor.UserInterceptor;
 import com.ufund.api.ufundapi.service.UserService;
 import com.ufund.api.ufundapi.service.BasketService;
+import com.ufund.api.ufundapi.service.ContributionService;
 
 @RestController
 @RequestMapping("/users")
@@ -34,14 +38,16 @@ import com.ufund.api.ufundapi.service.BasketService;
 public class UserController {
     private final UserService userService;
     private final BasketService basketService;
+    private final ContributionService contributionService;
 
     /**
      * Constructs the UserController with the given UserService.
      * @param userService used to log users in and out
      */
-    public UserController(UserService userService, BasketService basketService) {
+    public UserController(UserService userService, BasketService basketService, ContributionService contributionService) {
         this.userService = userService;
         this.basketService = basketService;
+        this.contributionService = contributionService;
     }
 
     /**
@@ -73,6 +79,10 @@ public class UserController {
      */
     public record LoginResponse(String token, String username, Role role, long id) {}
 
+    /**
+     * Represents a helper and their total contributions.
+     */
+    public record HelperContribution(long userId, String username, double totalContribution) {}
     /**
      * Logs a user in with the provided username.
      * @param request | the request containing the username
@@ -146,4 +156,31 @@ public class UserController {
             : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
     
+    /**
+     * Retrieves all helpers ranked by their total contributions.
+     * Only managers can access the leaderboard.
+     * @return A list of helpers sorted from highest contribution to lowest
+     */
+    @RoleRequired(Role.MANAGER)
+    @GetMapping(value = "/helpers", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<HelperContribution>> getHelperLeaderboard() {
+        List<User> helpers = userService.getAllHelpers();
+        Map<Long, Double> totals = contributionService.getAllContributionTotals();
+
+        List<HelperContribution> leaderboard = new ArrayList<>();
+
+        for (User helper : helpers) {
+            double total = totals.getOrDefault(helper.getId(), 0.0);
+
+            leaderboard.add(new HelperContribution(
+                helper.getId(),
+                helper.getUsername(),
+                total
+            ));
+        }
+
+        leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
+
+        return ResponseEntity.ok(leaderboard);
+    }
 }
