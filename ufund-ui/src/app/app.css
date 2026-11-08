@@ -29,7 +29,7 @@
 }
 
 .userButtons{
-    padding: 10px 16px;
+    padding: 10px 16px; 
     display: flex;
     flex-wrap: wrap; 
     align-items: center;
@@ -41,7 +41,6 @@
 
 
 #currentUser{
-    padding: 10px 16px;
     display: flex;
     flex-wrap: wrap; 
     align-items: center;
@@ -57,3 +56,24 @@
     gap: 16px;
 }
 
+
+.userInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 50px;
+}
+
+#logout{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    padding: 2vh 2vw;
+    margin: 2vh 2vw;
+    height: 10px;
+    background-color: transparent;
+    border: 1px solid var(--textColorLight);
+    color: var(--textColorLight);
+}

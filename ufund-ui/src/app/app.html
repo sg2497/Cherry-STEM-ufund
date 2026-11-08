@@ -5,9 +5,22 @@
     </a>
     <nav id = "navButtons">
       <button class = "userButtons" (click)="goToLeaderboard()">Leaderboard</button>
-      @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
-        <span id = "currentUser">Username: {{this.userService.username()}}</span> 
-        <button class = "userButtons" type = "button" (click)="logout()">Log Out</button>
+      @if (this.userService.role() === 'MANAGER'){
+        <div class = "userInfo">
+          <span id = "currentUser">Username: {{this.userService.username()}}</span> 
+          <button  id = "logout" type = "button" (click)="logout()">Log Out</button>
+        </div> 
+        <a href="/user">
+          <img id = "logoImg" src="/images/icons/Cupboard.png" alt="Cart" />
+        </a>
+      } @else if (this.userService.role() === 'HELPER'){ 
+        <div class = "userInfo">
+          <span id = "currentUser">Username: {{this.userService.username()}}</span> 
+          <button  id = "logout" type = "button" (click)="logout()">Log Out</button>
+        </div>
+        <a href="/user">
+          <img id = "logoImg" src="/images/icons/Cart.png" alt="Cart" />
+        </a>
       } @else {
         <button class = "userButtons" (click)="goToSignUp()">SignUp</button>
         <button class = "userButtons" (click)="goToSignIn()">SignIn</button>
