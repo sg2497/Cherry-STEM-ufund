@@ -1,0 +1,25 @@
+
+/* Classes */
+.BoxInfo{
+    align-items: center;
+}
+
+#signUpBox {
+    background-color: var(--needColor);
+    width: 30vw;
+    height: 35vw; 
+    margin: 40px auto;
+    border: 1px solid var(--textColorDark);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+
+#signUpTitle{
+    padding-left: 2vw;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-top: 1vh;
+}

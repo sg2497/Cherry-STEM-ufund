@@ -1,3 +1,4 @@
+<div id = helperTools>
 <h4>Funding Basket</h4>
 @for (item of items(); track item.need!.id) {
   <div class="need">
@@ -25,4 +26,5 @@
   <div id = checkoutButton>
     <button (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
   </div>
+</div>
 </div>
