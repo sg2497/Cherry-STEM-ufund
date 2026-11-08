@@ -23,6 +23,22 @@
                               Each
                         </p> 
                     }
+
+                    <div class="progress" role="progressbar" [attr.aria-label]="need.name + ' funded'"
+                        aria-valuemin="0" aria-valuemax="100"
+                        [attr.aria-valuenow]="Math.min(100, (4 / need.quantity) * 100)">
+
+                        <div class="progress-fill" [class.over]="4 > need.quantity" 
+                            [style.width.%]="Math.min(100, (4 / need.quantity) * 100)">
+                        </div>
+                    </div>
+
+                    <p class="progress-text muted">
+                        {{ 4 }} of {{ need.quantity }} funded
+                    @if (4 > need.quantity) {
+                        <span class="over-tag">| Surplus of {{ 4 - need.quantity }}</span>
+                        }
+                    </p>
                     
                     @if (userService.role() === 'MANAGER'){
                         @if (!need.editing) {

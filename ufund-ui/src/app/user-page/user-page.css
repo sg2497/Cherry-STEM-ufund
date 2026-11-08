@@ -103,6 +103,18 @@
     background-color: var(--textColorDark);
     color: var(--needColor);
     border: 2px solid var(--textColorDark);
-    margin: 0 ;
+    min-width: 6vw;
+    height: 5vh;
+    margin: 0 2vw;
 }
+
+
+.progress { height: 10px; overflow: hidden; border-radius: 99px; background: var(--bannerColor); }
+
+.progress-fill { height: 100%; border-radius: 99px; background: var(--buttonColor); }
+
+.progress-fill.over { background: var(--fullfilled); }
+
+.progress-text { margin: 6px 0 16px; font-size: 13px; }
+
 

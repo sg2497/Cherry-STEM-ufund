@@ -36,6 +36,7 @@ export class UserPage implements OnInit {
 
   // Signal holding any error messages related to user actions.
   protected error = signal<string | null>(null);
+  protected readonly Math = Math;
 
 
   // On initialization, get all needs from the cupboard
