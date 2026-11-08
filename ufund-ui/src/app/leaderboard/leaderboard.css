@@ -7,7 +7,6 @@ body{
 #infoBox{
     height: 90vh;
     width: 75vw;
-    background-color: var(--divBackground);
     margin-top: 5%;
     border-radius: 10px;
     margin-left: 12%;
@@ -15,4 +14,22 @@ body{
     display: flex;
     flex-direction: column;
     
+}
+
+#leaderboardTitle{
+    color: var(--textColorDark);
+}
+
+.user{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; /* This is so cool */
+    margin: 1vh 0;
+    color: var(--textColorDark);
+    background-color: var(--needColor);
+    padding: 0 2vw;
+    border: 1px solid var(--textColorDark);
+    border-radius: 12px;
+
 }

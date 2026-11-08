@@ -4,15 +4,13 @@
     align-items: center;
 }
 
-/* Ids */
 #signUpBox {
-    background-color: var(--divBackground);
+    background-color: var(--needColor);
     width: 30vw;
-    height: 30vw; 
-    margin-left: 35%;
-    margin-right: 20%;
-    margin-top: 5%;
-    border-radius: 10px;
+    height: 35vw; 
+    margin: 40px auto;
+    border: 1px solid var(--textColorDark);
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
     
@@ -20,14 +18,8 @@
 
 
 #signUpTitle{
-    color: var(--divBackground);
-    /* background: var(--divBackground); */
-    text-align: center;
+    padding-left: 2vw;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
-    height: 50%;
-}
-
-#signUpQuery{
-    text-align: center;
+    margin-top: 1vh;
 }

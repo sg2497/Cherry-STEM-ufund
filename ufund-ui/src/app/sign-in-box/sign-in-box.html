@@ -1,9 +1,8 @@
 <div class="BoxInfo">
-    <!-- <div>Username: <input type="text" #username placeholder=""></div>
-    <div>Password: <input type="text" #password placeholder=""></div>
-    <button (click) = "signIn(username, password)"> Sign In</button> -->
-    <input type='signIn' placeholder = "Username" class = "signInQuery" 
-    (keydown.enter)="onInput($event)"/> 
-    <!-- <input type='signIn' placeholder = "Password" class = "signInQuery" 
-    (keydown.enter)="onInput($event)"/> -->
+    <div class = "inputQuery"> <h3> Username: </h3> <input class = "query" type="text" #username placeholder=""></div>
+    <div class = "inputQuery"> <h3>Password:</h3> <input class = "query" type="text" #password placeholder=""></div>
+    <div id = signInButtons>
+        <a id = "forgot">Forgot Password?</a>
+        <button id = "submit" (click) = "signIn(username, password)"> Sign In</button> 
+    </div>
 </div>

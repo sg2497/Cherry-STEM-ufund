@@ -1,0 +1,20 @@
+
+#signUpButtons{
+    display: flex;
+    flex-direction: column;
+}
+
+#hasAccount{
+    text-align: center;
+    margin: 2vh 2vw;
+    color: var(--buttonColor);
+
+}
+
+#submit{
+    background-color: var(--buttonColor);
+    color: var(--textColorLight);
+    border: 1px solid var(--buttonColor);
+    min-height: 4vh;
+    margin: 2vh 2vw;
+}
