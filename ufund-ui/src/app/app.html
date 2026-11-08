@@ -6,16 +6,15 @@
     <nav id = "navButtons">
       <button class = "userButtons" (click)="goToLeaderboard()">Leaderboard</button>
       @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
-        <div id = userInfo>
-          <span id = "currentUser">Username: {{this.userService.username()}}</span> 
-          <button class = "userButtons" type = "button" (click)="logout()">Log Out</button>
-        </div>
+        <span id = "currentUser">Username: {{this.userService.username()}}</span> 
+        <button class = "userButtons" type = "button" (click)="logout()">Log Out</button>
       } @else {
         <button class = "userButtons" (click)="goToSignUp()">SignUp</button>
         <button class = "userButtons" (click)="goToSignIn()">SignIn</button>
       }
     </nav>
     </header>
+    <h4 id = "topDonorBanner">Top Donor is the current #1 Donor</h4>
   <div id = "currentPage">
     <router-outlet></router-outlet>
   </div>
