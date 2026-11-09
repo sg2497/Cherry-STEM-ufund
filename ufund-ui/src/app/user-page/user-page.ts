@@ -133,4 +133,21 @@ export class UserPage implements OnInit {
   isInBasket(needId: number): boolean {
     return needId in this.basketService.basket();
   }
+
+  /**
+   * Checks if the input quantity is within number value
+   * @param event keyboard input
+   */
+  checkValid(event: KeyboardEvent) {
+    if (['e', 'E', '+', '-'].includes(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  setMin(value: number | null, min: number): number {
+    if (value === null || isNaN(value)) {
+      return min;
+    }
+    return Math.max(value, min);
+  }
 }

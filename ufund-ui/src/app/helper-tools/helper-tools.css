@@ -56,38 +56,22 @@
 .need{
     display: flex;
     flex-direction: row;
-    width: 90%;
-    border: 2px solid black;
+    border: 2px solid var(--bannerColor);
     background-color: transparent;
+    justify-content: space-between;
     border-radius: 5px;
-    margin-left: 5%;
-    margin-right: 5%;
-    margin-top: 1%;
-    margin-bottom: 1%;
 }
 
-.attribute{
-    margin-left: 0.5vw;
-    /* margin-right: 0.5vw; */
-    width: 20%;
-}
-
-#deleteButton {
-    margin: 1vh;
-}
- 
-#amount{
-    display:flex;
-    flex-direction: row;
-    width: 35%;
-}
 
 #amountButtons{
-    margin: 5%;
+    height: 50%;
+}
+
+#amount{
     display: flex;
     flex-direction: column;
 }
 
-.amountButton{
-    height: 40%;
-}
+
+
+

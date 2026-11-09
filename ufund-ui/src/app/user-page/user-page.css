@@ -108,13 +108,31 @@
     margin: 0 2vw;
 }
 
+.editInput{
+    max-width: 25%;
+}
 
-.progress { height: 10px; overflow: hidden; border-radius: 99px; background: var(--bannerColor); }
+/* Progress bar things */
+.progress { 
+    height: 10px; 
+    overflow: hidden; 
+    border-radius: 99px; 
+    background: var(--bannerColor); 
+}
 
-.progress-fill { height: 100%; border-radius: 99px; background: var(--buttonColor); }
+.progress-fill { 
+    height: 100%; 
+    border-radius: 99px; 
+    background: var(--buttonColor); 
+}
 
-.progress-fill.over { background: var(--fullfilled); }
+.progress-fill.over { 
+    background: var(--fullfilled); 
+}
 
-.progress-text { margin: 6px 0 16px; font-size: 13px; }
+.progress-text { 
+    margin: 6px 0 16px; 
+    font-size: 13px;
+}
 
 

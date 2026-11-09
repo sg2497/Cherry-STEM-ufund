@@ -1,1 +1,1 @@
-[{"name":"egg","cost":4.0,"quantity":8,"type":"dbfsf","id":8,"currentQuantity":0,"subscribers":0},{"name":"Computers","cost":100.0,"quantity":5,"type":"Electronics","id":10,"currentQuantity":0,"subscribers":0}]
+[{"name":"egg","cost":4.0,"quantity":10,"type":"dbfsf","id":8,"currentQuantity":0,"subscribers":0},{"name":"Computers","cost":1000.0,"quantity":2,"type":"Electronics","id":10,"currentQuantity":14,"subscribers":0}]
