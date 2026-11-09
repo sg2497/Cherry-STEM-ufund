@@ -45,10 +45,10 @@
 
 
 #checkoutButton{
-    background-color: var(--buttonColor);
+    background-color: var(--textColorDark);
     color: var(--textColorLight);
     margin: 2vh 0;
-    border: 2px solid var(--buttonColor);
+    border: 2px solid var(--textColorDark);
     height: 5vh;
 }
 
@@ -56,15 +56,21 @@
 .need{
     display: flex;
     flex-direction: row;
-    border: 2px solid var(--bannerColor);
     background-color: transparent;
     justify-content: space-between;
     border-radius: 5px;
+    padding: 0 5px;
+    align-items: center;
 }
 
 
-#amountButtons{
+#delete{
     height: 50%;
+    background-color: var(--buttonColor);
+    color: var(--textColorLight);
+    margin: 2vh 0;
+    border: 2px solid var(--buttonColor);
+    height: 5vh;
 }
 
 #amount{
