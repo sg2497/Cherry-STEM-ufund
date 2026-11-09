@@ -16,10 +16,10 @@
                         <p class = needType>{{need.type}}</p>
                         <h2 class = needName>{{need.name}}</h2>
                         <p class = needAttributes>
-                            <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" (keydown)="checkValid($event)" (blur)="this.value = setMin(this.value,1)"/>
+                            <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" (keydown)="checkValid($event)" (blur)="need.quantity = setMin(need.quantity,1)"/>
                              Needed | 
                              $
-                             <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" (keydown)="checkValid($event)" (blur)="this.value = setMin(this.value,1)"/>
+                             <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" (keydown)="checkValid($event)" (blur)="need.cost = setMin(need.cost,1)"/>
                               Each
                         </p> 
                     }
