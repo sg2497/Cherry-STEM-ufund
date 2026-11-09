@@ -55,19 +55,13 @@
                     }
                     @else {
                         <div class = needButtons>
-                            @if(!isInBasket(need.id)){
-                                <input class = query id = amountInput type="number" min="0" max={{need.quantity}} oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
-                                <button class = button (click)="addToFundingBasket(need.id, amount.value)">Add to basket</button>
-                        
-                            } 
-                            @else {
-                                <p>Item already in basket</p>
-                            }
+                            <input class = query id = amountInput type="number" min="1" max="10000" oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
+                            <button class = button (click)="addToFundingBasket(need.id, amount.value)">Add to basket</button>
                         </div>
                     }        
                 </div>
             } @empty {
-                <p> No needs found. </p>
+                <p> No needs currently in the cupboard. </p>
             }
         </div>
     </div>
