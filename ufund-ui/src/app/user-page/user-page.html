@@ -26,10 +26,10 @@
 
                     <div class="progress" role="progressbar" [attr.aria-label]="need.name + ' funded'"
                         aria-valuemin="0" aria-valuemax="100"
-                        [attr.aria-valuenow]="Math.min(100, (need.currentQuantity) * 100)">
+                        [attr.aria-valuenow]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
 
                         <div class="progress-fill" [class.over]="need.currentQuantity" 
-                            [style.width.%]="Math.min(100, (need.currentQuantity) * 100)">
+                            [style.width.%]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
                         </div>
                     </div>
 
