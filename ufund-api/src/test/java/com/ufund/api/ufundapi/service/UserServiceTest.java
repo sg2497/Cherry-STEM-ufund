@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -408,5 +409,48 @@ public class UserServiceTest {
         // Analyze
         assertTrue(result.isEmpty());
         verify(userRepositoryMock, never()).save(any(User.class));
+    }
+
+        // ----- getAllHelpers -----
+
+    @Test
+    public void getAllHelpers_success() {
+        // Setup
+        User secondHelper = new User("Helper2", 2L, Role.HELPER);
+        when(userRepositoryMock.findAll()).thenReturn(List.of(testUser, testManager, secondHelper));
+
+        // Invoke
+        List<User> helpers = userService.getAllHelpers();
+
+        // Analyze
+        assertEquals(2, helpers.size());
+        assertTrue(helpers.contains(testUser));
+        assertTrue(helpers.contains(secondHelper));
+        assertFalse(helpers.contains(testManager));
+    }
+
+    @Test
+    public void getAllHelpers_excludesManagers() {
+        // Setup
+        when(userRepositoryMock.findAll()).thenReturn(List.of(testManager));
+
+        // Invoke
+        List<User> helpers = userService.getAllHelpers();
+
+        // Analyze
+        assertTrue(helpers.isEmpty());
+    }
+
+    @Test
+    public void getAllHelpers_noUsers() {
+        // Setup
+        when(userRepositoryMock.findAll()).thenReturn(List.of());
+
+        // Invoke
+        List<User> helpers = userService.getAllHelpers();
+
+        // Analyze
+        assertNotNull(helpers);
+        assertTrue(helpers.isEmpty());
     }
 }
