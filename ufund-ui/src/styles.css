@@ -37,6 +37,9 @@
     border-radius: 8px;
 }
 
+.toolTitle{
+  color: var(--textColorDark)
+}
 
 body{
     margin: 0;

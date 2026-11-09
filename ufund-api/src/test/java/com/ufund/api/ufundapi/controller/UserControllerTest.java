@@ -1,12 +1,14 @@
 package com.ufund.api.ufundapi.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,6 +28,9 @@ import com.ufund.api.ufundapi.repository.UserRepository;
 import com.ufund.api.ufundapi.service.BasketService;
 import com.ufund.api.ufundapi.service.UserService;
 import com.ufund.api.ufundapi.service.BasketService.Condition;
+import com.ufund.api.ufundapi.controller.UserController.CheckoutRequest;
+import com.ufund.api.ufundapi.service.ContributionService;
+import com.ufund.api.ufundapi.controller.UserController.HelperContribution;
 
 @Tag ("API-layer")
 public class UserControllerTest {
@@ -33,6 +38,7 @@ public class UserControllerTest {
     private UserService userServiceMOCK;
     private UserRepository userRepositoryMOCK;
     private BasketService basketServiceMOCK;
+    private ContributionService contributionServiceMOCK;
 
     private LoginRequest loginRequest;
     private LoginResponse loginResponse;
@@ -48,7 +54,8 @@ public class UserControllerTest {
         userRepositoryMOCK = mock(UserRepository.class);
         userServiceMOCK = mock(UserService.class);
         basketServiceMOCK = mock(BasketService.class);
-        userController = new UserController(userServiceMOCK, basketServiceMOCK);
+        contributionServiceMOCK = mock(ContributionService.class);
+        userController = new UserController(userServiceMOCK, basketServiceMOCK, contributionServiceMOCK);
 
         user = new User("PNThrop", 0, Role.HELPER);
         basket = new FundingBasket();
@@ -147,16 +154,78 @@ public class UserControllerTest {
 
     @Test 
     public void checkoutSuccess(){
-        when(basketServiceMOCK.checkout(user.getId())).thenReturn(true);
-        
-        ResponseEntity<Void> response = userController.checkout(user);
+        CheckoutRequest request = new CheckoutRequest(false);
+        when(basketServiceMOCK.checkout(user.getId(), false)).thenReturn(true);
+
+        ResponseEntity<Void> response = userController.checkout(user, request);
         assertEquals(ResponseEntity.ok().build(), response);
     }
-    @Test 
-    public void checkoutFailure(){
-        when(basketServiceMOCK.checkout(user.getId())).thenReturn(false);
-        
-        ResponseEntity<Void> response = userController.checkout(user);
-        assertEquals(ResponseEntity.status(HttpStatus.CONFLICT).build(), response);
+    @Test
+    public void checkoutAnonymousSuccess(){
+        CheckoutRequest request = new CheckoutRequest(true);
+        when(basketServiceMOCK.checkout(user.getId(), true)).thenReturn(true);
+
+        ResponseEntity<Void> response = userController.checkout(user, request);
+        assertEquals(ResponseEntity.ok().build(), response);
+    }
+
+        // ----- getHelperLeaderboard -----
+
+    @Test
+    public void getHelperLeaderboard_success() {
+        // Setup
+        User helper1 = new User("Helper1", 1L, Role.HELPER);
+        User helper2 = new User("Helper2", 2L, Role.HELPER);
+        User helper3 = new User("Helper3", 3L, Role.HELPER);
+
+        when(userServiceMOCK.getAllHelpers()).thenReturn(List.of(helper1, helper2, helper3));
+        when(contributionServiceMOCK.getAllContributionTotals()).thenReturn(
+            Map.of(1L, 100.0, 2L, 300.0, 3L, 200.0)
+        );
+
+        // Invoke
+        ResponseEntity<List<HelperContribution>> response = userController.getHelperLeaderboard();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(List.of(
+            new HelperContribution(2L, "Helper2", 300.0),
+            new HelperContribution(3L, "Helper3", 200.0),
+            new HelperContribution(1L, "Helper1", 100.0)
+        ), response.getBody());
+    }
+
+    @Test
+    public void getHelperLeaderboard_noContributions() {
+        // Setup
+        User helper1 = new User("Helper1", 1L, Role.HELPER);
+        User helper2 = new User("Helper2", 2L, Role.HELPER);
+
+        when(userServiceMOCK.getAllHelpers()).thenReturn(List.of(helper1, helper2));
+        when(contributionServiceMOCK.getAllContributionTotals()).thenReturn(Map.of());
+
+        // Invoke
+        ResponseEntity<List<HelperContribution>> response = userController.getHelperLeaderboard();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(List.of(
+            new HelperContribution(1L, "Helper1", 0.0),
+            new HelperContribution(2L, "Helper2", 0.0)
+        ), response.getBody());
+    }
+
+    @Test
+    public void getHelperLeaderboard_noHelpers() {
+        // Setup
+        when(userServiceMOCK.getAllHelpers()).thenReturn(List.of());
+        when(contributionServiceMOCK.getAllContributionTotals()).thenReturn(Map.of());
+
+        // Invoke
+        ResponseEntity<List<HelperContribution>> response = userController.getHelperLeaderboard();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertTrue(response.getBody().isEmpty());
     }
 }

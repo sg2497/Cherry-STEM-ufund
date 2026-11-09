@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
  
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -220,6 +221,24 @@ public class UserService {
     public Optional<User> getById(Long id) {
         synchronized(lock) {
             return userRepository.findById(id);
+        }
+    }
+
+    /**
+     * Retrieves all users with the HELPER role.
+     * @return A list of all helpers
+     */
+    public List<User> getAllHelpers() {
+        synchronized(lock) {
+            List<User> helpers = new java.util.ArrayList<>();
+
+            for (User user : userRepository.findAll()) {
+                if (user.getRole() == Role.HELPER) {
+                    helpers.add(user);
+                }
+            }
+
+            return helpers;
         }
     }
 }

@@ -1,5 +1,5 @@
 <div id = helperTools>
-<h4>Funding Basket</h4>
+<h2 class = toolTitle>Funding Basket</h2>
 @for (item of items(); track item.need!.id) {
   <div class="need">
     <p class = attribute>{{ item.need!.name }}</p>
@@ -20,11 +20,7 @@
 @if (error()) { <p class="error">{{ error() }}</p> }
 
 <div id="checkout">
-  <div id = total>
-    <p>Total: ${{ total() }}</p>
-  </div>
-  <div id = checkoutButton>
-    <button (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
-  </div>
+  <p id = total>Total: ${{ total() }}</p>
+  <button id = checkoutButton (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
 </div>
 </div>

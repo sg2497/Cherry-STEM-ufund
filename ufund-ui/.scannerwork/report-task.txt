@@ -1,0 +1,6 @@
+projectKey=u-fund-app-frontend
+serverUrl=http://localhost:9000
+serverVersion=26.3.0.120487
+dashboardUrl=http://localhost:9000/dashboard?id=u-fund-app-frontend
+ceTaskId=5d281697-1214-4098-8168-bb92a42b067d
+ceTaskUrl=http://localhost:9000/api/ce/task?id=5d281697-1214-4098-8168-bb92a42b067d
