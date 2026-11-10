@@ -1,15 +1,15 @@
 package com.ufund.api.ufundapi.service;
-
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.ufund.api.ufundapi.entity.Alert.NeedStatus;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
-import java.util.Map;
 
 /**
  * 
@@ -20,14 +20,16 @@ public class NeedService {
     private final Object lock = new Object();
     private final NeedRepository needRepository;
     private final static Logger logger = LoggerFactory.getLogger(NeedService.class);
+    private final AlertService alertService;
 
     /**
      * Constructs NeedService with a given needRepository
      * 
      * @param needRepository | used to find and update needs
      */
-    public NeedService(NeedRepository needRepository){
+    public NeedService(NeedRepository needRepository,AlertService alertService){
         this.needRepository = needRepository;
+        this.alertService = alertService;
     }
 
     /**
@@ -90,6 +92,12 @@ public class NeedService {
             need.setCost(cost);
             need.setQuantity(quantity);
             need.setType(type);
+
+            boolean costChanged = Double.compare(need.getCost(), cost) != 0;
+
+            if (costChanged) {
+                alertService.addAlert(need, NeedStatus.PRICE_CHANGE);
+            }
 
             // Update need in repository and return updated need
             return Optional.of(needRepository.save(need));
