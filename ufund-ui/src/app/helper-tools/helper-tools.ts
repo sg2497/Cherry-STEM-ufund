@@ -14,6 +14,7 @@ import { BasketService } from '../basket.service';
 export class HelperTools implements OnInit {
   protected basketService: BasketService = inject(BasketService);
   protected userService: UserService = inject(UserService);
+  protected anonymous: boolean = false;
   
   // The cupboard list, passed in from UserPage so we can look up names and costs
   needs = input<Need[]>([]);
@@ -44,7 +45,7 @@ export class HelperTools implements OnInit {
   /** Fund everything in the basket. */
   checkout(): void {
     this.error.set(null);
-    this.basketService.checkout().subscribe({
+    this.basketService.checkout(this.anonymous).subscribe({
       next: () => {
         this.checkedOut.emit();           // UserPage reloads the cupboard with the new quantities
       },
