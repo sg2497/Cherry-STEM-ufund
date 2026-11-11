@@ -97,7 +97,7 @@ public class UserController {
     @GetMapping(value = "/alerts", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<List<String>> getAlerts(@CurrentUser User user) {
         long userId = user.getId();
-        return ResponseEntity.ok(alertService.getMessages(basketService.getBasket(userId),userId));
+        return ResponseEntity.ok(alertService.getMessages(basketService.peekBasket(userId),userId));
     }
 
     @RoleRequired(Role.HELPER)
