@@ -5,7 +5,7 @@ import java.util.Set;
 public class Alert{
     private NeedStatus alertStatus;
     private String message;
-    private Long id;
+    private final Long id;
     private int subscribers;
     private Set<Long> userIds;
 
@@ -48,10 +48,6 @@ public class Alert{
         this.message = newMessage;
     }
 
-    public void setNeedId(Long Id){
-        this.id = Id;
-    }
-
     public boolean addUser(long userid){
        return  this.userIds.add(userid);
     }
@@ -61,10 +57,8 @@ public class Alert{
     }
     
     @Override
-    public int hashCode(){
-        long l = this.id;
-        int i = (int) l;
-        return i;
+    public int hashCode() {
+        return Long.hashCode(id);
     }
 
     @Override
@@ -77,6 +71,6 @@ public class Alert{
             return false;
         }
 
-        return this.id == alert.id;
+        return this.id.equals(alert.id);
     }
 }

@@ -202,6 +202,16 @@ public class NeedService {
 
                 need.get().addcurrentQuantity(amount);
                 needRepository.save(need.get());
+                long needId = need.get().getId();
+                if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
+                    String msg = "NEED ID:"+needId+" in your basket is in Surplus";
+                    alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
+
+                }
+                else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
+                    String msg =  "NEED ID:"+needId+" in your basket is fulfilled";
+                    alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
+                }
 
                 logger.info("Need funded: {} ({} currently funded)",
                         need.get(), need.get().getcurrentQuantity());

@@ -57,17 +57,6 @@ public class BasketService {
             need.get().incrementSubscribers();
         }
 
-        need.get().addcurrentQuantity(quantity);
-        if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
-            String msg = needId+"in your basket is in Surplus";
-            alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
-
-        }
-        else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
-            String msg = needId+"in your basket is fulfilled";
-            alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
-        }
-
         return Condition.CLEAR; 
     }
 

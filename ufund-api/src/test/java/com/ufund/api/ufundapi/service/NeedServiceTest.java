@@ -43,8 +43,8 @@ public class NeedServiceTest {
         contributionServiceMock = mock(ContributionService.class);
 
         needService = new NeedService(
-                needRepositoryMock,alertServiceMock,
-                contributionServiceMock
+                needRepositoryMock,
+                contributionServiceMock,alertServiceMock
         );
 
         testNeeds = List.of(
