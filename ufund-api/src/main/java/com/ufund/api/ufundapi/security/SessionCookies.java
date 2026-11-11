@@ -22,7 +22,7 @@ public class SessionCookies {
      * Creates a new session cookie with the given security requirements.
      * @param secure whether the session cookie should be sent over HTTPS only
      */
-    public SessionCookies(@Value("${ufund.cookies.secure}") boolean secure) {
+    public SessionCookies(@Value("${ufund.cookie.secure}") boolean secure) {
         this.secure = secure;
     }
 

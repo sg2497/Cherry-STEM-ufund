@@ -115,11 +115,11 @@ public class UserFileRepository implements UserRepository {
         return users.values().stream().filter(u -> u.getUsername().equalsIgnoreCase(username)).findFirst();
     }
 
-    /**
+    /** 
      * {@inheritDoc}
      */
     @Override
     public Optional<User> findByEmail(String email) {
-        return users.values().stream().filter(u -> u.getEmail().equalsIgnoreCase(email)).findFirst();
+        return users.values().stream().filter(u -> email.equalsIgnoreCase(u.getEmail())).findFirst();
     }
 }

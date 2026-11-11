@@ -160,6 +160,6 @@ public class SessionService {
     private boolean isActive(Session session, Instant present) {
         // Check if the session has not expired and has been active within the refresh interval.
         return present.isBefore(session.expiresAt())
-                && present.isBefore(session.lastObservedAt().plus(SESSION_REFRESH_INTERVAL));
+                && present.isBefore(session.lastObservedAt().plus(idleTimeout));
     }
 }

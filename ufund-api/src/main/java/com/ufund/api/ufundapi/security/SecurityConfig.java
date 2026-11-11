@@ -20,6 +20,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 
 @Configuration 
@@ -45,8 +46,8 @@ public class SecurityConfig {
             .addFilterBefore(new SessionCookieAuthGate(sessionService), UsernamePasswordAuthenticationFilter.class)
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**").permitAll()
-                .requestMatchers("/error").permitAll()
+                .requestMatchers("/auth/**", "/error").permitAll()
+                .requestMatchers(HttpMethod.GET, "/users/helpers", "/needs", "/needs/**").permitAll()
                 .anyRequest().authenticated());
         return http.build();
         

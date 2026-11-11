@@ -36,14 +36,6 @@ export class App {
     );
   }
 
-  
-  /*
-    Makes the topDonor signal dynamic
-  */
-  ngDoCheck(): void {
-    this.getTopDonor();
-  }
-
   /*
   Gets the top donor from the leaderboard and sets it to the topDonor signal
   */
@@ -68,6 +60,9 @@ export class App {
     this.router.navigate(['/signup']); 
   }
 
+  ngOnInit(): void {
+    this.getTopDonor();
+  }
 
   goHome() {
     this.router.navigate(['/CherrySTEM']);
