@@ -1,9 +1,14 @@
 <div id = helperTools>
   <h2 class = toolTitle>Messages</h2>
-  @for (alert of alerts(); track $index){
-    <div class = alert>
-      <p>{{alert.message}}</p>
-    </div>
+  @if (alerts().length > 0) {
+    @for (alert of alerts(); track $index){
+      <div class = alert>
+        <p>{{alert.message}}</p>
+      </div>
+    }
+  }
+  @else {
+      <p>There are currently no alerts.</p>
   }
 </div>
 

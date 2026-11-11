@@ -42,17 +42,13 @@ export class HelperTools implements OnInit {
     this.items().reduce((sum, item) => sum + item.need!.cost * item.quantity, 0)
   );
 
-  ngOnInit(): void {
-    this.basketService.getBasket().subscribe();
-    // this.userService.getAlerts().subscribe(alerts => this.alerts.set(alerts.map(msg => ({ message: msg }))));
-    this.userService.getAlerts().subscribe({
-      next: (msgs) => {
-        this.alerts.set(msgs.map(msg => ({ message: msg })));
-        console.log('alerts:', this.alerts().length);
-    },
-    error: (err) => console.error('Failed to load alerts', err),
-  });
-  }
+   ngOnInit(): void {
+     this.userService.getAlerts().subscribe({
+       next: (msgs) => this.alerts.set(msgs.map(msg => ({ message: msg }))),
+       error: (err) => console.error('Failed to load alerts', err),
+       complete: () => this.basketService.getBasket().subscribe(),
+     });
+   }
 
   /** Fund everything in the basket. */
   checkout(): void {
