@@ -17,6 +17,11 @@ geometry: margin=1in
   * ODIN
   * CAMERON
 
+
+Manager Password: CherrySTEMAdmin
+Test User Password: cherrytest2026
+Gmail Password: Team4D261
+
 ## Executive Summary
 
 This is a summary of the project.
@@ -149,6 +154,7 @@ The UI will start at the sign in page, and redirect depending on the username th
 * UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
 * LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
 * UserInterceptor - This class is responsible for inspecting or modifying incoming HTTP requests into UserService and outgoing
+* 
 
 
 > 

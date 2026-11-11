@@ -20,7 +20,7 @@ Gmail Password: Team4D261
 
 - Java **25** (Make sure to have correct JAVA_HOME setup in your environment)
 - Maven
--  _add any other tech stack requirements_
+- Spring-boot
 
 
 ## How to run it
