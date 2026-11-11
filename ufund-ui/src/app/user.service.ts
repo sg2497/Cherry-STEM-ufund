@@ -1,7 +1,8 @@
 import { Service, inject, signal } from '@angular/core';
-import { tap, finalize} from 'rxjs';
+import { tap, finalize, Observable} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import si from '@angular/common/locales/extra/si';
+import { User } from './user';
 
 /**
  * User service handles authentication through the login and logout operations and keeps track 
@@ -56,5 +57,10 @@ export class UserService {
         sessionStorage.removeItem('role');
         sessionStorage.removeItem('username');
       }));
+    }
+
+
+    getUsers(): Observable<User[]> {
+      return this.http.get<User[]>(`http://localhost:8080/users/helpers`);
     }
 }

@@ -1,1 +1,5 @@
+<<<<<<< HEAD
+[{"name":"egg","cost":4.0,"quantity":100,"type":"dbfsf","id":8,"currentQuantity":77,"subscribers":0},{"name":"Computers","cost":20.0,"quantity":300,"type":"Electronics","id":10,"currentQuantity":1500696,"subscribers":0},{"name":"breadboard","cost":10.0,"quantity":100,"type":"Electronics","id":11,"currentQuantity":1022,"subscribers":0}]
+=======
 [{"name":"Computer","cost":200.0,"quantity":20,"type":"Electronics","id":16,"currentQuantity":1,"subscribers":0},{"name":"breadboard","cost":10.0,"quantity":200,"type":"Electronics","id":11,"currentQuantity":245,"subscribers":0},{"name":"test1","cost":4.0,"quantity":4,"type":"test","id":12,"currentQuantity":1,"subscribers":0},{"name":"test2","cost":3.0,"quantity":3,"type":"test","id":13,"currentQuantity":1,"subscribers":0},{"name":"test4","cost":4.0,"quantity":4,"type":"test","id":14,"currentQuantity":1,"subscribers":0},{"name":"test5","cost":5.0,"quantity":5,"type":"test","id":15,"currentQuantity":1,"subscribers":0}]
+>>>>>>> 7debde278f85a4d0ba62b5285f853f1e20da2ad5
