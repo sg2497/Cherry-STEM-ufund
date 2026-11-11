@@ -17,7 +17,7 @@
       }
     </nav>
     </header>
-    <h4 id = "topDonorBanner">Top Donor is the current #1 Donor</h4>
+    <h4 id = "topDonorBanner">{{topDonor().username}} is the current #1 Donor with ${{topDonor().totalContribution}} worth of contributions!</h4>
   <div id = "currentPage">
     <router-outlet></router-outlet>
   </div>

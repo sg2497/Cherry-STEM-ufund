@@ -11,9 +11,9 @@
 }
 
 @if (error()) { <p class="error">{{ error() }}</p> }
-
+<h4 id = anonymous>Check box to donate anonymously <input type="checkbox"  [(ngModel)]="anonymous"></h4>
 <div id="checkout">
   <p id = total>Total: ${{ total() }}</p>
   <button id = checkoutButton (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
 </div>
-</div>
+</div> 
