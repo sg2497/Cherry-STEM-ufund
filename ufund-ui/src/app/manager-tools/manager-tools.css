@@ -10,11 +10,13 @@ html, body {
   flex-direction: column;
 }
 
+
 #managerTools {
   padding: 2vw;
-  border-radius:5px;
+  border-radius:13px;
   margin: 5vw;
-  background-color: var(--divBackground);
+  background-color: var(--needColor);
+  border: 2px solid var(--bannerColor)
 }
 
 button{
@@ -24,4 +26,15 @@ button{
 .error{
   color: var(--errorTextColor);
   font-weight: bold;
+}
+
+
+
+#createButton{
+  width: 100%;
+  background-color: var(--buttonColor);
+  color: var(--textColorLight);
+  margin: 2vh 0;
+  border: 2px solid var(--buttonColor);
+  height: 5vh;
 }

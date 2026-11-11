@@ -36,6 +36,7 @@ export class UserPage implements OnInit {
 
   // Signal holding any error messages related to user actions.
   protected error = signal<string | null>(null);
+  protected readonly Math = Math;
 
 
   // On initialization, get all needs from the cupboard
@@ -44,15 +45,15 @@ export class UserPage implements OnInit {
   }
 
   // Toggle the editing state for a need.
-  toggleEdit(){
+  toggleEdit(need: Need): void {
 
     // Log the current editing state before toggling it.
-    if (this.isEditing == true){
+    if (need.editing == true){
       console.log("editing");
     }
 
     // Then toggle the editing state.
-    this.isEditing = !this.isEditing;
+    need.editing = !need.editing;
   }
 
   /**
@@ -131,5 +132,22 @@ export class UserPage implements OnInit {
    */
   isInBasket(needId: number): boolean {
     return needId in this.basketService.basket();
+  }
+
+  /**
+   * Checks if the input quantity is within number value
+   * @param event keyboard input
+   */
+  checkValid(event: KeyboardEvent) {
+    if (['e', 'E', '+', '-'].includes(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  setMin(value: number | null, min: number): number {
+    if (value === null || isNaN(value)) {
+      return min;
+    }
+    return Math.max(value, min);
   }
 }

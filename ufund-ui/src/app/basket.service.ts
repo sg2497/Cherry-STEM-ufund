@@ -35,7 +35,7 @@ export class BasketService {
      * @returns an observable with the updated basket, which is a record of need ids to quantities
      */
     addToBasket(needId:number, quantity:number): Observable<Basket> {
-        // console.log(needId, quantity);
+        console.log(needId, quantity);
         return this.http.put<Basket>(`http://localhost:8080/users/basket`, {needId, quantity}, this.httpOptions).pipe(
             tap(basket => this.basket.set(basket))
         );
@@ -56,8 +56,9 @@ export class BasketService {
      * Checks out the current user's funding basket, removing those needs from the cupboard 
      * @returns an observable that completes when the checkout is finished
      */
-    checkout(): Observable<void> {
-        return this.http.post<void>(`http://localhost:8080/users/checkout`, null).pipe(
+    checkout(anonymous: boolean): Observable<void> {
+        console.log("Checking out basket with anonymous =", anonymous);
+        return this.http.post<void>(`http://localhost:8080/users/checkout`, { anonymous }).pipe(
             tap(() => this.basket.set({}))
         );
     }

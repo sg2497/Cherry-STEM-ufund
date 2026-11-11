@@ -171,13 +171,13 @@ public class UserController {
      * Only managers can access the leaderboard.
      * @return A list of helpers sorted from highest contribution to lowest
      */
-    @RoleRequired(Role.MANAGER)
     @GetMapping(value = "/helpers", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<List<HelperContribution>> getHelperLeaderboard() {
         List<User> helpers = userService.getAllHelpers();
         Map<Long, Double> totals = contributionService.getAllContributionTotals();
 
         List<HelperContribution> leaderboard = new ArrayList<>();
+
 
         for (User helper : helpers) {
             double total = totals.getOrDefault(helper.getId(), 0.0);
@@ -190,6 +190,8 @@ public class UserController {
         }
 
         leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
+        System.out.println("======================================================================================");
+        System.out.println(leaderboard);
 
         return ResponseEntity.ok(leaderboard);
     }

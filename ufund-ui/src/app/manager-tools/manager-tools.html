@@ -1,16 +1,14 @@
 
 <div id = managerTools>
-<div id = "managerTitle">
-    <h2>Manager Tools</h2>
-</div>
+<h2 class = toolTitle >Manager Tools</h2>
 <div>
     <h4>Create Need</h4>
     <div id = createQueries>
-        <div>Name: <input type="text" #needName placeholder="Need Name"></div>
-        <div>Cost: <input type="text" #needCost placeholder="Cost"></div>
-        <div>Quantity: <input type="text" #needQuant placeholder="Quantity"></div>
-        <div>Type: <input type="text" #needType placeholder="Type"></div>
-        <div><button id = createButton (click)="createNeed(needName, needCost, needQuant, needType)">Create Need</button></div>
+        <div class = inputQuery>Name: <input class = query type="text" #needName placeholder="Need Name"></div>
+        <div class = inputQuery>Cost: <input class = query type="text" #needCost placeholder="Cost"></div>
+        <div class = inputQuery>Quantity: <input class = query type="text" #needQuant placeholder="Quantity"></div>
+        <div class = inputQuery>Type: <input  class = query type="text" #needType placeholder="Type"></div>
+        <div id = create><button id = createButton (click)="createNeed(needName, needCost, needQuant, needType)">Create Need</button></div>
         @if (error()){
             <p class="error">{{ error() }}</p>
         }
