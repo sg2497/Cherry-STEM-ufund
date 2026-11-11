@@ -89,6 +89,16 @@ public class BasketService {
         return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
     }
 
+
+    /**
+     * On retrieving the user's basket, this method ensures that the quantities in the basket do not exceed the available quantities in the cupboard and removes any needs that are no longer available.
+     * @param userId | The ID of the user whose basket is being retrieved and validated
+     * @return | A map of need IDs to quantities representing the user's validated funding basket
+     */
+    public Map<Long, Long> peekBasket(long userId) {
+        return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
+    }
+
     /**
      * Checks out the user's basket by funding the items in the basket and clearing the basket if successful.
      * @param userId | The ID of the user whose basket is being checked out

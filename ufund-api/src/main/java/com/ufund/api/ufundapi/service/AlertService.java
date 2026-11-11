@@ -52,7 +52,8 @@ public class AlertService {
                     }else{
                         msgs.add(newAlert.getMessage());
                     }
-                if (newAlert.seenUserCounts() == newAlert.getSubscribers()) {
+                int subscribers = newAlert.getSubscribers();
+                if (subscribers > 0 && newAlert.seenUserCounts() == newAlert.getSubscribers()) {
                      iterator.remove();
                 }
             }

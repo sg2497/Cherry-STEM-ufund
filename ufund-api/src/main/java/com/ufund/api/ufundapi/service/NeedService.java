@@ -90,20 +90,26 @@ public class NeedService {
                 logger.warn("Need not found: {}", id);
                 return Optional.empty();
             }
+            
+            Need need = found.get();
+            
+            double oldCost = need.getCost();
+            long oldQuantity = need.getQuantity();
 
             // If need found, update its name, cost, quantity, and type
-            Need need = found.get();
-            boolean costChanged = Double.compare(need.getCost(), cost) != 0;
+            
             need.setCost(cost);
             need.setQuantity(quantity);
             need.setType(type);
 
-            Long needId = found.get().getId();
-            if (costChanged) {
-                String msg = "Need [" + need.getName() + "] in your basket has changed in price";
-                alertService.addAlert(need, NeedStatus.PRICE_CHANGE, msg);
+            if (Double.compare(oldCost, cost) != 0) {
+                alertService.addAlert(need, NeedStatus.PRICE_CHANGE,
+                "Need ID:" + need.getId() + " in your basket has changed in price");
             }
-
+            if (oldQuantity != quantity) {
+                alertService.addAlert(need, NeedStatus.QUANTITY_CHANGE,
+                "Need ID:" + need.getId() + " in your basket has changed in quantity");
+            }
             // Update need in repository and return updated need
             return Optional.of(needRepository.save(need));
         }
@@ -122,7 +128,11 @@ public class NeedService {
                 return false;
             }
 
+            String msg = "NEED ID:"+id+" in your basket has been deleted";
+            alertService.addAlert(needRepository.findById(id).get(), NeedStatus.DELETED,msg);
+
             needRepository.delete(id);
+
             return true;
         }
     }

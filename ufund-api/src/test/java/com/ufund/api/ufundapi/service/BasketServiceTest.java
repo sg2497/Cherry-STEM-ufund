@@ -214,6 +214,22 @@ public class BasketServiceTest {
         assertEquals(Map.of(2L, 4L), basket);
     }
 
+    // ----- peekBasket ----
+
+    @Test
+    public void peekBasket() {
+        // Setup
+        testHelper.getBasket().addNeed(2L, 3L);
+        testHelper.getBasket().addNeed(1L, 5L);
+
+        // Invoke
+        Map<Long, Long> basket = basketService.peekBasket(1L);
+
+        // Analyze: nothing needed fixing, so no changes were made
+        assertEquals(Map.of(2L, 3L, 1L, 5L), basket);
+        verify(userServiceMock, never()).removeFromBasket(anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
+    }
 
     // ----- checkout -----
 
