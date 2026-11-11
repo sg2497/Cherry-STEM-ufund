@@ -1,6 +1,14 @@
 
 
 /*-------------------------------------Styling for funding basket---------------------------------------- */
+
+#helperTools{
+    padding: 2vw;
+    border-radius:5px;
+    margin: 5vw;
+    background-color: var(--divBackground);
+}
+
 /* Entire funding basket */
 #fundingBasket{
     display: flex;

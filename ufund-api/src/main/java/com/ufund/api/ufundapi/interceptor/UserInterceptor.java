@@ -16,6 +16,11 @@ import com.ufund.api.ufundapi.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * Uses a session token from the authorization token from the request header to authenticate requests.
+ * Spring Security will call this interceptor before each request is processed.
+ * UserInterceptor
+ */
 @Component
 public class UserInterceptor implements HandlerInterceptor {
     private static final Logger logger = LoggerFactory.getLogger(UserInterceptor.class);

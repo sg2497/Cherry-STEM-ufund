@@ -16,6 +16,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 
@@ -31,6 +32,7 @@ public class NeedServiceTest {
     private NeedRepository needRepositoryMock;
     
     private AlertService alertServiceMock;
+    private ContributionService contributionServiceMock;
     private List<Need> testNeeds;
 
     @BeforeEach
@@ -38,10 +40,13 @@ public class NeedServiceTest {
         needRepositoryMock = mock(NeedRepository.class);
         
         alertServiceMock = mock(AlertService.class);
-        needService = new NeedService(needRepositoryMock,alertServiceMock);
+        contributionServiceMock = mock(ContributionService.class);
 
-        // Fixed IDs: an unstubbed mock's nextId() returns 0 for every call,
-        // which would give all three needs the same ID.
+        needService = new NeedService(
+                needRepositoryMock,alertServiceMock,
+                contributionServiceMock
+        );
+
         testNeeds = List.of(
                 new Need("Breadboards", 8.0, 20L, "Electronics", 1L),
                 new Need("Computers", 350.0, 10L, "Technology", 2L),
@@ -246,29 +251,16 @@ public class NeedServiceTest {
         when(needRepositoryMock.findById(1L)).thenReturn(Optional.of(breadboards));
 
         // Invoke
-        boolean funded = needService.fund(Map.of(1L, 5L));
+        boolean funded = needService.fund(10L, false, Map.of(1L, 5L));
 
         // Analyze: 15 still needed, saved, not deleted
         assertTrue(funded);
-        assertEquals(15L, breadboards.getQuantity());
+        assertEquals(20L, breadboards.getQuantity());
+        assertEquals(5L, breadboards.getcurrentQuantity());
         verify(needRepositoryMock).save(breadboards);
         verify(needRepositoryMock, never()).delete(anyLong());
     }
 
-    @Test
-    public void fundFullNeedDeleted() {
-        // Setup: 10 computers needed, funding all 10
-        Need computers = testNeeds.get(1);
-        when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
-
-        // Invoke
-        boolean funded = needService.fund(Map.of(2L, 10L));
-
-        // Analyze: fully funded, so removed from the cupboard by ID
-        assertTrue(funded);
-        verify(needRepositoryMock).delete(2L);
-        verify(needRepositoryMock, never()).save(any(Need.class));
-    }
 
     @Test
     public void fundMultipleNeedsEachApplied() {
@@ -281,16 +273,22 @@ public class NeedServiceTest {
         when(needRepositoryMock.findById(3L)).thenReturn(Optional.of(kits));
 
         // Invoke: partial, full, partial
-        boolean funded = needService.fund(Map.of(1L, 4L, 2L, 10L, 3L, 1L));
+        boolean funded = needService.fund(10L, false, Map.of(1L, 4L, 2L, 10L, 3L, 1L));
 
         // Analyze
         assertTrue(funded);
-        assertEquals(16L, breadboards.getQuantity());
-        assertEquals(14L, kits.getQuantity());
+        assertEquals(20L, breadboards.getQuantity());
+        assertEquals(4L, breadboards.getcurrentQuantity());
+
+        assertEquals(10L, computers.getQuantity());
+        assertEquals(10L, computers.getcurrentQuantity());
+
+        assertEquals(15L, kits.getQuantity());
+        assertEquals(1L, kits.getcurrentQuantity());
         verify(needRepositoryMock).save(breadboards);
         verify(needRepositoryMock).save(kits);
-        verify(needRepositoryMock).delete(2L);
-        verify(needRepositoryMock, never()).save(computers);
+        verify(needRepositoryMock).save(computers);
+        verify(needRepositoryMock, never()).delete(anyLong());
     }
 
     @Test
@@ -299,7 +297,7 @@ public class NeedServiceTest {
         when(needRepositoryMock.findById(99L)).thenReturn(Optional.empty());
 
         // Invoke
-        boolean funded = needService.fund(Map.of(99L, 1L));
+        boolean funded = needService.fund(10L, false, Map.of(99L, 1L));
 
         // Analyze
         assertFalse(funded);
@@ -307,21 +305,7 @@ public class NeedServiceTest {
         verify(needRepositoryMock, never()).delete(anyLong());
     }
 
-    @Test
-    public void fundMoreThanNeededFail() {
-        // Setup: only 10 computers needed
-        Need computers = testNeeds.get(1);
-        when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
 
-        // Invoke
-        boolean funded = needService.fund(Map.of(2L, 11L));
-
-        // Analyze: nothing changes
-        assertFalse(funded);
-        assertEquals(10L, computers.getQuantity());
-        verify(needRepositoryMock, never()).save(any(Need.class));
-        verify(needRepositoryMock, never()).delete(anyLong());
-    }
 
     @Test
     public void fundZeroAmountFail() {
@@ -330,7 +314,7 @@ public class NeedServiceTest {
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
 
         // Invoke
-        boolean funded = needService.fund(Map.of(2L, 0L));
+        boolean funded = needService.fund(10L, false, Map.of(2L, 0L));
 
         // Analyze
         assertFalse(funded);
@@ -345,7 +329,7 @@ public class NeedServiceTest {
         when(needRepositoryMock.findById(2L)).thenReturn(Optional.of(computers));
 
         // Invoke: a negative amount must not increase the quantity
-        boolean funded = needService.fund(Map.of(2L, -5L));
+        boolean funded = needService.fund(10L, false, Map.of(2L, -5L));
 
         // Analyze
         assertFalse(funded);
@@ -356,9 +340,39 @@ public class NeedServiceTest {
     @Test
     public void fundEmptyMapNoChanges() {
         // Invoke
-        boolean funded = needService.fund(Map.of());
+        boolean funded = needService.fund(10L, false, Map.of());
 
         verify(needRepositoryMock, never()).save(any(Need.class));
         verify(needRepositoryMock, never()).delete(anyLong());
+        verify(contributionServiceMock).recordContribution(10L, 0.0);
     }
+
+    @Test
+    public void fund_anonymous_doesNotRecordContribution() {
+        // Setup
+        Need breadboards = testNeeds.get(0);
+        when(needRepositoryMock.findById(1L)).thenReturn(Optional.of(breadboards));
+
+        // Invoke
+        boolean funded = needService.fund(10L, true, Map.of(1L, 5L));
+
+        // Analyze
+        assertTrue(funded);
+        assertEquals(5L, breadboards.getcurrentQuantity());
+        verify(needRepositoryMock).save(breadboards);
+        verify(contributionServiceMock, never()).recordContribution(anyLong(), anyDouble());
+    }
+    @Test
+    public void fund_nonAnonymous_recordsContribution() {
+        // Setup
+        Need breadboards = testNeeds.get(0);
+        when(needRepositoryMock.findById(1L)).thenReturn(Optional.of(breadboards));
+
+        // Invoke
+        boolean funded = needService.fund(10L, false, Map.of(1L, 5L));
+
+        // Analyze
+        assertTrue(funded);
+        verify(contributionServiceMock).recordContribution(10L, 40.0);
+    }    
 }

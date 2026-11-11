@@ -1,0 +1,25 @@
+body{
+    align-items: center;
+    border: 2px solid black;
+}
+
+
+
+
+#leaderboardTitle{
+    color: var(--textColorDark);
+}
+
+.user{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; /* This is so cool */
+    margin: 1vh 0;
+    color: var(--textColorDark);
+    background-color: var(--needColor);
+    padding: 0 2vw;
+    border: 1px solid var(--textColorDark);
+    border-radius: 12px;
+
+}

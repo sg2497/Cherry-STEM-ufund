@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+ 
 import org.springframework.http.HttpStatus;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +27,7 @@ import com.ufund.api.ufundapi.interceptor.RoleRequired;
 import com.ufund.api.ufundapi.interceptor.UserInterceptor;
 import com.ufund.api.ufundapi.service.AlertService;
 import com.ufund.api.ufundapi.service.BasketService;
+import com.ufund.api.ufundapi.service.ContributionService;
 import com.ufund.api.ufundapi.service.UserService;
 
 @RestController
@@ -35,15 +40,17 @@ public class UserController {
     private final UserService userService;
     private final BasketService basketService;
     private final AlertService alertService;
+    private final ContributionService contributionService;
 
     /**
      * Constructs the UserController with the given UserService.
      * @param userService used to log users in and out
      */
-    public UserController(UserService userService, BasketService basketService, AlertService alertService) {
+    public UserController(UserService userService, BasketService basketService, ContributionService contributionService, AlertService alertService) {
         this.userService = userService;
         this.basketService = basketService;
         this.alertService = alertService;
+        this.contributionService = contributionService;
     }
 
     /**
@@ -60,7 +67,12 @@ public class UserController {
      * @param quantity | The quantity of the need to add to the basket
      */
     public record BasketRequest(long needId, long quantity) {}
-
+    /**
+     * 
+     * CheckoutRequest
+     * @param anonymous | Is user anonymous?
+     */
+    public record CheckoutRequest(boolean anonymous) {}
     /**
      * Logs a user in with the matching username
      * LoginResponse
@@ -70,6 +82,10 @@ public class UserController {
      */
     public record LoginResponse(String token, String username, Role role, long id) {}
 
+    /**
+     * Represents a helper and their total contributions.
+     */
+    public record HelperContribution(long userId, String username, double totalContribution) {}
     /**
      * Logs a user in with the provided username.
      * @param request | the request containing the username
@@ -139,10 +155,42 @@ public class UserController {
 
     @RoleRequired(Role.HELPER)
     @PostMapping("/checkout")
-    public ResponseEntity<Void> checkout(@RequestAttribute(UserInterceptor.USER) User user) {
-        return basketService.checkout(user.getId())
+    public ResponseEntity<Void> checkout(
+            @RequestAttribute(UserInterceptor.USER) User user,
+            @RequestBody(required = false) CheckoutRequest request) {
+
+        boolean anonymous = request != null && request.anonymous();
+
+        return basketService.checkout(user.getId(), anonymous)
             ? ResponseEntity.ok().build()
             : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
     
+    /**
+     * Retrieves all helpers ranked by their total contributions.
+     * Only managers can access the leaderboard.
+     * @return A list of helpers sorted from highest contribution to lowest
+     */
+    @RoleRequired(Role.MANAGER)
+    @GetMapping(value = "/helpers", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<HelperContribution>> getHelperLeaderboard() {
+        List<User> helpers = userService.getAllHelpers();
+        Map<Long, Double> totals = contributionService.getAllContributionTotals();
+
+        List<HelperContribution> leaderboard = new ArrayList<>();
+
+        for (User helper : helpers) {
+            double total = totals.getOrDefault(helper.getId(), 0.0);
+
+            leaderboard.add(new HelperContribution(
+                helper.getId(),
+                helper.getUsername(),
+                total
+            ));
+        }
+
+        leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
+
+        return ResponseEntity.ok(leaderboard);
+    }
 }

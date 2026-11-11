@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import com.ufund.api.ufundapi.entity.Alert.NeedStatus;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
+import com.ufund.api.ufundapi.service.ContributionService;
+import java.util.Map;
 
 /**
  * 
@@ -21,14 +23,16 @@ public class NeedService {
     private final NeedRepository needRepository;
     private final static Logger logger = LoggerFactory.getLogger(NeedService.class);
     private final AlertService alertService;
+    private final ContributionService contributionService;
 
     /**
      * Constructs NeedService with a given needRepository
      * 
      * @param needRepository | used to find and update needs
      */
-    public NeedService(NeedRepository needRepository,AlertService alertService){
+    public NeedService(NeedRepository needRepository, ContributionService contributionService,AlertService alertService){
         this.needRepository = needRepository;
+        this.contributionService = contributionService;
         this.alertService = alertService;
     }
 
@@ -159,46 +163,56 @@ public class NeedService {
     }
 
     /**
- * Funds the given needs from a helper's basket.
- * Every item is checked before anything changes, so either the whole basket is
- * funded or nothing is.
- *
- * @param items | needId -> quantity being funded
- * @return | true if every item was funded, false if any need is missing or doesn't
- *           need that many anymore (nothing is changed in that case)
- */
-public boolean fund(Map<Long, Long> needs) {
-    synchronized (lock) {
-        // 1. Check everything first
-        for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
-            Optional<Need> need = needRepository.findById(needEntry.getKey());
-            long amount = needEntry.getValue();
+     * Funds the given needs from a helper's basket.
+     * Every item is checked before anything changes, so either the whole basket is
+     * funded or nothing is.
+     *
+     * @param userId | ID of the helper funding the needs
+     * @param anonymous | Whether the contribution should be anonymous
+     * @param needs | needId -> quantity being funded
+     * @return | true if every item was funded, false if any need is missing
+     *           or the amount is invalid
+     */
+    public boolean fund(long userId, boolean anonymous, Map<Long, Long> needs) {
+        synchronized (lock) {
+            double totalAmount = 0.0;
 
-            if (need.isEmpty()) {
-                logger.warn("Checkout failed, need no longer exists: {}", needEntry.getKey());
-                return false;
+            // 1. Check everything first
+            for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
+                Optional<Need> need = needRepository.findById(needEntry.getKey());
+                long amount = needEntry.getValue();
+
+                if (need.isEmpty()) {
+                    logger.warn("Checkout failed, need no longer exists: {}", needEntry.getKey());
+                    return false;
+                }
+
+                if (amount < 1) {
+                    logger.warn("Checkout failed, invalid amount {} for {}", amount, need.get().getName());
+                    return false;
+                }
+
+                totalAmount += need.get().getCost() * amount;
             }
-            if (amount < 1 || amount > need.get().getQuantity()) {
-                logger.warn("Checkout failed, invalid amount {} for {}", amount, need.get().getName());
-                return false;
-            }
-        }
 
-        // 2. Everything is valid, so apply it
-        for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
-            Optional<Need> need = needRepository.findById(needEntry.getKey());
-            long remaining = need.get().getQuantity() - needEntry.getValue();
+            // 2. Everything is valid, so apply it
+            for (Map.Entry<Long, Long> needEntry : needs.entrySet()) {
+                Optional<Need> need = needRepository.findById(needEntry.getKey());
+                long amount = needEntry.getValue();
 
-            if (remaining == 0) {
-                needRepository.delete(need.get().getId());      // fully funded, so remove it from the cupboard
-                logger.info("Need fully funded and removed: {}", need.get());
-            } else {
-                need.get().setQuantity(remaining);                // partly funded, so lower the quantity
+                need.get().addcurrentQuantity(amount);
                 needRepository.save(need.get());
-                logger.info("Need partially funded: {} ({} still needed)", need.get(), remaining);
+
+                logger.info("Need funded: {} ({} currently funded)",
+                        need.get(), need.get().getcurrentQuantity());
             }
+
+            // 3. Record the contribution if it is not anonymous
+            if (!anonymous) {
+                contributionService.recordContribution(userId, totalAmount);
+            }
+
+            return true;
         }
-        return true;
     }
-}
 }
