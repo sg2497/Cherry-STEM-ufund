@@ -5,29 +5,19 @@
     </a>
     <nav id = "navButtons">
       <button class = "userButtons" (click)="goToLeaderboard()">Leaderboard</button>
-      @if (this.userService.role() === 'MANAGER'){
+      @if (this.userService.role() === 'MANAGER' || this.userService.role() === 'HELPER'){
         <div class = "userInfo">
           <span id = "currentUser">Username: {{this.userService.username()}}</span> 
           <button  id = "logout" type = "button" (click)="logout()">Log Out</button>
         </div> 
-        <a href="/user">
-          <img id = "logoImg" src="/images/icons/Cupboard.png" alt="Cart" />
-        </a>
-      } @else if (this.userService.role() === 'HELPER'){ 
-        <div class = "userInfo">
-          <span id = "currentUser">Username: {{this.userService.username()}}</span> 
-          <button  id = "logout" type = "button" (click)="logout()">Log Out</button>
-        </div>
-        <a href="/user">
-          <img id = "logoImg" src="/images/icons/Cart.png" alt="Cart" />
-        </a>
+        <button class = "userButtons" (click)="goToCupboard()">Cupboard</button>
       } @else {
         <button class = "userButtons" (click)="goToSignUp()">SignUp</button>
         <button class = "userButtons" (click)="goToSignIn()">SignIn</button>
       }
     </nav>
     </header>
-    <h4 id = "topDonorBanner">Top Donor is the current #1 Donor</h4>
+    <h4 id = "topDonorBanner">{{topDonor().username}} is the current #1 Donor with ${{topDonor().totalContribution}} worth of contributions!</h4>
   <div id = "currentPage">
     <router-outlet></router-outlet>
   </div>

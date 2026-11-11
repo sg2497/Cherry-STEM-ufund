@@ -61,6 +61,6 @@ export class UserService {
 
 
     getUsers(): Observable<User[]> {
-      return this.http.get<User[]>(`http://localhost:8080/leaderboard`);
+      return this.http.get<User[]>(`http://localhost:8080/users/helpers`);
     }
 }

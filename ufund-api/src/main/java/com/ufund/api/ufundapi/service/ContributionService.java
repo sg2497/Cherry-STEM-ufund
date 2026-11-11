@@ -42,7 +42,7 @@ public class ContributionService {
         for (Contribution contribution : contributions) {
             long userId = contribution.getUserId();
             double amount = contribution.getAmount();
-
+            
             double currentTotal = totals.getOrDefault(userId, 0.0);
 
             totals.put(userId, currentTotal + amount);

@@ -35,7 +35,7 @@ export class BasketService {
      * @returns an observable with the updated basket, which is a record of need ids to quantities
      */
     addToBasket(needId:number, quantity:number): Observable<Basket> {
-        // console.log(needId, quantity);
+        console.log(needId, quantity);
         return this.http.put<Basket>(`http://localhost:8080/users/basket`, {needId, quantity}, this.httpOptions).pipe(
             tap(basket => this.basket.set(basket))
         );

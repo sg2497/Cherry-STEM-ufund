@@ -1,6 +1,5 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { User } from '../user';
-import { LeaderboardService } from '../leaderboard.service';
 import { UserService } from '../user.service';
 
 @Component({

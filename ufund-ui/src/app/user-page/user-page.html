@@ -1,70 +1,67 @@
 <div id="userPage">
     <div id="needsCupboard">
         <div class = "title">
-            <h3>Needs Cupboard</h3>
+            <h2>Needs Cupboard</h2>
         </div>
-        Search Needs: <input type="search" placeholder="Need Name" id="search-box"(input)="onInput($event)" />
+        <input class = "query" type="search" placeholder="Search needs by name" id="search-box"(input)="onInput($event)" />
         <div id="needs">
             @for (need of needs(); track need.id){
                 <div class = need> 
-                    @if (!isEditing){
-                        <div class = needName>
-                            <p>{{need.name}}</p>
-                        </div> 
-                        <div class = needName>
-                            <p>Type: {{need.type}}</p>
-                        </div>  
-                        <div class = needAttributes>
-                            <div class = attribute id = quantity>
-                                <p># Needed: {{need.quantity}}</p>
-                            </div>
-                            <div class = attribute id = cost>
-                                <p>Cost: ${{need.cost}}</p>
-                            </div>
-                        </div>
+                    @if (!need.editing){
+                        <p class = needType>{{need.type}}</p>
+                        <h2 class = needName>{{need.name}}</h2>  
+                        <p class = needAttributes>{{need.quantity}} Needed | ${{need.cost}} Each</p>
                     }
                     @else {
-                        <div class = needName>
-                            <p>{{need.name}}</p>
-                        </div>  
-                        <div class = needAttributes>
-                            <div class = attribute id = quantity>
-                                <p># Needed: <input class = editInput type="number" min=0 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" /></p>
-                            </div>
-                            <div class = attribute id = cost>
-                                <p>Cost: $ <input class = editInput type="number"min="0" max="1000" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" /></p>
-                            </div>
-                        </div>
+                        <p class = needType>{{need.type}}</p>
+                        <h2 class = needName>{{need.name}}</h2>
+                        <p class = needAttributes>
+                            <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" (keydown)="checkValid($event)" (blur)="need.quantity = setMin(need.quantity,1)"/>
+                             Needed | 
+                             $
+                             <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" (keydown)="checkValid($event)" (blur)="need.cost = setMin(need.cost,1)"/>
+                              Each
+                        </p> 
                     }
+
+                    <div class="progress" role="progressbar" [attr.aria-label]="need.name + ' funded'"
+                        aria-valuemin="0" aria-valuemax="100"
+                        [attr.aria-valuenow]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
+
+                        <div class="progress-fill" [class.over]="need.currentQuantity" 
+                            [style.width.%]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
+                        </div>
+                    </div>
+
+                    <p class="progress-text muted">
+                        {{need.currentQuantity}} of {{ need.quantity }} funded
+                    @if (need.currentQuantity > need.quantity) {
+                        <span class="over-tag">| Surplus of {{ need.currentQuantity - need.quantity }}</span>
+                        }
+                    </p>
                     
                     @if (userService.role() === 'MANAGER'){
-                        @if (!isEditing) {
+                        @if (!need.editing) {
                             <div class = needButtons>
-                                <button class = button type="button" (click)="deleteNeed(need.id)">🗑️</button>
-                                <button class = button type="button" (click)="toggleEdit()">✏️</button>
+                                <button class = button type="button" (click)="deleteNeed(need.id)">Delete</button>
+                                <button class = button type="button" (click)="toggleEdit(need)">Edit</button>
                             </div>
                         }
                         @else {
                             <div  class = needButtons>
-                                <button  class = button type="button" (click)="toggleEdit(); updateNeed(need)">💾</button>
+                                <button  class = button type="button" (click)="toggleEdit(need); updateNeed(need)">Save</button>
                             </div>
                         }
                     }
                     @else {
                         <div class = needButtons>
-                            @if(!isInBasket(need.id)){
-                                <input id = amountInput type="number" min="0" max={{need.quantity}} oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
-                                <button (click)="addToFundingBasket(need.id, amount.value)">Add to basket</button>
-                        
-                            } 
-                            @else {
-                                <p>Item already in basket</p>
-                            }
+                            <input class = query id = amountInput type="number" min="1" max="10000" oninput="if(parseFloat(this.value) > max) this.value = max;" #amount placeholder="#">
+                            <button class = button (click)="addToFundingBasket(need.id, amount.value)">Add to basket</button>
                         </div>
                     }        
                 </div>
             } @empty {
-                <p> No needs found. </p>
+                <p> No needs currently in the cupboard. </p>
             }
         </div>
     </div>

@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, WritableSignal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { UserService } from './user.service';
 import { Router, RouterLink } from '@angular/router';
+import { User } from './user';
 
 @Component({
   imports: [RouterOutlet],
@@ -11,9 +12,9 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('ufund-ui');
-
+  protected topDonor: WritableSignal<User> = signal<User>({ username: 'test', token: '', totalContribution: 0 });
   constructor(private userService: UserService, private router: Router) {}
-
+  protected users: WritableSignal<User[]> = signal<User[]>([]);
 
   /**
    * Logs the current user out
@@ -33,6 +34,14 @@ export class App {
     );
   }
 
+  ngOnInit(): void {
+    this.getTopDonor();
+  }
+
+  getTopDonor(): void {
+    this.userService.getUsers()
+      .subscribe(Donors => this.topDonor.set(Donors[0]));
+  }
 
   goToLeaderboard() {
     this.router.navigate(['/leaderboard']); 
@@ -50,5 +59,9 @@ export class App {
 
   goHome() {
     this.router.navigate(['/CherrySTEM']);
+  }
+
+  goToCupboard() {
+    this.router.navigate(['/user']);
   }
 }
