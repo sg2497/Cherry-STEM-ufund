@@ -77,3 +77,32 @@
     border: 1px solid var(--textColorLight);
     color: var(--textColorLight);
 }
+
+
+
+#footer {
+    background-color: var(--navBackgroundColor);
+    color: var(--textColorLight);
+    padding: 1vh 2vw;
+    min-height: 10vh;
+    display: flex;
+    align-items: center;       
+    justify-content: center;  
+    text-align: center;
+}
+
+#footer p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--textColorLight);
+}
+
+.Page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#currentPage {
+    flex: 1;           
+}
