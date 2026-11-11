@@ -2,12 +2,16 @@
 
 /*-------------------------------------Styling for funding basket---------------------------------------- */
 
-#helperTools{
-    padding: 2vw;
-    border-radius:5px;
-    margin: 5vw;
-    background-color: var(--divBackground);
+
+
+#helperTools {
+  padding: 2vw;
+  border-radius:13px;
+  margin: 5vw;
+  background-color: var(--needColor);
+  border: 2px solid var(--bannerColor)
 }
+
 
 /* Entire funding basket */
 #fundingBasket{
@@ -23,7 +27,6 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    border: 2px solid black;
     margin-left: 5%;
     margin-right: 5%;
     
@@ -41,41 +44,40 @@
 }
 
 
+#checkoutButton{
+    background-color: var(--textColorDark);
+    color: var(--textColorLight);
+    margin: 2vh 0;
+    border: 2px solid var(--textColorDark);
+    height: 5vh;
+}
+
 /*-------------------------------------Styling for needs in the basket---------------------------------------- */
 .need{
     display: flex;
     flex-direction: row;
-    width: 90%;
-    border: 2px solid black;
+    background-color: transparent;
+    justify-content: space-between;
     border-radius: 5px;
-    margin-left: 5%;
-    margin-right: 5%;
-    margin-top: 1%;
-    margin-bottom: 1%;
+    padding: 0 5px;
+    align-items: center;
 }
 
-.attribute{
-    margin-left: 0.5vw;
-    /* margin-right: 0.5vw; */
-    width: 20%;
+
+#delete{
+    height: 50%;
+    background-color: var(--buttonColor);
+    color: var(--textColorLight);
+    margin: 2vh 0;
+    border: 2px solid var(--buttonColor);
+    height: 5vh;
 }
 
-#deleteButton {
-    margin: 1vh;
-}
- 
 #amount{
-    display:flex;
-    flex-direction: row;
-    width: 35%;
-}
-
-#amountButtons{
-    margin: 5%;
     display: flex;
     flex-direction: column;
 }
 
-.amountButton{
-    height: 40%;
-}
+
+
+
