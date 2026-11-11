@@ -34,7 +34,7 @@ export class App {
     );
   }
 
-  ngOnInit(): void {
+  ngDoCheck(): void {
     this.getTopDonor();
   }
 
