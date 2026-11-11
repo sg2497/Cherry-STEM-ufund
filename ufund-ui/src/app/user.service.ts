@@ -1,60 +1,92 @@
 import { Service, inject, signal } from '@angular/core';
-import { tap, finalize} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import si from '@angular/common/locales/extra/si';
+import { Observable, catchError, finalize, map, of, switchMap, tap } from 'rxjs';
+
+const API = 'http://localhost:8080';
+
+export type Role = 'MANAGER' | 'HELPER';
+export interface CurrentUser { id: number; username: string; role: Role; }
+export interface QuestionOption { id: string; text: string; }
+export interface Registration {
+  username: string;
+  email: string;
+  password: string;
+  secretQuestion: string;
+  secretAnswer: string;
+}
 
 /**
- * User service handles authentication through the login and logout operations and keeps track 
- * of the current logged in user and their credentials.
+ * Talks to the backend about accounts and keeps track of who is logged in.
+ * Never sees the session token: the browser stores it in an HttpOnly cookie.
  */
 @Service()
 export class UserService {
-    // Inject the HttpClient for making HTTP requests
-    private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
-    // Signals to store the authentication token, role, and username
-    readonly token = signal<string | null>(sessionStorage.getItem('token'));
-    readonly role  = signal<'MANAGER' | 'HELPER' | null>(sessionStorage.getItem('role') as any);
-    readonly username = signal<string | null>(sessionStorage.getItem('username'));
-    readonly id = signal<number | null>(sessionStorage.getItem('id') ? Number(sessionStorage.getItem('id')) : null);
+  readonly id = signal<number | null>(null);
+  readonly username = signal<string | null>(null);
+  readonly role = signal<Role | null>(null);
 
-    // Login method takes in a username and returns an observable that emits the authentication response
-    login(username: string) {
+  /** Runs once at startup: gets a CSRF cookie, then asks the backend who is logged in. */
+  init(): Observable<void> {
+    return this.http.get<void>(`${API}/auth/csrf`).pipe(
+      switchMap(() => this.http.get<CurrentUser>(`${API}/users/me`)),
+      tap(user => this.setUser(user)),
+      map(() => undefined),
+      catchError(() => {
+        this.setUser(null); // 401 from /users/me just means nobody is logged in
+        return of(undefined);
+      })
+    );
+  }
 
-    // Returns the post response observable containing the authentication token, username, and role
-    return this.http.post<{ token: string; username: string; role: 'MANAGER' | 'HELPER' }>(
-      'http://localhost:8080/users/login', { username })
+  login(username: string, password: string): Observable<CurrentUser> {
+    return this.http.post<CurrentUser>(`${API}/auth/login`, { username, password })
+      .pipe(tap(user => this.setUser(user)));
+  }
 
-      // Then tells us what to do with the response
-      // tap takes the observable that is returned and allows us to perform side effects with the response
-      .pipe(tap(res => {
+  logout(): Observable<void> {
+    return this.http.post<void>(`${API}/auth/logout`, {})
+      .pipe(finalize(() => this.setUser(null)));
+  }
 
-      // Update the signals and sessionStorage with the response values
-      this.token.set(res.token); this.role.set(res.role); this.username.set(res.username);
-      sessionStorage.setItem('token', res.token);
-      sessionStorage.setItem('role', res.role);
-      sessionStorage.setItem('username', res.username);
+  questions(): Observable<QuestionOption[]> {
+    return this.http.get<QuestionOption[]>(`${API}/auth/questions`);
+  }
 
-      // Log the updated signal values to the console
-      console.log(this.token(), this.role(), this.username());
-      }));
-    }
+  register(registration: Registration): Observable<void> {
+    return this.http.post<void>(`${API}/auth/register`, registration);
+  }
 
-    // Logout method clears the authentication token, role, and username from both the signals and sessionStorage.
-    logout() {
-      // Make a post request to the logout endpoint with the current authentication token and get the response
-      return this.http.post<{token: string}>(
-        'http://localhost:8080/users/logout', { token: this.token() }
-        
-        // The response is not used directly, but the finalize operator ensures cleanup occurs after the request completes
-        // The finalize operator is called regardless of whether the request succeeds or fails, ensuring cleanup occurs.
-      ).pipe(finalize(() => {
-        this.token.set(null);
-        this.role.set(null);
-        this.username.set(null);
-        sessionStorage.removeItem('token');
-        sessionStorage.removeItem('role');
-        sessionStorage.removeItem('username');
-      }));
-    }
+  verifyEmail(token: string): Observable<void> {
+    return this.http.post<void>(`${API}/auth/verify`, { token });
+  }
+
+  resendVerification(email: string): Observable<void> {
+    return this.http.post<void>(`${API}/auth/verify/resend`, { email });
+  }
+
+  requestPasswordReset(email: string): Observable<void> {
+    return this.http.post<void>(`${API}/auth/recovery`, { email });
+  }
+
+  recoveryQuestion(token: string): Observable<string> {
+    return this.http.post<{ question: string }>(`${API}/auth/recovery/question`, { token })
+      .pipe(map(res => res.question));
+  }
+
+  resetPassword(token: string, secretAnswer: string, newPassword: string): Observable<void> {
+    return this.http.post<void>(`${API}/auth/recovery/reset`, { token, secretAnswer, newPassword });
+  }
+
+  /** Forgets the logged-in user locally, e.g. after the session expires. */
+  clear(): void {
+    this.setUser(null);
+  }
+
+  private setUser(user: CurrentUser | null): void {
+    this.id.set(user?.id ?? null);
+    this.username.set(user?.username ?? null);
+    this.role.set(user?.role ?? null);
+  }
 }

@@ -4,11 +4,14 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
+
 import tools.jackson.databind.ObjectMapper;
 
 import com.ufund.api.ufundapi.entity.AccountToken;
 import com.ufund.api.ufundapi.entity.AccountTokenType;
 
+@Repository 
 // Stores account tokens in data/account-tokens.json
 // These tokens are specifically for email confirmation and password recovery.
 public class AccountTokenFileRepository extends JsonListFile<AccountToken> {
@@ -18,7 +21,7 @@ public class AccountTokenFileRepository extends JsonListFile<AccountToken> {
      * @param filename the file used to store account tokens
      * @param objectMapper the object mapper used to serialize and deserialize account tokens
      */
-    public AccountTokenFileRepository(@Value("${account-tokens.file}") String filename, ObjectMapper objectMapper) {
+    public AccountTokenFileRepository(@Value("${accountTokens.file}") String filename, ObjectMapper objectMapper) {
         super(filename, objectMapper, AccountToken.class);
     }
 

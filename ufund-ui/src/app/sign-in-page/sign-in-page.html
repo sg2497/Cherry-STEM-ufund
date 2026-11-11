@@ -1,7 +1,24 @@
 <div id="signInBox">
     <h2 id = "signInTitle">Sign In</h2>
-    <!-- this sign in box is the little box for username input (sends the data to sign-in-page.ts)-->
+    <!-- this sign in box collects the username and password and sends them to sign-in-page.ts -->
     <div id="signInQuery">
-        <app-sign-in-box (userInput)="signIn($event)"></app-sign-in-box>
+        <app-sign-in-box [busy]="busy()" (submitted)="signIn($event.username, $event.password)"></app-sign-in-box>
     </div>
+
+    @switch (error()) {
+        @case ('credentials') {
+            <p class="formMessage">Incorrect username or password.</p>
+        }
+        @case ('unverified') {
+            <p class="formMessage">
+                Please confirm your email before signing in. Check your inbox for the link, or
+                <a routerLink="/verify-email">request a new one</a>.
+            </p>
+        }
+        @case ('other') {
+            <p class="formMessage">Couldn't sign in right now. Please try again in a moment.</p>
+        }
+    }
+
+    <p class="formFooter">Don't have an account? <a routerLink="/signup">Sign up</a></p>
 </div>

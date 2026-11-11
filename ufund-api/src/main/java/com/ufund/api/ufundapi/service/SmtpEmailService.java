@@ -19,7 +19,7 @@ public class SmtpEmailService implements EmailService {
      * @param mailSender the JavaMailSender instance
      * @param from the sender email address
      */
-    public SmtpEmailService(JavaMailSender mailSender, @Value("${spring.mail.username}") String from) {
+    public SmtpEmailService(JavaMailSender mailSender, @Value("${ufund.mail.from}") String from) {
         this.mailSender = mailSender;
         this.from = from;
     }

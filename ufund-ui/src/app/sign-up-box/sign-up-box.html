@@ -1,9 +1,22 @@
 <div class="BoxInfo">
-    <div class = "inputQuery"> <h3>Email:</h3><input class = "query" type="text" #email placeholder=""></div>
-    <div class = "inputQuery"><h3>Username:</h3> <input class = "query" type="text" #username placeholder=""></div>
-    <div class = "inputQuery"><h3>Password:</h3> <input class = "query" type="text" #password placeholder=""></div>
+    <div class = "inputQuery"> <h3>Email:</h3><input class = "query" type="email" #email autocomplete="email" placeholder=""></div>
+    <div class = "inputQuery"><h3>Username:</h3> <input class = "query" type="text" #username autocomplete="username" placeholder=""></div>
+    <div class = "inputQuery"><h3>Password:</h3> <input class = "query" type="password" #password autocomplete="new-password" placeholder=""></div>
+    <div class = "inputQuery">
+        <h3>Secret Question:</h3>
+        <select class = "query" #question>
+            <option value="" disabled selected>Choose a question</option>
+            @for (q of questions(); track q.id) {
+                <option [value]="q.id">{{ q.text }}</option>
+            }
+        </select>
+    </div>
+    @if (questionsFailed()) {
+        <p class="formMessage">Couldn't load the secret questions. Refresh the page to try again.</p>
+    }
+    <div class = "inputQuery"><h3>Answer:</h3> <input class = "query" type="text" #answer autocomplete="off" placeholder=""></div>
     <div id = signUpButtons>
-        <button id = "submit" (click) = "signUp(username, password, email)">Create Account</button>
-        <a id = "hasAccount">Already Have an Account?</a>
+        <button id = "submit" [disabled]="busy()" (click) = "signUp(username, password, email, question, answer)">Create Account</button>
+        <a id = "hasAccount" routerLink="/signin">Already Have an Account?</a>
     </div>
 </div>
