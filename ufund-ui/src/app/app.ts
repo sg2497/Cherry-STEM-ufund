@@ -36,6 +36,12 @@ export class App {
     );
   }
 
+
+  ngDoCheck(): void {
+    console.log("checked")
+    this.getTopDonor();
+  }
+
   /*
   Gets the top donor from the leaderboard and sets it to the topDonor signal
   */

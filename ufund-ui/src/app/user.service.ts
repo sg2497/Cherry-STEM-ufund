@@ -94,5 +94,9 @@ export class UserService {
   getUsers(): Observable<User[]> {
       return this.http.get<User[]>(`${API}/users/helpers`);
   }
+
+  getAlerts(): Observable<string[]> {
+    return this.http.get<string[]>(`${API}/users/alerts`);
+  }
   
 }

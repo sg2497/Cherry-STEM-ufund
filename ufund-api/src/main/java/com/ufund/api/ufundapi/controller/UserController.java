@@ -98,6 +98,8 @@ public class UserController {
     @GetMapping(value = "/alerts", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<List<String>> getAlerts(@RequestAttribute User user) {
         long userId = user.getId();
+        System.out.println("=================================================================================");
+        System.out.println(alertService.getMessages(basketService.getBasket(userId),userId));
         return ResponseEntity.ok(alertService.getMessages(basketService.getBasket(userId),userId));
     }
 
@@ -146,8 +148,6 @@ public class UserController {
         }
 
         leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
-        System.out.println("======================================================================================");
-        System.out.println(leaderboard);
 
         return ResponseEntity.ok(leaderboard);
     }
