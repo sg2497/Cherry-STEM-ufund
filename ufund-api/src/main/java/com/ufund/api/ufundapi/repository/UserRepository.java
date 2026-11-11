@@ -13,4 +13,11 @@ public interface UserRepository extends Repository<User> {
      * @return An optional containing the user if found, or an empty optional if not
      */
     Optional<User> findByUsername(String username);
+
+    /**
+     * Finds a user by their email.
+     * @param email The email of the user to search for
+     * @return An optional containing the user if found, or an empty optional if not
+     */
+    Optional<User> findByEmail(String email);
 }

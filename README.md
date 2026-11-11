@@ -11,12 +11,16 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 - Cameron Mock 
 - Odin Whiteley
 
+Manager Password: CherrySTEMAdmin
+Test User Password: cherrytest2026
+Gmail Password: Team4D261
+
 
 ## Prerequisites
 
 - Java **25** (Make sure to have correct JAVA_HOME setup in your environment)
 - Maven
--  _add any other tech stack requirements_
+- Spring-boot
 
 
 ## How to run it

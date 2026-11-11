@@ -1,7 +1,36 @@
 <div id="signUpBox">
     <h2 id = "signUpTitle">Sign Up</h2>
-    <!-- this sign in box is the little box for username input (sends the data to sign-in-page.ts)-->
-    <div id="signUpQuery">
-        <app-sign-up-box (userInput)="signUp($event)"></app-sign-up-box>
-    </div>
+
+    @if (status() === 'sent') {
+        <!-- Shown whether or not the email already had an account -->
+        <p class="formMessage">
+            Check your email for a link to confirm your account. The link works for 24 hours.
+        </p>
+        <p class="formFooter"><a routerLink="/signin">Go to sign in</a></p>
+    } @else {
+        <!-- this sign up box collects the form and sends it to sign-up-page.ts -->
+        <div id="signUpQuery">
+            <app-sign-up-box [busy]="status() === 'sending'" (submitted)="signUp($event)"></app-sign-up-box>
+        </div>
+
+        @if (problems().length > 0) {
+            <ul class="formMessage">
+                @for (problem of problems(); track problem) {
+                    <li>{{ problem }}</li>
+                }
+            </ul>
+        }
+
+        @switch (status()) {
+            @case ('taken') {
+                <p class="formMessage">That username is already taken. Try another one.</p>
+            }
+            @case ('invalid') {
+                <p class="formMessage">Some of the details weren't accepted. Check the form and try again.</p>
+            }
+            @case ('error') {
+                <p class="formMessage">Couldn't create your account right now. Please try again in a moment.</p>
+            }
+        }
+    }
 </div>

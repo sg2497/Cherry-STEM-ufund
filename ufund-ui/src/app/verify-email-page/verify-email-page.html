@@ -1,0 +1,47 @@
+<div id="verifyEmailBox">
+    <h2 id="verifyEmailTitle">Confirm Email</h2>
+
+    @switch (state()) {
+        @case ('working') {
+            <p class="boxText">Confirming your email…</p>
+        }
+        @case ('done') {
+            <p class="boxText">Your email is confirmed. You can now sign in.</p>
+            <div class="boxButtons">
+                <a class="submitButton" routerLink="/signin">Sign In</a>
+            </div>
+        }
+        @case ('failed') {
+            <p class="boxText errorText">This link is invalid, has expired, or has already been used.</p>
+
+            @if (resendStatus() === 'sent') {
+                <p class="boxText">
+                    If that email has an account that still needs confirming, we've sent it a new link.
+                    The link works for 24 hours.
+                </p>
+                <a class="boxLink" routerLink="/signin">Back to Sign In</a>
+            } @else {
+                <p class="boxText">
+                    Already confirmed? Just sign in. Otherwise, enter your email to get a new link.
+                </p>
+
+                <!-- preventDefault stops the browser from reloading the page on submit -->
+                <form (submit)="resend(email); $event.preventDefault()">
+                    <div class="inputQuery">
+                        <label class="queryLabel" for="email">Email:</label>
+                        <input class="query" #email id="email" type="email" autocomplete="email" required>
+                    </div>
+
+                    @if (resendStatus() === 'error') {
+                        <p class="errorText" role="alert">Something went wrong. Please try again.</p>
+                    }
+
+                    <div class="boxButtons">
+                        <a class="boxLink" routerLink="/signin">Back to Sign In</a>
+                        <button class="submitButton" type="submit" [disabled]="resendStatus() === 'sending'">Send New Link</button>
+                    </div>
+                </form>
+            }
+        }
+    }
+</div>
