@@ -93,14 +93,14 @@ public class NeedService {
 
             // If need found, update its name, cost, quantity, and type
             Need need = found.get();
+            boolean costChanged = Double.compare(need.getCost(), cost) != 0;
             need.setCost(cost);
             need.setQuantity(quantity);
             need.setType(type);
 
-            boolean costChanged = Double.compare(need.getCost(), cost) != 0;
             Long needId = found.get().getId();
             if (costChanged) {
-                String msg = "Need ID:"+needId+" in your basket has changed in price";
+                String msg = "Need [" + need.getName() + "] in your basket has changed in price";
                 alertService.addAlert(need, NeedStatus.PRICE_CHANGE, msg);
             }
 
@@ -204,12 +204,12 @@ public class NeedService {
                 needRepository.save(need.get());
                 long needId = need.get().getId();
                 if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
-                    String msg = "NEED ID:"+needId+" in your basket is in Surplus";
+                    String msg = "Need [ " + need.get().getName() + "] in your basket is in Surplus";
                     alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
 
                 }
                 else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
-                    String msg =  "NEED ID:"+needId+" in your basket is fulfilled";
+                    String msg =  "Need [ " + need.get().getName() + "] in your basket is fulfilled";
                     alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
                 }
 

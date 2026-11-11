@@ -96,11 +96,11 @@ public class UserController {
 
     @RoleRequired(Role.HELPER)
     @GetMapping(value = "/alerts", produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<String>> getAlerts(@RequestAttribute User user) {
+    public ResponseEntity<List<String>> getAlerts(@CurrentUser User user) {
         long userId = user.getId();
         System.out.println("=================================================================================");
-        System.out.println(alertService.getMessages(basketService.getBasket(userId),userId));
-        return ResponseEntity.ok(alertService.getMessages(basketService.getBasket(userId),userId));
+        List<String> msgs = alertService.getMessages(basketService.getBasket(userId), userId);
+        return ResponseEntity.ok(msgs);
     }
 
     @RoleRequired(Role.HELPER)
