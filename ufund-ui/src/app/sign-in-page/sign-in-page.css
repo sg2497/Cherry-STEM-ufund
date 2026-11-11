@@ -34,3 +34,7 @@
 #linkSignUp{
     color: var(--navBarBackground);
 }
+
+#thankYou{
+    font-style: italic;
+}

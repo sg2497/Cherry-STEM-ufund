@@ -14,7 +14,7 @@
 
 
 .infoBox{
-    height: 90vh;
+    min-height: 90vh;
     width: 75vw;
     margin-top: 5%;
     border-radius: 10px;

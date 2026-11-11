@@ -89,12 +89,14 @@
     align-items: center;       
     justify-content: center;  
     text-align: center;
+    flex-direction: column;
 }
 
 #footer p {
     margin: 0;
     font-size: 1.1rem;
     color: var(--textColorLight);
+    
 }
 
 .Page {
@@ -105,4 +107,9 @@
 
 #currentPage {
     flex: 1;           
+}
+
+#jingle{
+    font-style: italic;
+    padding: 4px;
 }
