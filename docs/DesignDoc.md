@@ -18,9 +18,6 @@ geometry: margin=1in
   * CAMERON
 
 
-Manager Password: CherrySTEMAdmin
-Test User Password: cherrytest2026
-Gmail Password: Team4D261
 
 ## Executive Summary
 
@@ -30,7 +27,7 @@ This is a summary of the project.
 >  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
 
-Currently the project has a functioning UI for user facing interactions. 
+The application provides full functionality in the front and back end. Details of the design of the application and how each system interacts with others are specified in this document.
 
 ### Glossary and Acronyms
 > _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
@@ -38,6 +35,9 @@ Currently the project has a functioning UI for user facing interactions.
 | Term | Definition |
 |------|------------|
 | SPA | Single Page |
+| SMTP | Simple Mail Transfer Protocal |
+| HTTP | HyperText Transfer Protocal |
+| CSRF | Cross Site Request Forgery |
 
 
 ## Requirements
@@ -152,8 +152,8 @@ The UI will start at the sign in page, and redirect depending on the username th
 
 * NeedController - This class is responsible for processing requests relating to Needs and returning a HTTP status
 * UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
+* AuthController - This class is responsible for processing requests relating to non logged in users and returning a HTTP status
 * LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
-* UserInterceptor - This class is responsible for inspecting or modifying incoming HTTP requests into UserService and outgoing
 * 
 
 
@@ -180,9 +180,16 @@ The UI will start at the sign in page, and redirect depending on the username th
 * BasketService - This class is responsible for the business logic of the funding basket entity.
 * NeedService - This class is responsible for the business logic of the need entity.
 * UserService - This class is responsible for the business logic of the user entity.
+* AccountService - This class is responsible for the buisness logic of AccountToken entities and creating users.
+* EmailService - This class is responsible for the buisness logic of sending emails to users.
+* SessionService - This class is responsible for the buisness logic of the session entity
+* ContributionService - This class is responsible for the buisness logic of the contribution entity
 * FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
 * Need - This class is an entity that contains information of a need that users can access and manipulate through the ui.
 * User - This class is an entity that represents the user of the application who is either a helper or manager.
+* AccountToken - This class is an entity that represents an account token for verification and recovery.
+* Session - This class is an entity that represents a current session stored locally.
+* Contribution - This class is an entity that represents a contribution made by a user.
 
 
 
@@ -194,9 +201,14 @@ The UI will start at the sign in page, and redirect depending on the username th
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 
+* AccountTokenFileRepository - This class is responsible for fetching and handling data in the JSON for AccountTokens
+* ContributionRepository - This interface allows for Open/Closed principle and it disallows directly accessing the ContributionFileRepository
+* ContributionFileRepository - This class is responsible for fetching and handling data in the JSON for Contributions
+* JsonListFile - This class represents a JSON file containing a list of items for handling tokens and sessions
 * NeedRepository - This interface allows for Open/Closed principle and it disallows directly accessing the NeedFileRepository
 * NeedFileRepository - This class is responsible for fetching and handling data in the JSON for Needs
 * Repository - This interface makes it so no changes are necessary in the future and other Repository types can implement it
+* SessionFileRepository - This class is responsible for fetching and handling data in the JSON for Sessions
 * UserFileRespository - This class is responsible for fetching and handling data in the JSON for Users
 * UserRepository - This interface allows for Open/Closed principle and it disallows directly accessing the UserFileRepository
 
@@ -320,3 +332,7 @@ Finally, as stated above the interceptor elements have an extremely low coverage
   *Sprint 2: Sprint 2 completed
 * 2026/10/22: 
   *Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
+* 2026/10/25:
+  *Sprint 3: Enhancements of "Password/Sign Up" and "Donation Leaderboard" were championed for the application
+* 2026/11/11
+  *Sprint 3: Sprint 3 completed
