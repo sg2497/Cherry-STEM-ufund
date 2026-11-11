@@ -17,8 +17,9 @@ export class Leaderboard {
       this.getLeaderboard();
     }
 
-
-
+    /*
+      Gets the entire leaderboard and sets users to that list
+    */
     getLeaderboard(): void {
       this.userService.getUsers()
         .subscribe(users => this.users.set(users));

@@ -12,9 +12,11 @@ import { User } from './user';
 })
 export class App {
   protected readonly title = signal('ufund-ui');
+
+  // The top donor from the leaderboard
   protected topDonor: WritableSignal<User> = signal<User>({ username: 'test', token: '', totalContribution: 0 });
+  
   constructor(private userService: UserService, private router: Router) {}
-  protected users: WritableSignal<User[]> = signal<User[]>([]);
 
   /**
    * Logs the current user out
@@ -34,14 +36,24 @@ export class App {
     );
   }
 
+  
+  /*
+    Makes the topDonor signal dynamic
+  */
   ngDoCheck(): void {
     this.getTopDonor();
   }
 
+  /*
+  Gets the top donor from the leaderboard and sets it to the topDonor signal
+  */
   getTopDonor(): void {
     this.userService.getUsers()
       .subscribe(Donors => this.topDonor.set(Donors[0]));
   }
+
+
+  // Navigation to all of the pages from the nav bar
 
   goToLeaderboard() {
     this.router.navigate(['/leaderboard']); 
