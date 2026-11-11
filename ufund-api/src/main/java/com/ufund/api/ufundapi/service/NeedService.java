@@ -1,12 +1,13 @@
 package com.ufund.api.ufundapi.service;
-
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.ufund.api.ufundapi.entity.Alert.NeedStatus;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
 import com.ufund.api.ufundapi.service.ContributionService;
@@ -21,6 +22,7 @@ public class NeedService {
     private final Object lock = new Object();
     private final NeedRepository needRepository;
     private final static Logger logger = LoggerFactory.getLogger(NeedService.class);
+    private final AlertService alertService;
     private final ContributionService contributionService;
 
     /**
@@ -28,9 +30,10 @@ public class NeedService {
      * 
      * @param needRepository | used to find and update needs
      */
-    public NeedService(NeedRepository needRepository, ContributionService contributionService){
+    public NeedService(NeedRepository needRepository, ContributionService contributionService,AlertService alertService){
         this.needRepository = needRepository;
         this.contributionService = contributionService;
+        this.alertService = alertService;
     }
 
     /**
@@ -93,6 +96,13 @@ public class NeedService {
             need.setCost(cost);
             need.setQuantity(quantity);
             need.setType(type);
+
+            boolean costChanged = Double.compare(need.getCost(), cost) != 0;
+            Long needId = found.get().getId();
+            if (costChanged) {
+                String msg = "Need ID:"+needId+" in your basket has changed in price";
+                alertService.addAlert(need, NeedStatus.PRICE_CHANGE, msg);
+            }
 
             // Update need in repository and return updated need
             return Optional.of(needRepository.save(need));
@@ -192,6 +202,16 @@ public class NeedService {
 
                 need.get().addcurrentQuantity(amount);
                 needRepository.save(need.get());
+                long needId = need.get().getId();
+                if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
+                    String msg = "NEED ID:"+needId+" in your basket is in Surplus";
+                    alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
+
+                }
+                else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
+                    String msg =  "NEED ID:"+needId+" in your basket is fulfilled";
+                    alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
+                }
 
                 logger.info("Need funded: {} ({} currently funded)",
                         need.get(), need.get().getcurrentQuantity());
