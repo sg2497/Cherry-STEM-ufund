@@ -1,0 +1,67 @@
+/* Ids */
+#verifyEmailBox {
+    background-color: var(--needColor);
+    width: 30vw;
+    min-height: 15vw;
+    margin: 40px auto;
+    padding-bottom: 2vh;
+    border: 1px solid var(--textColorDark);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+#verifyEmailTitle {
+    padding-left: 2vw;
+}
+
+/* Classes */
+.boxText {
+    padding: 0 2vw;
+}
+
+/* Same size and weight as the h3 labels on the sign-in page */
+.queryLabel {
+    display: block;
+    margin: 1em 0 0.5em;
+    font-size: 1.17em;
+    font-weight: bold;
+}
+
+.errorText {
+    color: var(--errorTextColor);
+    padding: 0 2vw;
+}
+
+.boxButtons {
+    display: flex;
+    flex-direction: column;
+}
+
+.boxLink {
+    text-align: right;
+    margin: 2vh 2vw;
+    color: var(--buttonColor);
+    cursor: pointer;
+}
+
+/* Used on both the button and the "Sign In" link, so the link looks like a button */
+.submitButton {
+    background-color: var(--buttonColor);
+    color: var(--textColorLight);
+    border: 1px solid var(--buttonColor);
+    border-radius: 5px;
+    min-height: 4vh;
+    margin: 0 2vw;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

@@ -6,6 +6,9 @@ import { HelperTools } from './helper-tools/helper-tools';
 import { WelcomePage } from './welcome-page/welcome-page';
 import { SignUpPage } from './sign-up-page/sign-up-page';
 import { Leaderboard } from './leaderboard/leaderboard';
+import { VerifyEmailPage } from './verify-email-page/verify-email-page';
+import { ForgotPasswordPage } from './forgot-password-page/forgot-password-page';
+import { ResetPasswordPage } from './reset-password-page/reset-password-page';
 
 
 // Defines all of the routes for the UI
@@ -53,6 +56,24 @@ export const routes: Routes = [
         path: 'CherrySTEM',
         component: WelcomePage
         ,
+    },
+
+    // Route for the verify email page
+    { 
+        path: 'verify-email',    
+        component: VerifyEmailPage 
+    },
+
+    // Route for the forgot password page
+    {
+        path: 'forgot-password',
+        component: ForgotPasswordPage
+    },
+    
+    // Route for the reset password page
+    {
+        path: 'reset-password',
+        component: ResetPasswordPage
     },
 
     // Default route, to be redirected to the sign in page

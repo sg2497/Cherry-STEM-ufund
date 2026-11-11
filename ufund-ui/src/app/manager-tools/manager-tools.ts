@@ -1,9 +1,9 @@
 import { Component, inject, signal, output } from '@angular/core';
 import { CupboardService } from '../cupboard.service';
-
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-manager-tools',
   styleUrl: './manager-tools.css',
   templateUrl: './manager-tools.html',
@@ -13,6 +13,12 @@ import { CupboardService } from '../cupboard.service';
 export class ManagerTools {
   private cupboardService: CupboardService = inject(CupboardService);
   protected error = signal<string | null>(null);
+  selectedType = "";
+  types = signal([
+    {type: 'School Donations' },
+    {type: 'Workshop Materials' },
+    {type: 'Misc' }
+  ]);
 
   needCreated = output<void>();
 
@@ -25,17 +31,17 @@ export class ManagerTools {
    * @param type HTMLInputElement for the need type
    * @returns void
    */
-  createNeed(name: HTMLInputElement, cost:HTMLInputElement, quantity:HTMLInputElement, type:HTMLInputElement){ 
+  createNeed(name: HTMLInputElement, cost:HTMLInputElement, quantity:HTMLInputElement){ 
           
       const nameString = name.value.trim();
-      const typeString = type.value.trim();
+      // const typeString = type.value.trim();
 
       // Convert cost and quantity to numbers
       const costNumber = Number(cost.value);
       const quantityNumber = Number(quantity.value);
 
       // Check if all fields are filled
-      if (!nameString || !typeString || !cost.value.trim() || !quantity.value.trim()) {
+      if (!nameString || !cost.value.trim() || !quantity.value.trim()) {
           this.error.set('All fields are required');
           return;
       }
@@ -59,14 +65,14 @@ export class ManagerTools {
       }
       
       // If all checks pass, create the need
-      this.cupboardService.createNeed(nameString, costNumber, quantityNumber, typeString).subscribe({
+      this.cupboardService.createNeed(nameString, costNumber, quantityNumber, this.selectedType).subscribe({
         next: () => {
 
           // Clear the input fields
           name.value = '';
           cost.value = '';
           quantity.value = '';
-          type.value = '';
+          this.selectedType = '';
 
           // Clear any previous errors
           this.error.set(null); 
