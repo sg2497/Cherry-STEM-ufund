@@ -13,7 +13,8 @@ public class Alert{
         PRICE_CHANGE,
         QUANTITY_CHANGE,
         FULFILLED,
-        SURPLUS
+        SURPLUS,
+        DELETED
     }
 
     public Alert(NeedStatus alertStatus, String message, Long Id, int subscribers){

@@ -122,7 +122,11 @@ public class NeedService {
                 return false;
             }
 
+            String msg = "NEED ID:"+id+" in your basket has been deleted";
+            alertService.addAlert(needRepository.findById(id).get(), NeedStatus.DELETED,msg);
+
             needRepository.delete(id);
+
             return true;
         }
     }
