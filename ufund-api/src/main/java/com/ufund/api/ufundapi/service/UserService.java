@@ -71,6 +71,8 @@ public class UserService {
             if (user.getRole().equals(Role.MANAGER) || user.getRole() == null){
                 logger.warn("User of type: {}", user.getRole().toString());
             } else {
+                System.out.println("---------------------------------------------------------------------------------------------------------");
+                System.out.println(quantity);
                 user.getBasket().addNeed(Needid, quantity);
             }
             return Optional.of(userRepository.save(user));

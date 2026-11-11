@@ -51,7 +51,12 @@ public class FundingBasket{
      * @param needId needId to add
      */
     public void addNeed(long needId, long quantity){
-        needs.put(needId, quantity);
+        long newAmount = quantity;
+        if (this.needs.containsKey(needId)){
+            long currentAmount = this.needs.get(needId);
+            newAmount = currentAmount + quantity;
+        } 
+        needs.put(needId, newAmount);
     }
 
     /**

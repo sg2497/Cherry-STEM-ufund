@@ -9,6 +9,7 @@
     --pageBackgroundColor: rgb(235, 220, 225);
     --errorTextColor: tomato;
     --buttonColor: #a00b35;
+    --fullfilled: rgb(108, 186, 108);
 }
 
 
@@ -36,6 +37,9 @@
     border-radius: 8px;
 }
 
+.toolTitle{
+  color: var(--textColorDark)
+}
 
 body{
     margin: 0;

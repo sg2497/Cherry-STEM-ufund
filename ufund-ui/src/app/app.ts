@@ -51,4 +51,8 @@ export class App {
   goHome() {
     this.router.navigate(['/CherrySTEM']);
   }
+
+  goToCupboard() {
+    this.router.navigate(['/user']);
+  }
 }

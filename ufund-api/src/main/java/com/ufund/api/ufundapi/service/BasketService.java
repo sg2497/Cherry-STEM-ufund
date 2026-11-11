@@ -68,9 +68,6 @@ public class BasketService {
             if (needInCupboard.isEmpty()) {
                 userService.removeFromBasket(userId, needIdInBasket);
             }
-            else if (quantityInBasket > needInCupboard.get().getQuantity()){
-                userService.addToBasket(userId, needIdInBasket, needInCupboard.get().getQuantity());
-            }
         }
         return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
     }
