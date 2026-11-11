@@ -2,11 +2,14 @@ package com.ufund.api.ufundapi.service;
 
 import java.time.Clock;
 import java.time.Instant;
-import java.time.Duration;
+import java.time.Duration; 
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.ufund.api.ufundapi.repository.SessionFileRepository;
@@ -78,6 +81,11 @@ public class SessionService {
         return new NewSession(token, absoluteTimeout);
     }
 
+    /**
+     * Given a session token, find the associated user.
+     * @param token the session token to look up
+     * @return the user associated with the session, if found
+     */
     public Optional<User> findUserBySessionToken(String token) {
 
         // Check if the token is null or blank.
@@ -103,9 +111,55 @@ public class SessionService {
             return Optional.empty();
         }
 
-        if(present.isAfter(currentSession.seenAt().plus(SESSION_REFRESH_INTERVAL))) {
-            sessions.save(new Session(currentSession.token(), currentSession.userId(), currentSession.createdAt(), present, currentSession.expiresAt()));
+        // Refresh the session if it has been active for longer than the refresh interval.
+        if(present.isAfter(currentSession.lastObservedAt().plus(SESSION_REFRESH_INTERVAL))) {
+            sessions.save(new Session(currentSession.tokenHash(), currentSession.userId(), currentSession.createdAt(), present, currentSession.expiresAt()));
         }
+
+        // Return the user associated with the session.
         return users.findById(currentSession.userId());
+    }
+
+    /**
+     * Ends the session of the provided token.
+     * @param token the token of the session to end
+     */
+    public void endSession(String token) {
+        // Delete the session if the token is valid.
+        if (token != null && !token.isBlank()) {
+            sessions.deleteByTokenHash(Tokens.hash(token));
+        }
+    }
+
+    /**
+     * Ends all sessions for the provided user.
+     * @param userId the ID of the user whose sessions to end
+     */
+    public void endAllSessions(long userId) {
+        sessions.deleteByUserId(userId);
+    }
+
+    /**
+     * Ends all expired sessions.
+     */
+    @Scheduled(fixedRate = 60, timeUnit = TimeUnit.MINUTES)
+    public void endExpiredSessions() {
+        // Get the current time to check the sessions' expiration.
+        Instant present = clock.instant();
+
+        // Delete all sessions that are no longer active.
+        sessions.deleteIf(session -> !isActive(session, present));
+    }
+
+    /**
+     * Checks if the session is active in the current instant.
+     * @param session the session to check
+     * @param present the current instant
+     * @return true if the session is active, false otherwise
+     */
+    private boolean isActive(Session session, Instant present) {
+        // Check if the session has not expired and has been active within the refresh interval.
+        return present.isBefore(session.expiresAt())
+                && present.isBefore(session.lastObservedAt().plus(SESSION_REFRESH_INTERVAL));
     }
 }

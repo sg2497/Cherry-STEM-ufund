@@ -29,7 +29,7 @@ public class User {
 
     // The security question of the user.
     @JsonProperty("question")
-    private String question;
+    private Question question;
 
     // The hashed answer to the security question of the user.
     @JsonProperty("answerHash")
@@ -158,7 +158,7 @@ public class User {
      * Returns the security question of the user.
      * @return the security question of the user
      */
-    public String getQuestion() {
+    public Question getQuestion() {
         return question;
     }
 
@@ -166,7 +166,7 @@ public class User {
      * Sets the security question of the user.
      * @param question the security question of the user
      */
-    public void setQuestion(String question) {
+    public void setQuestion(Question question) {
         this.question = question;
     }
 

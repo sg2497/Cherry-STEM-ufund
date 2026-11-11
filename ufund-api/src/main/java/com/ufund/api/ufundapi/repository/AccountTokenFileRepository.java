@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.repository;
 
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +22,15 @@ public class AccountTokenFileRepository extends JsonListFile<AccountToken> {
         super(filename, objectMapper, AccountToken.class);
     }
 
+    /**
+     * Finds an account token by its token hash.
+     * @param tokenHash the token hash used to find the account token
+     * @return the account token with the given token hash, if found
+     */
+    public synchronized Optional<AccountToken> findByTokenHash(String tokenHash) {
+        return items.stream().filter(t -> t.tokenHash().equals(tokenHash)).findFirst();
+    }
+    
     /**
      * Saves an account token.
      * @param token the account token to save
