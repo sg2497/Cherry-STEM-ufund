@@ -1,9 +1,12 @@
 package com.ufund.api.ufundapi.service;
+import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
+
+import com.ufund.api.ufundapi.entity.Alert.NeedStatus;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.User;
-import java.util.Optional;
-import java.util.Map;
 
 /**
  * Service class for managing baskets in the application.
@@ -13,11 +16,13 @@ import java.util.Map;
 public class BasketService {
     private final UserService userService;
     private final NeedService needService;
+    private final AlertService alertService;
 
     // Initializes BasketService with a given UserService and NeedService
-    public BasketService(UserService userService, NeedService needService) {
+    public BasketService(UserService userService, NeedService needService, AlertService alertService) {
         this.userService = userService;
         this.needService = needService;
+        this.alertService = alertService;
     }
 
     // Created enums for different conditions that the basket could be in on actions
@@ -39,7 +44,30 @@ public class BasketService {
         if (quantity <= 0 || quantity > need.get().getQuantity()) {
             return Condition.QUANTITY_ERROR;
         }
+
+        // Check whether user already has this Need
+        boolean alreadySubscribed = userService
+        .getBasket(user.get())
+        .containsKey(needId);
+
         userService.addToBasket(userId, needId, quantity);
+
+    // Increment only for new subscribers
+        if (!alreadySubscribed) {
+            need.get().incrementSubscribers();
+        }
+
+        need.get().addcurrentQuantity(quantity);
+        if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
+            String msg = needId+"in your basket is in Surplus";
+            alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
+
+        }
+        else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
+            String msg = needId+"in your basket is fulfilled";
+            alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
+        }
+
         return Condition.CLEAR; 
     }
 

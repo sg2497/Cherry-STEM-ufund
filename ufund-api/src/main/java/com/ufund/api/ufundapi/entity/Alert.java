@@ -68,15 +68,15 @@ public class Alert{
     }
 
     @Override
-    public boolean equals(Object other){
-        if ((other instanceof Alert)){
-            return false;
-        }
-        Alert newAlert = new (Alert) other;
-
-        if (this.id == newAlert.id){
+    public boolean equals(Object other) {
+        if (this == other) {
             return true;
         }
-        return false;
+
+        if (!(other instanceof Alert alert)) {
+            return false;
+        }
+
+        return this.id == alert.id;
     }
 }

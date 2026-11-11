@@ -1,107 +1,191 @@
+
 package com.ufund.api.ufundapi.entity;
+
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import java.util.List;
-import java.util.ArrayList;
+
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * The unit test space for the FundingBasket class
- *
- * @author Cameron Mock
- */
 @Tag("Entity")
 public class AlertTableTests {
-    
-    @Test
-    public void constructor_empty_success(){
-        int expectedSize = 0;
 
+    @Test
+    public void constructor_empty_success() {
         AlertTable table = new AlertTable();
 
-        assertEquals(expectedSize, table.getMap().size());
+        assertEquals(0, table.getMap().size());
     }
 
     @Test
-    public void constructor_full_success(){
-        HashMap<Long,Set<Alert>> Table = new HashMap<>();
-        Set<Alert> Set1 = new Set<>();
-        Set<Alert> Set2 = new Set<>();
+    public void constructor_full_success() {
+        HashMap<Long, Set<Alert>> alerts = new HashMap<>();
 
-        Alert alert1 = new Alert(Alert.PRICE_CHANGE,"hi",1L,4);
-        Alert alert2 = new Alert(Alert.PRICE_CHANGE,"bye",2L,4);
+        Set<Alert> set1 = new HashSet<>();
+        Set<Alert> set2 = new HashSet<>();
 
-        Set1.add(alerts1);
-        Set2.add(alerts2);
+        Alert alert1 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "hi", 1L, 4
+        );
 
-        Table.put(0L,Set1);
-        Table.put(1L,Set2);
+        Alert alert2 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "bye", 2L, 4
+        );
 
-        FundingBasket basket = new AlertTable(Table);
+        set1.add(alert1);
+        set2.add(alert2);
 
-        assertEquals(Table, basket.getMap());
+        alerts.put(0L, set1);
+        alerts.put(1L, set2);
+
+        AlertTable table = new AlertTable(alerts);
+
+        assertEquals(alerts, table.getMap());
+        assertEquals(2, table.getMap().size());
     }
 
     @Test
-    public void add_valid_success(){
-        FundingBasket basket = new FundingBasket();
-        basket.addNeed(0, 10);
+    public void add_valid_success() {
+        AlertTable table = new AlertTable();
 
-        assertTrue(basket.getBasketNeeds().containsKey(0L));
-    }
+        Alert alert = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Price changed", 1L, 4
+        );
 
-    @Test 
-    public void add_duplicate_success(){
-        int expectedSize = 1;
-        FundingBasket basket = new FundingBasket();
-        basket.addNeed(5, 10);
-        basket.addNeed(5, 10);
+        table.addAlert(10L, alert);
 
-        assertEquals(expectedSize, basket.getBasketNeeds().size());
+        assertTrue(table.getMap().containsKey(10L));
+        assertTrue(table.getAlerts(10L).contains(alert));
     }
 
     @Test
-    public void remove_success(){
-        HashMap<Long, Long> needIds = new HashMap<>();
-        needIds.put(0L, 0L);
-        needIds.put(1L, 1L);
-        needIds.put(2L, 2L);
-        needIds.put(3L, 3L);
-        FundingBasket basket = new FundingBasket(needIds);
-        basket.removeNeed(2);
+    public void add_multiple_alerts_same_need_success() {
+        AlertTable table = new AlertTable();
 
-        assertFalse(basket.getBasketNeeds().containsKey(2L));
-        HashMap<Long, Long> expected = new HashMap<>();
-        expected.put(0L, 0L);
-        expected.put(1L, 1L);
-        expected.put(3L, 3L);
-        assertEquals(expected, basket.getBasketNeeds());
+        Alert alert1 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "First alert", 1L, 4
+        );
+
+        Alert alert2 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Second alert", 2L, 4
+        );
+
+        table.addAlert(10L, alert1);
+        table.addAlert(10L, alert2);
+
+        assertEquals(2, table.getAlerts(10L).size());
+        assertTrue(table.getAlerts(10L).contains(alert1));
+        assertTrue(table.getAlerts(10L).contains(alert2));
     }
 
     @Test
-    public void remove_invalid_success(){
-        HashMap<Long, Long> needIds = new HashMap<>();
-        needIds.put(0L, 0L);
-        needIds.put(1L, 1L);
-        needIds.put(2L, 2L);
-        needIds.put(3L, 3L);
-        FundingBasket basket = new FundingBasket(needIds);
-        basket.removeNeed(5);
+    public void add_duplicate_success() {
+        AlertTable table = new AlertTable();
 
-        assertEquals(needIds, basket.getBasketNeeds());
+        Alert alert = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Price changed", 1L, 4
+        );
+
+        table.addAlert(10L, alert);
+        table.addAlert(10L, alert);
+
+        assertEquals(1, table.getAlerts(10L).size());
     }
 
-    @Test 
-    public void clear_success(){
-        HashMap<Long, Long> needIds = new HashMap<>();
-        needIds.put(0L, 0L);
-        needIds.put(1L, 1L);
-        needIds.put(2L, 2L);
-        FundingBasket basket = new FundingBasket(needIds);
-        basket.clear();
+    @Test
+    public void getAlerts_success() {
+        AlertTable table = new AlertTable();
 
-        assertEquals(0, basket.getBasketNeeds().size());
+        Alert alert = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Price changed", 1L, 4
+        );
+
+        table.addAlert(10L, alert);
+
+        Set<Alert> result = table.getAlerts(10L);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertTrue(result.contains(alert));
+    }
+
+    @Test
+    public void getAlerts_invalid_success() {
+        AlertTable table = new AlertTable();
+
+        assertNull(table.getAlerts(999L));
+    }
+
+    @Test
+    public void remove_success() {
+        AlertTable table = new AlertTable();
+
+        Alert alert1 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "First", 1L, 4
+        );
+
+        Alert alert2 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Second", 2L, 4
+        );
+
+        table.addAlert(10L, alert1);
+        table.addAlert(20L, alert2);
+
+        table.removeAlerts(10L);
+
+        assertFalse(table.getMap().containsKey(10L));
+        assertTrue(table.getMap().containsKey(20L));
+    }
+
+    @Test
+    public void remove_invalid_success() {
+        AlertTable table = new AlertTable();
+
+        Alert alert = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "First", 1L, 4
+        );
+
+        table.addAlert(10L, alert);
+
+        table.removeAlerts(999L);
+
+        assertEquals(1, table.getMap().size());
+        assertTrue(table.getAlerts(10L).contains(alert));
+    }
+
+    @Test
+    public void clear_success() {
+        AlertTable table = new AlertTable();
+
+        Alert alert1 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "First", 1L, 4
+        );
+
+        Alert alert2 = new Alert(
+            Alert.NeedStatus.PRICE_CHANGE, "Second", 2L, 4
+        );
+
+        table.addAlert(10L, alert1);
+        table.addAlert(20L, alert2);
+
+        table.clear();
+
+        assertEquals(0, table.getMap().size());
+        assertNull(table.getAlerts(10L));
+        assertNull(table.getAlerts(20L));
+    }
+
+    @Test
+    public void nextId_success() {
+        AlertTable table = new AlertTable();
+
+        long firstId = table.nextId();
+        long secondId = table.nextId();
+
+        assertEquals(firstId + 1, secondId);
     }
 }

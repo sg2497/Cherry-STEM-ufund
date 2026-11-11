@@ -2,6 +2,8 @@ package com.ufund.api.ufundapi.service;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
+import com.ufund.api.ufundapi.service.AlertService;
+
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -27,12 +29,16 @@ public class NeedServiceTest {
 
     private NeedService needService;
     private NeedRepository needRepositoryMock;
+    
+    private AlertService alertServiceMock;
     private List<Need> testNeeds;
 
     @BeforeEach
     public void beforeEach() {
         needRepositoryMock = mock(NeedRepository.class);
-        needService = new NeedService(needRepositoryMock);
+        
+        alertServiceMock = mock(AlertService.class);
+        needService = new NeedService(needRepositoryMock,alertServiceMock);
 
         // Fixed IDs: an unstubbed mock's nextId() returns 0 for every call,
         // which would give all three needs the same ID.

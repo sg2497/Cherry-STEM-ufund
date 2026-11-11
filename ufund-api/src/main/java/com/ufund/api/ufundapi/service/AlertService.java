@@ -19,18 +19,16 @@ public class AlertService {
     
     private final Object lock = new Object();
     private AlertTable alertTable;
-    private final NeedService needService;
 
-    public AlertService(NeedService needService) {
+    public AlertService() {
         this.alertTable = new AlertTable();
-        this.needService = needService;
     }
 
-    public void addAlert(Need need,NeedStatus status){
+    public void addAlert(Need need,NeedStatus status,String msg){
         synchronized (lock) {
         Long needId = need.getId();
         Long id = alertTable.nextId();
-        Alert newAlert = new Alert(status,null,id,need.getSubscribers());
+        Alert newAlert = new Alert(status,msg,id,need.getSubscribers());
         alertTable.addAlert(needId,newAlert);
         }
     }

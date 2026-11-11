@@ -25,6 +25,7 @@ import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.repository.UserRepository;
 import com.ufund.api.ufundapi.service.BasketService;
 import com.ufund.api.ufundapi.service.UserService;
+import com.ufund.api.ufundapi.service.AlertService;
 import com.ufund.api.ufundapi.service.BasketService.Condition;
 
 @Tag ("API-layer")
@@ -33,6 +34,8 @@ public class UserControllerTest {
     private UserService userServiceMOCK;
     private UserRepository userRepositoryMOCK;
     private BasketService basketServiceMOCK;
+    
+    private AlertService alertServiceMock;
 
     private LoginRequest loginRequest;
     private LoginResponse loginResponse;
@@ -48,7 +51,8 @@ public class UserControllerTest {
         userRepositoryMOCK = mock(UserRepository.class);
         userServiceMOCK = mock(UserService.class);
         basketServiceMOCK = mock(BasketService.class);
-        userController = new UserController(userServiceMOCK, basketServiceMOCK);
+        alertServiceMock = mock(AlertService.class);
+        userController = new UserController(userServiceMOCK, basketServiceMOCK, alertServiceMock);
 
         user = new User("PNThrop", 0, Role.HELPER);
         basket = new FundingBasket();

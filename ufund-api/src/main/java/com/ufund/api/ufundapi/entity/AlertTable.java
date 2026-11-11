@@ -31,7 +31,7 @@ public class AlertTable{
     public void removeAlerts(long Id){
         alerts.remove(Id);
     }
-
+    
      public void clear(){
         alerts.clear();
     }

@@ -94,9 +94,10 @@ public class NeedService {
             need.setType(type);
 
             boolean costChanged = Double.compare(need.getCost(), cost) != 0;
-
+            Long needId = found.get().getId();
             if (costChanged) {
-                alertService.addAlert(need, NeedStatus.PRICE_CHANGE);
+                String msg = "Need ID:"+needId+" in your basket has changed in price";
+                alertService.addAlert(need, NeedStatus.PRICE_CHANGE, msg);
             }
 
             // Update need in repository and return updated need
