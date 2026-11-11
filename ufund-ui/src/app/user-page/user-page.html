@@ -16,10 +16,10 @@
                         <p class = needType>{{need.type}}</p>
                         <h2 class = needName>{{need.name}}</h2>
                         <p class = needAttributes>
-                            <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" (keydown)="checkValid($event)" (blur)="need.quantity = setMin(need.quantity,1)"/>
+                            <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.quantity" (keydown)="checkValid($event)" (blur)="need.quantity = clamp(need.quantity,1, 10000)"/>
                              Needed | 
                              $
-                             <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" (keydown)="checkValid($event)" (blur)="need.cost = setMin(need.cost,1)"/>
+                             <input class = editInput type="number" min=1 max=1000 oninput="this.value = this.value.replace(/[^0-9]/g, '');" required [(ngModel)]="need.cost" (keydown)="checkValid($event)" (blur)="need.cost = clamp(need.cost,1, 10000)"/>
                               Each
                         </p> 
                     }
@@ -28,7 +28,7 @@
                         aria-valuemin="0" aria-valuemax="100"
                         [attr.aria-valuenow]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
 
-                        <div class="progress-fill" [class.over]="need.currentQuantity" 
+                        <div class="progress-fill" [class.over]="need.currentQuantity > need.quantity" 
                             [style.width.%]="Math.min(100, (need.currentQuantity/need.quantity) * 100)">
                         </div>
                     </div>

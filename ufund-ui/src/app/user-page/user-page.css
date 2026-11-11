@@ -127,7 +127,7 @@
 }
 
 .progress-fill.over { 
-    background: var(--buttonColor); 
+    background: var(--fullfilled); 
 }
 
 .progress-text { 

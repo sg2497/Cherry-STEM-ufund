@@ -144,10 +144,9 @@ export class UserPage implements OnInit {
     }
   }
 
-  setMin(value: number | null, min: number): number {
-    if (value === null || isNaN(value)) {
-      return min;
-    }
-    return Math.max(value, min);
+  clamp(value: number | null, min: number, max: number): number {
+    const n = Number(value);
+    if (isNaN(n)) return min;
+    return Math.min(Math.max(n, min), max);
   }
 }
