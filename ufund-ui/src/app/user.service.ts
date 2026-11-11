@@ -1,6 +1,7 @@
 import { Service, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, finalize, map, of, switchMap, tap } from 'rxjs';
+import { User } from './user';
 
 const API = 'http://localhost:8080';
 
@@ -89,4 +90,9 @@ export class UserService {
     this.username.set(user?.username ?? null);
     this.role.set(user?.role ?? null);
   }
+
+  getUsers(): Observable<User[]> {
+      return this.http.get<User[]>(`${API}/users/helpers`);
+  }
+  
 }
