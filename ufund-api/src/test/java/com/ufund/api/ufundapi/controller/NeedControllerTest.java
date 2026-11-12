@@ -30,8 +30,6 @@ public class NeedControllerTest {
     private NeedService needServiceMock;
     private NeedRepository needRepositoryMock;
 
-
-
     /**
      * Before each test create a new controller and 
      * inject it into a mock service
@@ -44,8 +42,6 @@ public class NeedControllerTest {
     }
 
 
-
-    /*Testing Create*/
 
     @Test 
     public void create_success(){
@@ -86,8 +82,6 @@ public class NeedControllerTest {
     }
 
 
-
-    /*Testing search*/
     @Test
     public void search_null_success() {
         // Setup
@@ -149,7 +143,6 @@ public class NeedControllerTest {
         assertEquals(subset, response.getBody());
     }
 
-    /*Testing update*/
     @Test
     public void update_validParameters_ok() {
         // Setup
@@ -187,7 +180,6 @@ public class NeedControllerTest {
     }
 
 
-    /*Testing delete*/
     @Test
     public void delete_existingId_ok() {
         // Setup
@@ -250,5 +242,59 @@ public class NeedControllerTest {
         ResponseEntity<List<Need>> response = needController.list();
         assertEquals(new ArrayList<Need>(), response.getBody());
         assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+    @Test
+    public void create_blankName() {
+        // Setup
+        Need need = new Need("   ", 15.0, 6L, "tech", 0L);
+
+        // Invoke
+        ResponseEntity<Need> response = needController.create(need);
+
+        // Check
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void create_negativeCost() {
+        // Setup
+        Need need = new Need("Breadboard", -1.0, 6L, "tech", 0L);
+
+        // Invoke
+        ResponseEntity<Need> response = needController.create(need);
+
+        // Check
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void create_zeroQuantity() {
+        // Setup
+        Need need = new Need("Breadboard", 15.0, 0L, "tech", 0L);
+
+        // Invoke
+        ResponseEntity<Need> response = needController.create(need);
+
+        // Check
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void create_serviceException() {
+        // Setup
+        Need need = new Need("Breadboard", 15.0, 6L, "tech", 0L);
+
+        when(needServiceMock.create(
+                need.getName(),
+                need.getCost(),
+                need.getQuantity(),
+                need.getType()))
+            .thenThrow(new RuntimeException());
+
+        // Invoke
+        ResponseEntity<Need> response = needController.create(need);
+
+        // Check
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 }
