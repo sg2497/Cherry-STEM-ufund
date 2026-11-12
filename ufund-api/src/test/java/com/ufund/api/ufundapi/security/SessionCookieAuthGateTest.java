@@ -49,15 +49,13 @@ public class SessionCookieAuthGateTest {
 
     @AfterEach
     public void afterEach() {
-        // The security context is thread-local, so don't let one test's login leak into the next
+        // The security context is thread-local
         SecurityContextHolder.clearContext();
     }
 
     private Cookie sessionCookie(String value) {
         return new Cookie(SessionCookies.SESSION_COOKIE_NAME, value);
     }
-
-    // ----- No usable cookie -----
 
     @Test
     public void doFilter_noCookies_continuesUnauthenticated() throws Exception {
@@ -97,8 +95,6 @@ public class SessionCookieAuthGateTest {
         assertNotNull(chain.getRequest());
         verify(sessionServiceMock, never()).findUserBySessionToken(anyString());
     }
-
-    // ----- Cookie present -----
 
     @Test
     public void doFilter_invalidToken_continuesUnauthenticated() throws Exception {
@@ -195,7 +191,7 @@ public class SessionCookieAuthGateTest {
 
     @Test
     public void doFilter_doesNotWriteToTheResponse() throws Exception {
-        // Setup: the gate only authenticates; deciding to reject is left to Spring Security
+        // Setup: 
         request.setCookies(sessionCookie("expired-or-made-up"));
         when(sessionServiceMock.findUserBySessionToken(anyString())).thenReturn(Optional.empty());
 

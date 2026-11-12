@@ -17,8 +17,6 @@ public class SessionCookiesTest {
         assertEquals("UFUND_SESSION", SessionCookies.SESSION_COOKIE_NAME);
     }
 
-    // ----- create -----
-
     @Test
     public void create_setsNameValueAndMaxAge() {
         // Setup
@@ -79,8 +77,6 @@ public class SessionCookiesTest {
         assertTrue(header.contains("SameSite=Strict"), header);
     }
 
-    // ----- clear -----
-
     @Test
     public void clear_hasEmptyValueAndZeroMaxAge() {
         // Invoke
@@ -94,7 +90,7 @@ public class SessionCookiesTest {
 
     @Test
     public void clear_keepsSameAttributesAsCreate() {
-        // The browser only replaces a cookie when the name, path and flags match, so clear() must match create()
+        // The browser only replaces a cookie when the name, path and flags match
         SessionCookies sessionCookies = new SessionCookies(true);
 
         // Invoke
