@@ -1,6 +1,7 @@
 import { Component, inject, signal, output } from '@angular/core';
 import { CupboardService } from '../cupboard.service';
 import { FormsModule } from '@angular/forms'; 
+import { FormControl, Validators } from '@angular/forms';
 
 @Component({
   imports: [FormsModule],
@@ -18,6 +19,12 @@ export class ManagerTools {
     {type: 'School Donations' },
     {type: 'Workshop Materials' },
     {type: 'Misc' }
+  ]);
+
+  cost = new FormControl<number | null>(null, [
+  Validators.required,
+  Validators.min(0),
+  Validators.pattern(/^\d+(\.\d{1,2})?$/)   // whole number, or up to 2 decimals
   ]);
 
   needCreated = output<void>();
@@ -50,6 +57,12 @@ export class ManagerTools {
       if (isNaN(costNumber) || isNaN(quantityNumber)) {
           this.error.set('Cost and quantity must be valid numbers');
           return;
+      }
+
+      // Check that cost has at most two decimal places
+      if (!/^\d+(\.\d{1,2})?$/.test(cost.value.trim())) {
+        this.error.set('Cost can have at most two decimal places');
+        return;
       }
       
       // Check if cost and quantity are greater than zero
