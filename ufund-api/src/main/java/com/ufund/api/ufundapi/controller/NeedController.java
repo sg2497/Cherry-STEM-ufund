@@ -21,12 +21,7 @@ import com.ufund.api.ufundapi.interceptor.RoleRequired;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.service.NeedService;
-import java.util.List;
-import java.util.Optional;
-import org.springframework.web.bind.annotation.RequestBody;
-
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
-
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/needs")
@@ -87,7 +82,7 @@ public class NeedController {
     @RoleRequired(Role.MANAGER)
     @PutMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> update(@PathVariable long id, @RequestBody Need need){
-        if(need.getCost() <= 0 || need.getQuantity() <= 0){
+        if(need.getCost() <= 0 || need.getQuantity() <= 0 || BigDecimal.valueOf(need.getCost()).scale() > 2){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         // Update need using name cost and quantity
@@ -142,7 +137,7 @@ public class NeedController {
     @PostMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<Need> create(@RequestBody Need need){
     try {
-        if(need.getName() == null || need.getName().isBlank() || need.getCost() < 0 || need.getQuantity() < 1){
+        if(need.getName() == null || need.getName().isBlank() || need.getCost() < 0 || need.getQuantity() < 1 || BigDecimal.valueOf(need.getCost()).scale() > 2){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         Optional<Need> createdNeed = needService.create(need.getName(), need.getCost(), need.getQuantity(), need.getType());

@@ -103,13 +103,32 @@ export class UserPage implements OnInit {
 
   
   /**
-   * Updates an existing need in the cupboard.
-   * @param need | The need object containing updated information.
-   */
-  updateNeed(need: Need): void{
-    this.cupboardService.updateNeed(need)
-      .subscribe(() => this.getNeeds());
+ * Validates the edited cost, then saves the need and leaves edit mode.
+ * @param need | The need being edited.
+ */
+saveNeed(need: Need): void {
+  if (!/^\d+(\.\d{1,2})?$/.test(String(need.cost)) || need.cost <= 0) {
+    this.error.set('Cost must be greater than zero with at most two decimal places');
+    return;   // stay in edit mode
   }
+  this.error.set(null);
+  this.toggleEdit(need);
+  this.updateNeed(need);
+}
+
+/**
+ * Updates an existing need in the cupboard.
+ * @param need | The need object containing updated information.
+ */
+updateNeed(need: Need): void {
+  this.cupboardService.updateNeed(need).subscribe({
+    next: () => this.getNeeds(),
+    error: () => {
+      this.error.set('The need could not be updated.');
+      this.getNeeds();   // put the real values back on the card
+    }
+  });
+}
 
   /**
    * Adds a need, via Id and specified quantity, to a helper's funding basket, ensuring the quantity is valid before attempting to add.

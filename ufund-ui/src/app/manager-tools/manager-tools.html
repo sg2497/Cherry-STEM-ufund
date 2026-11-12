@@ -5,7 +5,7 @@
     <h4>Create Need</h4>
     <div id = createQueries>
         <div class = inputQuery>Name: <input class = query type="text" #needName placeholder="Need Name"></div>
-        <div class = inputQuery>Cost: <input class = query type="text" #needCost placeholder="Cost"></div>
+        <div class = inputQuery>Cost: <input class = query type="number" step="0.01" min="0" #needCost placeholder="Cost"></div>
         <div class = inputQuery>Quantity: <input class = query type="text" #needQuant placeholder="Quantity"></div>
         <div class = inputQuery>Type: 
             <select class = query id="city-select" [(ngModel)]="selectedType">

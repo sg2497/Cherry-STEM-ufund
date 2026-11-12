@@ -17,7 +17,7 @@
 @for (item of items(); track item.need!.id) {
   <div class="need">
     <p class = attribute>{{ item.need!.name }} x {{item.quantity}}</p>
-    <p id = attribute>${{ item.need!.cost * item.quantity }}</p>
+    <p id = attribute>{{ item.need!.cost * item.quantity | currency: 'USD' }}</p>
     <button id = delete (click)="basketService.removeFromBasket(item.need!.id).subscribe()">Remove</button>
   </div>
 } @empty {
@@ -27,7 +27,7 @@
 @if (error()) { <p class="error">{{ error() }}</p> }
 <h4 id = anonymous>Check box to donate anonymously <input type="checkbox"  [(ngModel)]="anonymous"></h4>
 <div id="checkout">
-  <p id = total>Total: ${{ total() }}</p>
+  <p id = total>Total: {{ total() | currency: 'USD' }}</p>
   <button id = checkoutButton (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
 </div>
 </div> 
