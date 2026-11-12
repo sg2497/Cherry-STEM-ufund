@@ -8,7 +8,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 
 /** Creates secure random tokens that are hashed and salted. */
-// Info: Salted tokens have a unique salt (string of characters) added to each token before hashing (so passowrds that are the same don't have the same Hash).
+// FYI: Salted tokens have a unique salt (string of characters) added to each token before hashing (so passowrds that are the same don't have the same Hash).
 public final class Tokens {
     private static final SecureRandom RANDOM = new SecureRandom();
 

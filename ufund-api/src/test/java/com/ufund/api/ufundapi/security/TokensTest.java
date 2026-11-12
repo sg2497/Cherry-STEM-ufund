@@ -14,14 +14,12 @@ import org.junit.jupiter.api.Test;
 @Tag("Security-layer")
 public class TokensTest {
 
-    // ----- newToken -----
-
     @Test
     public void newToken_isUrlSafeBase64WithoutPadding() {
         // Invoke
         String token = Tokens.newToken();
 
-        // Analyze: 32 random bytes encode to 43 URL-safe Base64 characters with no '=' padding
+        // Analyze: 
         assertEquals(43, token.length());
         assertTrue(token.matches("[A-Za-z0-9_-]{43}"), "Token should only contain URL-safe characters: " + token);
     }
@@ -42,7 +40,6 @@ public class TokensTest {
 
     @Test
     public void hash_matchesKnownSha256Value() {
-        // SHA-256 of "abc" is a published test vector
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", Tokens.hash("abc"));
     }
 
@@ -88,17 +85,13 @@ public class TokensTest {
         assertThrows(NullPointerException.class, () -> Tokens.hash(null));
     }
 
-    // ----- constructor -----
-
     @Test
     public void constructor_isPrivate() throws Exception {
         // Setup
         Constructor<Tokens> constructor = Tokens.class.getDeclaredConstructor();
 
-        // Analyze: Tokens is a utility class and should not be instantiated
+        // Analyze: Token not instantiated
         assertTrue(Modifier.isPrivate(constructor.getModifiers()));
-
-        // Still call it once so the line counts as covered
         constructor.setAccessible(true);
         assertNotNull(constructor.newInstance());
     }

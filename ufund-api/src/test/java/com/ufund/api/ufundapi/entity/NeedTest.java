@@ -154,4 +154,72 @@ public class NeedTest {
 
         assertEquals("Need [Black_Book]", Need.toString());
     }
+    @Test
+    public void getCurrentQuantity_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+
+        assertEquals(0L, need.getcurrentQuantity());
+    }
+
+    @Test
+    public void addCurrentQuantity_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+
+        need.addcurrentQuantity(10L);
+
+        assertEquals(10L, need.getcurrentQuantity());
+    }
+
+    @Test
+    public void setCurrentQuantity_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+
+        need.setcurrentQuantity(15L);
+
+        assertEquals(15L, need.getcurrentQuantity());
+    }
+
+    @Test
+    public void subtractCurrentQuantity_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+        need.setcurrentQuantity(20L);
+
+        need.subtractcurrentQuantity(-5L);
+
+        assertEquals(15L, need.getcurrentQuantity());
+    }
+
+    @Test
+    public void getSubscribers_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+
+        assertEquals(0, need.getSubscribers());
+    }
+
+    @Test
+    public void incrementSubscribers_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+
+        need.incrementSubscribers();
+
+        assertEquals(1, need.getSubscribers());
+    }
+
+    @Test
+    public void decrementSubscribers_success() {
+        Need need = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+        need.incrementSubscribers();
+
+        need.decrementSubscribers();
+
+        assertEquals(0, need.getSubscribers());
+    }
+
+    @Test
+    public void equals_sameId_true() {
+        Need need1 = new Need("Black_Book", 30.00, 40L, "Books", 1L);
+        Need need2 = new Need("Different_Book", 50.00, 60L, "Different", 1L);
+
+        assertEquals(need1, need2);
+    }
 }

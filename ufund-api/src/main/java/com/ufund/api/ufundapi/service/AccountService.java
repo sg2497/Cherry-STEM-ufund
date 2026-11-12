@@ -94,7 +94,7 @@ public class AccountService {
                 return RegisterResult.USERNAME_TAKEN;
             }
             if (users.findByEmail(cleanEmail).isPresent()) {
-                // Same answer as a new account, so nobody can probe which emails are registered
+                // Same answer as a new account
                 emailService.send(cleanEmail, "U-Fund registration attempt",
                     "Someone tried to create a U-Fund account with this email address, which already has one.\n\n"
                     + "If that was you, sign in, or use \"Forgot password\" on the sign-in page.\n"
