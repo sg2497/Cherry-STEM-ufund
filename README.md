@@ -53,6 +53,8 @@ Stopping:
 Document any known bug or nuisance.
 If any shortcomings, make clear what these are and where they are located.
 
+There is no way to restore deleted needs
+
 ## How to test it
 
 The Maven build script provides hooks for run unit tests and generate code coverage
