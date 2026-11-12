@@ -161,7 +161,8 @@ public class NeedService {
      */
     public Optional<Need> create(String name, double cost, Long quantity, String type) {
         synchronized (lock){
-            if (needRepository.findAll().stream().anyMatch(n -> n.getName().equalsIgnoreCase(name))) {
+            if (needRepository.findAll().stream().anyMatch(n -> n.getName().equalsIgnoreCase(name)
+            && String.valueOf(n.getType()).equalsIgnoreCase(String.valueOf(type)))) {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
