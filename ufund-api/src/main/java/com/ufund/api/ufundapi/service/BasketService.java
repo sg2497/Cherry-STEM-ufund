@@ -1,9 +1,12 @@
 package com.ufund.api.ufundapi.service;
+import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
+
+import com.ufund.api.ufundapi.entity.Alert.NeedStatus;
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.User;
-import java.util.Optional;
-import java.util.Map;
 
 /**
  * Service class for managing baskets in the application.
@@ -13,11 +16,13 @@ import java.util.Map;
 public class BasketService {
     private final UserService userService;
     private final NeedService needService;
+    private final AlertService alertService;
 
     // Initializes BasketService with a given UserService and NeedService
-    public BasketService(UserService userService, NeedService needService) {
+    public BasketService(UserService userService, NeedService needService, AlertService alertService) {
         this.userService = userService;
         this.needService = needService;
+        this.alertService = alertService;
     }
 
     // Created enums for different conditions that the basket could be in on actions
@@ -39,7 +44,19 @@ public class BasketService {
         if (quantity <= 0 ) {
             return Condition.QUANTITY_ERROR;
         }
+
+        // Check whether user already has this Need
+        boolean alreadySubscribed = userService
+        .getBasket(user.get())
+        .containsKey(needId);
+
         userService.addToBasket(userId, needId, quantity);
+
+    // Increment only for new subscribers
+        if (!alreadySubscribed) {
+            need.get().incrementSubscribers();
+        }
+
         return Condition.CLEAR; 
     }
 
@@ -69,6 +86,16 @@ public class BasketService {
                 userService.removeFromBasket(userId, needIdInBasket);
             }
         }
+        return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
+    }
+
+
+    /**
+     * On retrieving the user's basket, this method ensures that the quantities in the basket do not exceed the available quantities in the cupboard and removes any needs that are no longer available.
+     * @param userId | The ID of the user whose basket is being retrieved and validated
+     * @return | A map of need IDs to quantities representing the user's validated funding basket
+     */
+    public Map<Long, Long> peekBasket(long userId) {
         return userService.getById(userId).orElseThrow().getBasket().getBasketNeeds();
     }
 

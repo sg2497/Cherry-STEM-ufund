@@ -4,6 +4,8 @@ import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.service.BasketService.Condition;
+import com.ufund.api.ufundapi.service.AlertService;
+
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -31,6 +33,8 @@ public class BasketServiceTest {
     private BasketService basketService;
     private UserService userServiceMock;
     private NeedService needServiceMock;
+    
+    private AlertService alertServiceMock;
 
     private User testHelper;
     private Need ipads;        // id 2, 10 needed
@@ -42,7 +46,9 @@ public class BasketServiceTest {
         // Initialize mocks and the service under test
         userServiceMock = mock(UserService.class);
         needServiceMock = mock(NeedService.class);
-        basketService = new BasketService(userServiceMock, needServiceMock);
+        
+        alertServiceMock = mock(AlertService.class);
+        basketService = new BasketService(userServiceMock, needServiceMock,alertServiceMock);
 
         // Create test data
         testHelper = new User("Helper1", 1L, Role.HELPER);
@@ -208,6 +214,22 @@ public class BasketServiceTest {
         assertEquals(Map.of(2L, 4L), basket);
     }
 
+    // ----- peekBasket ----
+
+    @Test
+    public void peekBasket() {
+        // Setup
+        testHelper.getBasket().addNeed(2L, 3L);
+        testHelper.getBasket().addNeed(1L, 5L);
+
+        // Invoke
+        Map<Long, Long> basket = basketService.peekBasket(1L);
+
+        // Analyze: nothing needed fixing, so no changes were made
+        assertEquals(Map.of(2L, 3L, 1L, 5L), basket);
+        verify(userServiceMock, never()).removeFromBasket(anyLong(), anyLong());
+        verify(userServiceMock, never()).addToBasket(anyLong(), anyLong(), anyLong());
+    }
 
     // ----- checkout -----
 

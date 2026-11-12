@@ -1,13 +1,14 @@
 package com.ufund.api.ufundapi.controller;
 
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
-
+import java.util.List;
 import java.util.Map;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
  
 import org.springframework.http.HttpStatus;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +23,10 @@ import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.interceptor.RoleRequired;
 import com.ufund.api.ufundapi.security.CurrentUser;
-import com.ufund.api.ufundapi.service.UserService;
+import com.ufund.api.ufundapi.service.AlertService;
 import com.ufund.api.ufundapi.service.BasketService;
 import com.ufund.api.ufundapi.service.ContributionService;
+import com.ufund.api.ufundapi.service.UserService;
 
 @RestController
 @RequestMapping("/users")
@@ -35,15 +37,17 @@ import com.ufund.api.ufundapi.service.ContributionService;
 public class UserController {
     private final UserService userService;
     private final BasketService basketService;
+    private final AlertService alertService;
     private final ContributionService contributionService;
 
     /**
      * Constructs the UserController with the given UserService.
      * @param userService used to log users in and out
      */
-    public UserController(UserService userService, BasketService basketService, ContributionService contributionService) {
+    public UserController(UserService userService, BasketService basketService, ContributionService contributionService, AlertService alertService) {
         this.userService = userService;
         this.basketService = basketService;
+        this.alertService = alertService;
         this.contributionService = contributionService;
     }
 
@@ -87,6 +91,13 @@ public class UserController {
             case NEED_NOT_FOUND, USER_NOT_FOUND -> ResponseEntity.notFound().build();
             case QUANTITY_ERROR -> ResponseEntity.badRequest().build();
         };
+    }
+
+    @RoleRequired(Role.HELPER)
+    @GetMapping(value = "/alerts", produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<String>> getAlerts(@CurrentUser User user) {
+        long userId = user.getId();
+        return ResponseEntity.ok(alertService.getMessages(basketService.peekBasket(userId),userId));
     }
 
     @RoleRequired(Role.HELPER)

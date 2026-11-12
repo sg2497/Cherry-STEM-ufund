@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -25,6 +26,7 @@ import com.ufund.api.ufundapi.entity.User;
 import com.ufund.api.ufundapi.repository.UserRepository;
 import com.ufund.api.ufundapi.service.BasketService;
 import com.ufund.api.ufundapi.service.UserService;
+import com.ufund.api.ufundapi.service.AlertService;
 import com.ufund.api.ufundapi.service.BasketService.Condition;
 import com.ufund.api.ufundapi.controller.UserController.CheckoutRequest;
 import com.ufund.api.ufundapi.service.ContributionService;
@@ -36,6 +38,8 @@ public class UserControllerTest {
     private UserService userServiceMOCK;
     private UserRepository userRepositoryMOCK;
     private BasketService basketServiceMOCK;
+    
+    private AlertService alertServiceMOCK;
     private ContributionService contributionServiceMOCK;
 
     private BasketRequest basketRequest;
@@ -50,8 +54,9 @@ public class UserControllerTest {
         userRepositoryMOCK = mock(UserRepository.class);
         userServiceMOCK = mock(UserService.class);
         basketServiceMOCK = mock(BasketService.class);
+        alertServiceMOCK = mock(AlertService.class);
         contributionServiceMOCK = mock(ContributionService.class);
-        userController = new UserController(userServiceMOCK, basketServiceMOCK, contributionServiceMOCK);
+        userController = new UserController(userServiceMOCK, basketServiceMOCK, contributionServiceMOCK,alertServiceMOCK);
 
         user = new User("PNThrop", 0, Role.HELPER);
         basket = new FundingBasket();
@@ -106,6 +111,64 @@ public class UserControllerTest {
         assertEquals(basket.getBasketNeeds(), response.getBody());
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
+
+
+    @Test
+    public void getAlerts_success() {
+        User user = mock(User.class);
+        when(user.getId()).thenReturn(1L);
+
+        Map<Long, Long> basket = Map.of(10L, 2L, 20L, 1L);
+        List<String> messages = List.of(
+            "Price changed",
+            "Need fulfilled"
+        );
+
+        when(basketServiceMOCK.getBasket(1L)).thenReturn(basket);
+        when(alertServiceMOCK.getMessages(basket, 1L))
+            .thenReturn(messages);
+
+        ResponseEntity<List<String>> response =
+            userController.getAlerts(user);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(messages, response.getBody());
+    }
+
+    @Test
+    public void getAlerts_noAlerts_success() {
+        User user = mock(User.class);
+        when(user.getId()).thenReturn(1L);
+
+        Map<Long, Long> basket = Map.of(10L, 2L);
+
+        when(basketServiceMOCK.getBasket(1L)).thenReturn(basket);
+        when(alertServiceMOCK.getMessages(basket, 1L))
+            .thenReturn(List.of());
+
+        ResponseEntity<List<String>> response =
+            userController.getAlerts(user);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertTrue(response.getBody().isEmpty());
+    }
+
+    @Test
+    public void getAlerts_emptyBasket_success() {
+        User user = mock(User.class);
+        when(user.getId()).thenReturn(1L);
+
+        when(basketServiceMOCK.getBasket(1L)).thenReturn(Map.of());
+        when(alertServiceMOCK.getMessages(Map.of(), 1L))
+            .thenReturn(List.of());
+
+        ResponseEntity<List<String>> response =
+            userController.getAlerts(user);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertTrue(response.getBody().isEmpty());
+    }
+
 
     @Test 
     public void setBasketItemTest(){

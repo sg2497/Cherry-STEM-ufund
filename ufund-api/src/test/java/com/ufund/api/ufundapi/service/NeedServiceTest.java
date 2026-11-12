@@ -2,6 +2,8 @@ package com.ufund.api.ufundapi.service;
 
 import com.ufund.api.ufundapi.entity.Need;
 import com.ufund.api.ufundapi.repository.NeedRepository;
+import com.ufund.api.ufundapi.service.AlertService;
+
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -28,17 +30,21 @@ public class NeedServiceTest {
 
     private NeedService needService;
     private NeedRepository needRepositoryMock;
+    
+    private AlertService alertServiceMock;
     private ContributionService contributionServiceMock;
     private List<Need> testNeeds;
 
     @BeforeEach
     public void beforeEach() {
         needRepositoryMock = mock(NeedRepository.class);
+        
+        alertServiceMock = mock(AlertService.class);
         contributionServiceMock = mock(ContributionService.class);
 
         needService = new NeedService(
                 needRepositoryMock,
-                contributionServiceMock
+                contributionServiceMock,alertServiceMock
         );
 
         testNeeds = List.of(
