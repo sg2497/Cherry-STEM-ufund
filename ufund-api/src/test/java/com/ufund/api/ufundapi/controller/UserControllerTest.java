@@ -124,7 +124,7 @@ public class UserControllerTest {
             "Need fulfilled"
         );
 
-        when(basketServiceMOCK.getBasket(1L)).thenReturn(basket);
+        when(basketServiceMOCK.peekBasket(1L)).thenReturn(basket);
         when(alertServiceMOCK.getMessages(basket, 1L))
             .thenReturn(messages);
 
