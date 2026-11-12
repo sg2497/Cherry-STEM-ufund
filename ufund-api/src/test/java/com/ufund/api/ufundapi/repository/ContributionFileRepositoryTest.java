@@ -42,7 +42,7 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0);
+        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0, false);
         repository.save(contribution);
 
         // Invoke
@@ -74,9 +74,10 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        repository.save(new Contribution(repository.nextId(), 10L, 50.0));
-        repository.save(new Contribution(repository.nextId(), 20L, 25.0));
-        repository.save(new Contribution(repository.nextId(), 10L, 75.0));
+        repository.save(new Contribution(repository.nextId(), 10L, 50.0, false));
+        repository.save(new Contribution(repository.nextId(), 20L, 25.0, false));
+        repository.save(new Contribution(repository.nextId(), 10L, 75.0, true));
+        
 
         // Invoke
         List<Contribution> result = repository.findByUserId(10L);
@@ -92,7 +93,7 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        repository.save(new Contribution(repository.nextId(), 10L, 50.0));
+        repository.save(new Contribution(repository.nextId(), 10L, 50.0, false));
 
         // Invoke
         List<Contribution> result = repository.findByUserId(99L);
@@ -107,8 +108,8 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        repository.save(new Contribution(repository.nextId(), 10L, 50.0));
-        repository.save(new Contribution(repository.nextId(), 20L, 25.0));
+        repository.save(new Contribution(repository.nextId(), 10L, 50.0, false));
+        repository.save(new Contribution(repository.nextId(), 20L, 25.0, false));
 
         // Invoke
         List<Contribution> result = repository.findAll();
@@ -136,7 +137,7 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0);
+        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0, false);
 
         // Invoke
         Contribution result = repository.save(contribution);
@@ -152,7 +153,7 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0);
+        Contribution contribution = new Contribution(repository.nextId(), 10L, 50.0, false);
         repository.save(contribution);
 
         // Invoke
@@ -185,8 +186,8 @@ public class ContributionFileRepositoryTest {
         String filename = tempDir.resolve("contributions.json").toString();
         ContributionFileRepository repository = new ContributionFileRepository(filename);
 
-        repository.save(new Contribution(repository.nextId(), 10L, 50.0));
-        repository.save(new Contribution(repository.nextId(), 20L, 25.0));
+        repository.save(new Contribution(repository.nextId(), 10L, 50.0, false));
+        repository.save(new Contribution(repository.nextId(), 20L, 25.0, false));
 
         // Invoke
         ContributionFileRepository loadedRepository = new ContributionFileRepository(filename);

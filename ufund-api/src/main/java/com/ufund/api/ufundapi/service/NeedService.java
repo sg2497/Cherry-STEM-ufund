@@ -228,10 +228,8 @@ public class NeedService {
                         need.get(), need.get().getcurrentQuantity());
             }
 
-            // 3. Record the contribution if it is not anonymous
-            if (!anonymous) {
-                contributionService.recordContribution(userId, totalAmount);
-            }
+            contributionService.recordContribution(userId, totalAmount, anonymous);
+            
 
             return true;
         }

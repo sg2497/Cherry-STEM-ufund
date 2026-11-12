@@ -191,6 +191,20 @@ public class UserControllerTest {
         ResponseEntity<Void> response = userController.checkout(user, request);
         assertEquals(ResponseEntity.ok().build(), response);
     }
+    @Test
+    public void checkoutFailure() {
+        // Setup
+        CheckoutRequest request = new CheckoutRequest(false);
+
+        when(basketServiceMOCK.checkout(user.getId(), false))
+            .thenReturn(false);
+
+        // Invoke
+        ResponseEntity<Void> response = userController.checkout(user, request);
+
+        // Analyze
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+    }
 
         // ----- getHelperLeaderboard -----
 
@@ -326,5 +340,19 @@ public class UserControllerTest {
         assertEquals(50.0, response.getBody().get(0).totalContribution());
         assertEquals(1L, response.getBody().get(1).userId());
         assertEquals(10.0, response.getBody().get(1).totalContribution());
+    }
+    @Test
+    public void removeBasketItem_emptyBasket_success() {
+        // Setup
+        when(basketServiceMOCK.getBasket(user.getId()))
+            .thenReturn(Map.of());
+
+        // Invoke
+        ResponseEntity<Map<Long, Long>> response =
+            userController.removeBasketItem(user, need.getId());
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertTrue(response.getBody().isEmpty());
     }
 }

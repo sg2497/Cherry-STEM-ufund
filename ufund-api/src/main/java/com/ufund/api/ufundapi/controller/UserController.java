@@ -144,6 +144,16 @@ public class UserController {
                 helper.getUsername(),
                 total
             ));
+            
+            double anonymousTotal = totals.getOrDefault(-helper.getId(), 0.0);
+
+            if (anonymousTotal > 0) {
+                leaderboard.add(new HelperContribution(
+                    -helper.getId(),
+                    "Anonymous",
+                    anonymousTotal
+                ));
+            }
         }
 
         leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
