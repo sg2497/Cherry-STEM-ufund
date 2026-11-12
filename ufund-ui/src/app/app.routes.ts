@@ -81,4 +81,10 @@ export const routes: Routes = [
         path: '',
         redirectTo: 'CherrySTEM',
         pathMatch: 'full'
+    },
+
+    // Any URL that doesn't match a route above goes home
+    {
+        path: '**',
+        redirectTo: 'CherrySTEM'
     }];
