@@ -287,7 +287,7 @@ We have 12 user stories and all of them passed all of there acceptance criteria 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 
-![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint2.png) 
+![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint3.png) 
 
 We achieved 90% code coverage, which hits our goal. Our unit testing strategy entialed analyzing each method within each class, and seeing where response could differ based on the content and quality of given parameters. Due to the existence of our UserInterceptor class and it's importnace to authenticating HTTP Requests based on user tokens testing this class after implementation of SpringSecurity in Sprint 3 will be crucial. However, for this sprint we decided to not write any tests for our interceptors due to the time-consuming and complex nature of these tests. Examining the coverage report it can be seen that all layers have above 90% coverage besides the interceptor as adressed above. Now, we will look at each section's coverage in descending order.
 

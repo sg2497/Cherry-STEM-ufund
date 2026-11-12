@@ -120,7 +120,7 @@ public class AccountServiceTests {
         assertEquals(Role.HELPER, saved.getValue().getRole());
         assertFalse(saved.getValue().isEmailVerified());
         assertEquals("enc:jax", saved.getValue().getAnswer());
-        verify(emailServiceMock).send(eq("izzy@gmail.com"), eq("Confirm your U-Fund account"),
+        verify(emailServiceMock).send(eq("izzy@gmail.com"), eq("Confirm your CherrySTEM account"),
             contains("https://ufund.test/verify-email?token="));
 
 
@@ -209,6 +209,19 @@ public class AccountServiceTests {
         assertEquals(LoginStatus.BAD_CREDENTIALS, result.status());
         assertNull(result.user());
         verify(encoderMock).matches(eq(goodPassword), anyString());
+    }
+
+
+    // testing recovery question
+    @Test
+    public void getRecoveryQuestion_validToken_returnsQuestion() {
+        // get question
+        stubToken(AccountTokenType.RESET_PASSWORD, now.plusSeconds(60), 0);
+        Optional<Question> result = accountService.getRecoveryQuestion("abc");
+ 
+        // check response
+        assertTrue(result.isPresent());
+        assertSame(question, result.get());
     }
 
 }

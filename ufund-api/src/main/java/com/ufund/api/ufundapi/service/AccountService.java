@@ -95,13 +95,8 @@ public class AccountService {
             }
             if (users.findByEmail(cleanEmail).isPresent()) {
                 // Same answer as a new account
-<<<<<<< HEAD
-                emailService.send(cleanEmail, "U-Fund registration attempt",
-                    "Someone tried to create a U-Fund account with this email address, which already has one.\n\n"
-=======
                 emailService.send(cleanEmail, "CherrySTEM registration attempt",
                     "Someone tried to create a CherrySTEM account with this email address, which already has one.\n\n"
->>>>>>> f30d7feded5e443b98057b27528f3472019cbabc
                     + "If that was you, sign in, or use \"Forgot password\" on the sign-in page.\n"
                     + "If it wasn't you, you can ignore this email.");
                 return RegisterResult.OK;
