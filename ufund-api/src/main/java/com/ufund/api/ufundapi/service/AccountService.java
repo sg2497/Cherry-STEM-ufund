@@ -37,7 +37,7 @@ public class AccountService {
     private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_.-]{3,30}");
     private static final Pattern EMAIL = Pattern.compile("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
     private static final int MIN_PASSWORD_LENGTH = 12;
-    private static final int MAX_SECRET_BYTES = 72; // BCrypt reads at most 72 bytes
+    private static final int MAX_SECRET_BYTES = 72; 
 
     public enum RegisterResult { OK, USERNAME_TAKEN, INVALID }
     public enum LoginStatus { OK, BAD_CREDENTIALS, EMAIL_NOT_VERIFIED }
@@ -73,11 +73,9 @@ public class AccountService {
         this.passwordEncoder = passwordEncoder;
         this.frontendUrl = frontendUrl;
         this.clock = clock;
-        // Checked when a username doesn't exist, so a wrong username takes as long as a wrong password
+        // Checked when a username doesn't exist
         this.dummyHash = passwordEncoder.encode("not-a-real-password");
     }
-
-    // ----- Registration and confirmation -----
 
     /** Creates an unconfirmed helper account and emails a confirmation link. */
     public RegisterResult register(String username, String email, String password,
@@ -145,9 +143,7 @@ public class AccountService {
         }
     }
 
-    // ----- Login -----
-
-    /** Checks a username and password. Does not create the session; AuthController does. */
+    /** Checks a username and password. */
     public LoginResult login(String username, String password) {
         if (username == null || password == null || tooLongForBcrypt(password)) {
             return new LoginResult(LoginStatus.BAD_CREDENTIALS, null);
@@ -155,7 +151,7 @@ public class AccountService {
         Optional<User> found = users.findByUsername(username.trim());
         String storedHash = found.map(User::getPassword).orElse(null);
         if (storedHash == null) {
-            passwordEncoder.matches(password, dummyHash); // same work as a real check
+            passwordEncoder.matches(password, dummyHash); 
             return new LoginResult(LoginStatus.BAD_CREDENTIALS, null);
         }
         if (!passwordEncoder.matches(password, storedHash)) {
@@ -167,9 +163,8 @@ public class AccountService {
         return new LoginResult(LoginStatus.OK, found.get());
     }
 
-    // ----- Password recovery -----
 
-    /** Emails a recovery link if the email belongs to a confirmed account. Says nothing either way. */
+    /** Emails a recovery link if the email belongs to a confirmed account */
     public void requestPasswordReset(String email) {
         if (email == null) {
             return;
@@ -197,7 +192,7 @@ public class AccountService {
             .map(User::getQuestion);
     }
 
-    /** Sets a new password if the token is valid and the secret answer is correct. */
+    /** Sets a new password if the token is valid and the answer is correct. */
     public ResetResult resetPassword(String token, String answer, String newPassword) {
         synchronized (lock) {
             Optional<AccountToken> found = findValidToken(token, AccountTokenType.RESET_PASSWORD);
@@ -211,7 +206,7 @@ public class AccountService {
                 return ResetResult.INVALID_TOKEN;
             }
             if (!isStrongPassword(newPassword)) {
-                return ResetResult.WEAK_PASSWORD; // doesn't use up an attempt
+                return ResetResult.WEAK_PASSWORD; 
             }
             User user = maybeUser.get();
             if (!isValidAnswer(answer)
@@ -242,8 +237,6 @@ public class AccountService {
         tokens.deleteIf(t -> !now.isBefore(t.expiresAt()));
     }
 
-    // ----- Helpers -----
-
     private void sendVerificationEmail(User user) {
         String token = issueToken(user.getId(), AccountTokenType.VERIFY_EMAIL, VERIFY_EMAIL_TTL);
         emailService.send(user.getEmail(), "Confirm your U-Fund account",
@@ -253,7 +246,6 @@ public class AccountService {
             + "If you didn't create this account, ignore this email.");
     }
 
-    /** Replaces the user's earlier tokens of this type with a new one and returns the raw token. */
     private String issueToken(long userId, AccountTokenType type, Duration lifetime) {
         tokens.deleteByUserIdAndType(userId, type);
         String token = Tokens.newToken();
@@ -270,7 +262,6 @@ public class AccountService {
             .filter(t -> t.type() == type && now.isBefore(t.expiresAt()));
     }
 
-    /** " Fluffy  " and "fluffy" count as the same answer. */
     static String normalizeAnswer(String answer) {
         return answer.trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
     }
