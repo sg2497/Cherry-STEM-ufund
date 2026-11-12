@@ -95,8 +95,8 @@ public class AccountService {
             }
             if (users.findByEmail(cleanEmail).isPresent()) {
                 // Same answer as a new account
-                emailService.send(cleanEmail, "U-Fund registration attempt",
-                    "Someone tried to create a U-Fund account with this email address, which already has one.\n\n"
+                emailService.send(cleanEmail, "CherrySTEM registration attempt",
+                    "Someone tried to create a CherrySTEM account with this email address, which already has one.\n\n"
                     + "If that was you, sign in, or use \"Forgot password\" on the sign-in page.\n"
                     + "If it wasn't you, you can ignore this email.");
                 return RegisterResult.OK;
@@ -177,7 +177,7 @@ public class AccountService {
             }
             User user = found.get();
             String token = issueToken(user.getId(), AccountTokenType.RESET_PASSWORD, RESET_PASSWORD_TTL);
-            emailService.send(user.getEmail(), "Reset your U-Fund password",
+            emailService.send(user.getEmail(), "Reset your CherrySTEM password",
                 "We received a request to reset the password for " + user.getUsername() + ".\n\n"
                 + "Open this link within 30 minutes. You will need the answer to your secret question:\n"
                 + frontendUrl + "/reset-password?token=" + token + "\n\n"
@@ -223,9 +223,9 @@ public class AccountService {
             users.save(user);
             tokens.deleteByTokenHash(resetToken.tokenHash());
             sessionService.endAllSessions(user.getId()); // log out everywhere
-            emailService.send(user.getEmail(), "Your U-Fund password was changed",
+            emailService.send(user.getEmail(), "Your CherrySTEM password was changed",
                 "The password for " + user.getUsername() + " was just changed.\n\n"
-                + "If this wasn't you, reset your password right away and tell a U-Fund manager.");
+                + "If this wasn't you, reset your password right away and tell a CherrySTEM manager.");
             return ResetResult.OK;
         }
     }
@@ -239,8 +239,8 @@ public class AccountService {
 
     private void sendVerificationEmail(User user) {
         String token = issueToken(user.getId(), AccountTokenType.VERIFY_EMAIL, VERIFY_EMAIL_TTL);
-        emailService.send(user.getEmail(), "Confirm your U-Fund account",
-            "Welcome to U-Fund, " + user.getUsername() + ".\n\n"
+        emailService.send(user.getEmail(), "Confirm your CherrySTEM account",
+            "Welcome to CherrySTEM, " + user.getUsername() + ".\n\n"
             + "Confirm your email address within 24 hours by opening this link:\n"
             + frontendUrl + "/verify-email?token=" + token + "\n\n"
             + "If you didn't create this account, ignore this email.");
