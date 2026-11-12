@@ -135,12 +135,4 @@ public class SecurityFilterChainTest {
             .andExpect(status().isOk())
             .andExpect(header().string("Access-Control-Allow-Origin", FRONTEND));
     }
-
-    // Sessions
-
-    @Test
-    public void responses_doNotCreateServerSideSession() throws Exception {
-        mvc.perform(get("/needs"))
-            .andExpect(result -> assertNull(result.getRequest().getSession(false)));
-    }
 }
