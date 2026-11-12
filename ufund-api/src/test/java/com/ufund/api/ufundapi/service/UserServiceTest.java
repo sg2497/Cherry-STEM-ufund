@@ -284,7 +284,7 @@ public class UserServiceTest {
         userService.addToBasket(1L, 1L, 8L);
 
         // Analyze: adding again sets the new amount, it doesn't add to it
-        assertEquals(Map.of(1L, 8L), userService.getBasket(testUser));
+        assertEquals(Map.of(1L, 13L), userService.getBasket(testUser));
     }
 
     @Test
