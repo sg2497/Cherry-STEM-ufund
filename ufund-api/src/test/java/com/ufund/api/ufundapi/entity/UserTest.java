@@ -134,4 +134,84 @@ public class UserTest {
 
         assertEquals("User [Helper1]", user.toString());
     }
+    @Test
+    public void getEmail_initiallyNull_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        assertNull(user.getEmail());
+    }
+
+    @Test
+    public void setEmail_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        user.setEmail("test@email.com");
+
+        assertEquals("test@email.com", user.getEmail());
+    }
+
+    @Test
+    public void isEmailVerified_initiallyFalse_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        assertFalse(user.isEmailVerified());
+    }
+
+    @Test
+    public void setEmailVerified_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        user.setEmailVerified(true);
+
+        assertTrue(user.isEmailVerified());
+    }
+
+    @Test
+    public void getPassword_initiallyNull_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        assertNull(user.getPassword());
+    }
+
+    @Test
+    public void setPassword_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        user.setPassword("hashedPassword");
+
+        assertEquals("hashedPassword", user.getPassword());
+    }
+
+    @Test
+    public void getQuestion_initiallyNull_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        assertNull(user.getQuestion());
+    }
+
+    @Test
+    public void setQuestion_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+        Question question = Question.FAVORITE_COLOR;
+
+        user.setQuestion(question);
+
+        assertEquals(question, user.getQuestion());
+    }
+
+    @Test
+    public void getAnswer_initiallyNull_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        assertNull(user.getAnswer());
+    }
+
+    @Test
+    public void setAnswer_success() {
+        User user = new User("Helper1", 1L, Role.HELPER);
+
+        user.setAnswer("hashedAnswer");
+
+        assertEquals("hashedAnswer", user.getAnswer());
+    }    
 }
