@@ -24,3 +24,17 @@
     border-top-right-radius: 10px;
 }
 
+
+.formFooter{
+    text-align: center;
+    margin: 2vh 2vw;
+    color: var(--buttonColor);
+}
+
+#linkSignUp{
+    color: var(--navBarBackground);
+}
+
+#thankYou{
+    font-style: italic;
+}

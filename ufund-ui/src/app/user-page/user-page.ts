@@ -83,15 +83,25 @@ export class UserPage implements OnInit {
       .subscribe(needs => this.needs.set(needs));
   }
 
-  /**
-   * Deletes a need from the cupboard by its ID.
-   * @param needId | The ID of the need to delete
-   */
-  deleteNeed(needId: number): void{
-    this.cupboardService.deleteNeed(needId)
-      .subscribe(() => this.getNeeds());
+  // /**
+  //  * Deletes a need from the cupboard by its ID.
+  //  * @param needId | The ID of the need to delete
+  //  */
+  // deleteNeed(needId: number): void{
+  //   this.cupboardService.deleteNeed(needId)
+  //     .subscribe(() => this.getNeeds());
+  // }
+
+
+  deleteNeed(needId: number): void {
+  if (!confirm('Are you sure you want to delete this need? This can\'t be undone.')) {
+    return;
+  }
+  this.cupboardService.deleteNeed(needId)
+    .subscribe(() => this.getNeeds());
   }
 
+  
   /**
    * Updates an existing need in the cupboard.
    * @param need | The need object containing updated information.
@@ -144,10 +154,9 @@ export class UserPage implements OnInit {
     }
   }
 
-  setMin(value: number | null, min: number): number {
-    if (value === null || isNaN(value)) {
-      return min;
-    }
-    return Math.max(value, min);
+  clamp(value: number | null, min: number, max: number): number {
+    const n = Number(value);
+    if (isNaN(n)) return min;
+    return Math.min(Math.max(n, min), max);
   }
 }

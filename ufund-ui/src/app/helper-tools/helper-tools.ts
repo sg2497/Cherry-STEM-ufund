@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { UserService } from '../user.service';
 import { FormsModule } from '@angular/forms';
 import { BasketService } from '../basket.service';
+import { Alert } from '../alert';
 
 @Component({
   imports: [FormsModule],
@@ -24,6 +25,9 @@ export class HelperTools implements OnInit {
 
   protected error = signal<string | null>(null);
 
+
+  protected alerts: WritableSignal<Alert[]> = signal<Alert[]>([]);
+
   protected items = computed(() =>
     Object.entries(this.basketService.basket())
       .map(([needId, quantity]) => ({
@@ -35,12 +39,16 @@ export class HelperTools implements OnInit {
 
   /** Total cost of everything in the basket. */
   protected total = computed(() =>
-    this.items().reduce((sum, item) => sum + item.need!.cost * item.quantity, 0)
+    Math.round(this.items().reduce((sum, item) => sum + item.need!.cost * item.quantity, 0))
   );
 
-  ngOnInit(): void {
-    this.basketService.getBasket().subscribe();
-  }
+   ngOnInit(): void {
+     this.userService.getAlerts().subscribe({
+       next: (msgs) => this.alerts.set(msgs.map(msg => ({ message: msg }))),
+       error: (err) => console.error('Failed to load alerts', err),
+       complete: () => this.basketService.getBasket().subscribe(),
+     });
+   }
 
   /** Fund everything in the basket. */
   checkout(): void {

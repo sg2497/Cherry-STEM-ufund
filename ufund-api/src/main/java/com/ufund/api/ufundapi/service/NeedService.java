@@ -104,11 +104,11 @@ public class NeedService {
 
             if (Double.compare(oldCost, cost) != 0) {
                 alertService.addAlert(need, NeedStatus.PRICE_CHANGE,
-                "Need ID:" + need.getId() + " in your basket has changed in price");
+                "Need [" + need.getName() + "] in your basket has changed in price");
             }
             if (oldQuantity != quantity) {
                 alertService.addAlert(need, NeedStatus.QUANTITY_CHANGE,
-                "Need ID:" + need.getId() + " in your basket has changed in quantity");
+                "Need [" + need.getName() + "] in your basket has changed in quantity");
             }
             // Update need in repository and return updated need
             return Optional.of(needRepository.save(need));
@@ -128,7 +128,7 @@ public class NeedService {
                 return false;
             }
 
-            String msg = "NEED ID:"+id+" in your basket has been deleted";
+            String msg = "Need ["+needRepository.findById(id).get().getName()+"] in your basket has been deleted";
             alertService.addAlert(needRepository.findById(id).get(), NeedStatus.DELETED,msg);
 
             needRepository.delete(id);
@@ -214,12 +214,12 @@ public class NeedService {
                 needRepository.save(need.get());
                 long needId = need.get().getId();
                 if (need.get().getcurrentQuantity() > need.get().getQuantity()) {
-                    String msg = "NEED ID:"+needId+" in your basket is in Surplus";
+                    String msg = "Need [ " + need.get().getName() + "] in your basket is in Surplus";
                     alertService.addAlert(need.get(), NeedStatus.SURPLUS,msg);
 
                 }
                 else if (need.get().getcurrentQuantity() == need.get().getQuantity()) {
-                    String msg =  "NEED ID:"+needId+" in your basket is fulfilled";
+                    String msg =  "Need [ " + need.get().getName() + "] in your basket is fulfilled";
                     alertService.addAlert(need.get(), NeedStatus.FULFILLED,msg);
                 }
 

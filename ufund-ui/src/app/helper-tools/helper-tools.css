@@ -78,6 +78,10 @@
     flex-direction: column;
 }
 
+.alert{
+    font-weight: bold;
+}
+
 
 
 

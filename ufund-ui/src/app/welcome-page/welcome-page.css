@@ -4,16 +4,40 @@ body{
 }
 
 
+/* .infoBox{
+} */
 
 
+#needTypes{
+    display: flex;
+    flex-direction: row;
+}
+
+.welcomeImage{
+    height: 20vh;
+}
+
+.typeInfo{
+    text-align: center;
+    margin: 2px;
+}
+
+#linkSignUp{
+    color: var(--navBarBackground);
+}
 
 #textBox{
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
     background-color: var(--needColor);
     border: 2px solid var(--textColorDark);
     border-radius: 12px;
     min-height: 20vh;
     padding: 2vh 2vw;
+}
+
+#thankYou{
+    font-style: italic;
 }

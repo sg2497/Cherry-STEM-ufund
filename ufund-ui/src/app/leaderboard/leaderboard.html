@@ -1,10 +1,12 @@
 <div class = infoBox>
     <h2 id = "leaderboardTitle">Donor Leaderboard</h2>
     @for (user of users(); track $index){
-        <div class = user>
-            <h3>{{$index + 1}}</h3>
-            <h4>{{user.username}}</h4>
-            <h4>${{user.totalContribution}}</h4>
-        </div>
+        @if (user.totalContribution != 0){
+            <div class = user>
+                <h3>{{$index + 1}}</h3>
+                <h4>{{user.username}}</h4>
+                <h4>${{user.totalContribution}}</h4>
+            </div>
+        }
     }
 </div>

@@ -1,4 +1,18 @@
 <div id = helperTools>
+  <h2 class = toolTitle>Messages</h2>
+  @if (alerts().length > 0) {
+    @for (alert of alerts(); track $index){
+      <div class = alert>
+        <p>{{alert.message}}</p>
+      </div>
+    }
+  }
+  @else {
+      <p>There are currently no alerts.</p>
+  }
+</div>
+
+<div id = helperTools>
 <h2 class = toolTitle>Funding Basket</h2>
 @for (item of items(); track item.need!.id) {
   <div class="need">
@@ -17,3 +31,4 @@
   <button id = checkoutButton (click)="checkout()" [disabled]="items().length === 0">Checkout 🛒</button>
 </div>
 </div> 
+

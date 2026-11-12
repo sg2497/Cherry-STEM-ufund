@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestAttribute; 
 
 import com.ufund.api.ufundapi.entity.Role;
 import com.ufund.api.ufundapi.entity.User;
@@ -97,7 +98,8 @@ public class UserController {
     @GetMapping(value = "/alerts", produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<List<String>> getAlerts(@CurrentUser User user) {
         long userId = user.getId();
-        return ResponseEntity.ok(alertService.getMessages(basketService.peekBasket(userId),userId));
+        List<String> msgs = alertService.getMessages(basketService.peekBasket(userId), userId);
+        return ResponseEntity.ok(msgs);
     }
 
     @RoleRequired(Role.HELPER)
@@ -145,8 +147,6 @@ public class UserController {
         }
 
         leaderboard.sort(Comparator.comparingDouble(HelperContribution::totalContribution).reversed());
-        System.out.println("======================================================================================");
-        System.out.println(leaderboard);
 
         return ResponseEntity.ok(leaderboard);
     }

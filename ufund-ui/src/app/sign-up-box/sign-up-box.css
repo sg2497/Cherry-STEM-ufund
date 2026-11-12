@@ -1,3 +1,14 @@
+.BoxInfo{
+    display: flex;
+    flex-direction: row;
+
+}
+
+
+.userInfo{
+    width: 50%;
+}
+
 
 #signUpButtons{
     display: flex;
@@ -17,4 +28,8 @@
     border: 1px solid var(--buttonColor);
     min-height: 4vh;
     margin: 2vh 2vw;
+}
+
+#linkSignIn{
+    color: var(--navBarBackground);
 }
