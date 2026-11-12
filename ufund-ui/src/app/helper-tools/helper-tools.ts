@@ -5,9 +5,11 @@ import { UserService } from '../user.service';
 import { FormsModule } from '@angular/forms';
 import { BasketService } from '../basket.service';
 import { Alert } from '../alert';
+import { CurrencyPipe } from '@angular/common';
+
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, CurrencyPipe],
   selector: 'app-helper-tools',
   styleUrl: './helper-tools.css',
   templateUrl: './helper-tools.html',
@@ -39,7 +41,7 @@ export class HelperTools implements OnInit {
 
   /** Total cost of everything in the basket. */
   protected total = computed(() =>
-    Math.round(this.items().reduce((sum, item) => sum + item.need!.cost * item.quantity, 0))
+    this.items().reduce((sum, item) => sum + item.need!.cost * item.quantity, 0)
   );
 
    ngOnInit(): void {
