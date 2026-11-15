@@ -115,6 +115,7 @@ public class NeedServiceTest {
         // Setup
         when(needRepositoryMock.nextId()).thenReturn(4L);
         when(needRepositoryMock.save(any(Need.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(needRepositoryMock.findAll()).thenReturn(Collections.emptyList());
 
         // Invoke
         Optional<Need> need = needService.create("3D Printers", 250.0, 2L, "Technology");
@@ -344,11 +345,11 @@ public class NeedServiceTest {
 
         verify(needRepositoryMock, never()).save(any(Need.class));
         verify(needRepositoryMock, never()).delete(anyLong());
-        verify(contributionServiceMock).recordContribution(10L, 0.0);
+        verify(contributionServiceMock).recordContribution(10L, 0.0, false);
     }
 
     @Test
-    public void fund_anonymous_doesNotRecordContribution() {
+    public void fund_anonymous_recordsContribution() {
         // Setup
         Need breadboards = testNeeds.get(0);
         when(needRepositoryMock.findById(1L)).thenReturn(Optional.of(breadboards));
@@ -360,8 +361,9 @@ public class NeedServiceTest {
         assertTrue(funded);
         assertEquals(5L, breadboards.getcurrentQuantity());
         verify(needRepositoryMock).save(breadboards);
-        verify(contributionServiceMock, never()).recordContribution(anyLong(), anyDouble());
+        verify(contributionServiceMock).recordContribution(10L, 40.0, true);
     }
+
     @Test
     public void fund_nonAnonymous_recordsContribution() {
         // Setup
@@ -373,6 +375,21 @@ public class NeedServiceTest {
 
         // Analyze
         assertTrue(funded);
-        verify(contributionServiceMock).recordContribution(10L, 40.0);
-    }    
+        verify(contributionServiceMock).recordContribution(10L, 40.0, false);
+    }   
+
+    @Test
+    public void create_existingNeed_sameNameAndType_empty() {
+        // Setup
+        when(needRepositoryMock.findAll())
+            .thenReturn(List.of(testNeeds.get(0)));
+
+        // Invoke
+        Optional<Need> need =
+            needService.create("Breadboards", 10.0, 5L, "Electronics");
+
+        // Analyze
+        assertTrue(need.isEmpty());
+        verify(needRepositoryMock, never()).save(any(Need.class));
+    } 
 }

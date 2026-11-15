@@ -33,9 +33,9 @@ public class ContributionServiceTest {
         contributionService = new ContributionService(contributionRepositoryMock);
 
         testContributions = List.of(
-                new Contribution(1L, 10L, 50.0),
-                new Contribution(2L, 20L, 25.0),
-                new Contribution(3L, 10L, 75.0)
+                new Contribution(1L, 10L, 50.0, false),
+                new Contribution(2L, 20L, 25.0, false),
+                new Contribution(3L, 10L, 75.0, false)
         );
     }
 
@@ -47,12 +47,13 @@ public class ContributionServiceTest {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // Invoke
-        Contribution contribution = contributionService.recordContribution(30L, 100.0);
+        Contribution contribution = contributionService.recordContribution(30L, 100.0, false);
 
         // Analyze
         assertEquals(4L, contribution.getId());
         assertEquals(30L, contribution.getUserId());
         assertEquals(100.0, contribution.getAmount(), 0.001);
+        assertFalse(contribution.getAnonymous());
         verify(contributionRepositoryMock).save(any(Contribution.class));
     }
 
@@ -105,5 +106,26 @@ public class ContributionServiceTest {
 
         // Analyze
         assertTrue(totals.isEmpty());
+    }
+    @Test
+    public void getAllContributionTotals_anonymousContributions_separate() {
+        // Setup
+        List<Contribution> contributions = List.of(
+                new Contribution(1L, 10L, 50.0, false),
+                new Contribution(2L, 10L, 25.0, true),
+                new Contribution(3L, 10L, 75.0, true),
+                new Contribution(4L, 20L, 100.0, true)
+        );
+
+        when(contributionRepositoryMock.findAll()).thenReturn(contributions);
+
+        // Invoke
+        Map<Long, Double> totals = contributionService.getAllContributionTotals();
+
+        // Analyze
+        assertEquals(50.0, totals.get(10L), 0.001);
+        assertEquals(100.0, totals.get(-10L), 0.001);
+        assertEquals(100.0, totals.get(-20L), 0.001);
+        assertEquals(3, totals.size());
     }
 }

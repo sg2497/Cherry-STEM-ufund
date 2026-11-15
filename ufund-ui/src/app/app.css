@@ -59,7 +59,7 @@
 
 .userInfo{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     max-height: 50px;
 }

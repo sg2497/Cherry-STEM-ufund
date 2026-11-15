@@ -18,8 +18,8 @@ public class ContributionService {
         this.contributionRepository = contributionRepository;
     }
 
-    public Contribution recordContribution(long userId, double amount) {
-        Contribution contribution = new Contribution(contributionRepository.nextId(), userId, amount);
+    public Contribution recordContribution(long userId, double amount, boolean anonymous) {
+        Contribution contribution = new Contribution(contributionRepository.nextId(), userId, amount, anonymous);
         return contributionRepository.save(contribution);
     }
 
@@ -29,7 +29,9 @@ public class ContributionService {
         double total = 0.0;
 
         for (Contribution contribution : contributions) {
-            total += contribution.getAmount();
+            if(!contribution.getAnonymous()){
+                total += contribution.getAmount();
+            }
         }
 
         return total;
@@ -42,7 +44,9 @@ public class ContributionService {
         for (Contribution contribution : contributions) {
             long userId = contribution.getUserId();
             double amount = contribution.getAmount();
-            
+            if (contribution.getAnonymous()) {
+                userId = -userId;
+            }
             double currentTotal = totals.getOrDefault(userId, 0.0);
 
             totals.put(userId, currentTotal + amount);

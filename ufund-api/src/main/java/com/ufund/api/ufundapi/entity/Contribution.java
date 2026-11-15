@@ -18,10 +18,14 @@ public class Contribution {
     @JsonProperty("amount")
     private final double amount;
 
-    public Contribution(long id, long userId, double amount){
+    @JsonProperty("anonymous")
+    private final boolean anonymous;
+
+    public Contribution(long id, long userId, double amount, boolean anonymous){
         this.id = id;
         this.userId = userId;
         this.amount = amount;
+        this.anonymous = anonymous;
     }
 
     public long getId(){
@@ -34,5 +38,9 @@ public class Contribution {
 
     public double getAmount(){
         return amount;
+    }
+
+    public boolean getAnonymous(){
+        return anonymous;
     }
 }

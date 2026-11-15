@@ -161,7 +161,8 @@ public class NeedService {
      */
     public Optional<Need> create(String name, double cost, Long quantity, String type) {
         synchronized (lock){
-            if (needRepository.findAll().stream().anyMatch(n -> n.getName().equalsIgnoreCase(name))) {
+            if (needRepository.findAll().stream().anyMatch(n -> n.getName().equalsIgnoreCase(name)
+            && String.valueOf(n.getType()).equalsIgnoreCase(String.valueOf(type)))) {
                 logger.warn("Need already exists: {}", name);
                 return Optional.empty();
             }
@@ -227,10 +228,8 @@ public class NeedService {
                         need.get(), need.get().getcurrentQuantity());
             }
 
-            // 3. Record the contribution if it is not anonymous
-            if (!anonymous) {
-                contributionService.recordContribution(userId, totalAmount);
-            }
+            contributionService.recordContribution(userId, totalAmount, anonymous);
+            
 
             return true;
         }

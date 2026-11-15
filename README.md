@@ -1,4 +1,4 @@
-# U-Fund:  _____ _replace with your particular fundraising type_ _____
+# U-Fund:  CherrySTEM - STEM education funding
 # Modify this document to expand any and all sections that are applicable for a better understanding from your users/testers/collaborators (remove this comment and other instructions areas for your FINAL release)
 
 An online U-Fund system built in Java **21** and ___ _replace with other platform requirements_ ___
@@ -11,8 +11,16 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 - Cameron Mock 
 - Odin Whiteley
 
+Manager info:
+Manager Username: admin
 Manager Password: CherrySTEMAdmin
-Test User Password: cherrytest2026
+
+Example gmail account for testing:
+Example user gmail: themysteriousmystery2026
+Example user gmail password: _________
+
+Company gmail:
+Gmail: cherrystem2026@gmail.com
 Gmail Password: Team4D261
 
 
@@ -24,17 +32,28 @@ Gmail Password: Team4D261
 
 
 ## How to run it
-
+Running:
 1. Clone the repository and go to the root directory.
-2. Execute `mvn compile exec:java`
-3. Open in your browser `http://localhost:8080/`
-4.  _add any other steps required or examples of how to use/run_
+2. Go to the ufund-api directory
+3. Execute `mvn spring-boot:run`
+4. In a new terminal, go to the ufund-ui directory
+5. On First time running, Execute `npm install`
+6. Execute `npm run start`
+7. Open in your browser `http://localhost:4200/`
+
+Stopping:
+1. Go to the running terminal in ufund-ui
+2. Use Ctrl-C to stop the ui
+3. Go to the running terminal in ufund-api
+4. Use Ctrl-C to stop the backend
 
 ## Known bugs and disclaimers
 (It may be the case that your implementation is not perfect.)
 
 Document any known bug or nuisance.
 If any shortcomings, make clear what these are and where they are located.
+
+There is no way to restore deleted needs
 
 ## How to test it
 
