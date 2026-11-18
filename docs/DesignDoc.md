@@ -51,7 +51,6 @@ This section describes the features of the application.
 ### Definition of MVP
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
 
-* Users and Managers must be able to sign in 
 * Managers ~
   * Must be able to see all the needs in the cupboard
   * Must be able to sign in with 'admin' username
@@ -63,13 +62,26 @@ This section describes the features of the application.
   * Must be able to sign in with any other username
   * Must be able to add needs to their funding basket
   * Must be able to remove needs from their funding basket
+* Users ~
+  * Must be able to see a leaderboard with the top donor 
+  * Must be able to sign up if they don't have an account
+  * Must be able to sign in if they have an account
 
 ### MVP Features
 >  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
 
+
 ### Enhancements
 > _**[Sprint 4]** Describe what enhancements you have implemented for the project._
 
+We implemented a leader board and full authentication
+
+* Leaderboard
+  * When helpers fund needs their total can be added to a leaderboard
+  * Whoevers total accross all contributions they have made is the highest will have thier name displayed on a banner on every page
+  * A leaderboard page shows all of the total contributions made and ranks them from highest to lowest  
+
+* Full Authenication
 
 ## Application Domain
 
@@ -253,6 +265,7 @@ The data tier of our architecture stores all of the information that needs to be
   *NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
 
 > _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
+
 
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
