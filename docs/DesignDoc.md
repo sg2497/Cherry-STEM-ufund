@@ -348,8 +348,6 @@ The uFundApi class has 93% coverage, which is expected due to the lack of covera
 Finally, as stated above the interceptor elements have an extremely low coverage of only 10%. Due to time constraints the LogInterceptor and UserInterceptor were not tested thoroughly, but they will be by the end of Sprint 3.
 
 ## Ongoing Rationale
->_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
-
 * 2026/09/20: 
   Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
 * 2026/09/24: 
