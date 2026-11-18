@@ -129,8 +129,13 @@ This section describes the web interface and flow; this is how the user views an
 > _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
 >  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
 
-The user experience starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. 
 
+The interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
+of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
+allow for user input for creating or accessing accounts. The leaderboard is a page to store all of the contributions made by 
+helpers in decending order. Finally the cupboard view is two seperate components, the user-page and either a helper-tools page or a 
+manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
+of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. The signin and sign up pages have seperate components for thier query sections, this was used to divide the complexity of the front end and try to keep everything as organized as possible. 
 
 ### Presentation Tier
 > _**[Sprint 4]** Provide a summary of the Presentation Tier UI of your architecture.
@@ -138,12 +143,8 @@ The user experience starts on the welcome page, which includes a navigation bar 
 > responsibilities.  This should be a narrative description, i.e. it has
 > a flow or "story line" that the reader can follow._
 
-The presentatioin layer has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
-of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
-allow for user input for creating or accessing accounts. The leaderboard is a page to store all of the contributions made by 
-helpers in decending order. Finally the cupboard view is two seperate components, the user-page and either a helper-tools page or a 
-manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
-of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. 
+The user experience starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. 
+
 
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
 > of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
