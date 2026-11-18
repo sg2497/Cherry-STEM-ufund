@@ -138,6 +138,13 @@ The UI will start at the sign in page, and redirect depending on the username th
 > responsibilities.  This should be a narrative description, i.e. it has
 > a flow or "story line" that the reader can follow._
 
+The presentatioin layer has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
+of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
+allow for user input for creating or accessing accounts. The leaderboard is a page to store all of the contributions made by 
+helpers in decending order. Finally the cupboard view is two seperate components, the user-page and either a helper-tools page or a 
+manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
+of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. 
+
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
 > of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
 > sequence diagram of a customer searching for an item and adding to their cart.)
@@ -241,7 +248,7 @@ The UI will start at the sign in page, and redirect depending on the username th
 > Tier above._
 > 
 
-The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the usernames of people who have logged in. 
+The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the users that have records in the application, the contributions each user has made, and the tokens for each account (used for full authentication).
 
 ## OO Design Principles
 
