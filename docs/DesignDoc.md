@@ -340,20 +340,20 @@ Finally, as stated above the interceptor elements have an extremely low coverage
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
 
 * 2026/09/20: 
-  *Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
+  Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
 * 2026/09/24: 
-  *Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
+  Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
 * 2026/09/29:
-  *Sprint 1: Sprint 1 completed
+  Sprint 1: Sprint 1 completed
 * 2026/10/1: 
-  *Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
+  Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
 * 2026/10/8: 
-  *Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
+  Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
 * 2026/10/21: 
-  *Sprint 2: Sprint 2 completed
+  Sprint 2: Sprint 2 completed
 * 2026/10/22: 
-  *Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
+  Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
 * 2026/10/25:
-  *Sprint 3: Enhancements of "Password/Sign Up" and "Donation Leaderboard" were championed for the application
+  Sprint 3: Enhancements of "Password/Sign Up" and "Donation Leaderboard" were championed for the application
 * 2026/11/11
-  *Sprint 3: Sprint 3 completed
+  Sprint 3: Sprint 3 completed
