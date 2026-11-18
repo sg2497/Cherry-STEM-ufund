@@ -49,7 +49,6 @@ This section describes the features of the application.
 > maybe Epics and critical Stories._
 
 ### Definition of MVP
-> _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
 
 * Managers ~
   * Must be able to see all the needs in the cupboard
@@ -72,8 +71,6 @@ This section describes the features of the application.
 
 
 ### Enhancements
-> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
-
 We implemented a leader board and full authentication
 
 * Leaderboard
@@ -121,29 +118,52 @@ Both the Application and Data tiers are implemented using Java and the Spring Fr
 ### Overview of User Interface
 
 This section describes the web interface and flow; this is how the user views and interacts with the web application.
->_For the reference below, provide an initial draft image/sketch of possible layout of a mayor page of your User Interface and a brief description of the elements it contains **[Sprint 1]**_
-> The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
-![Replace with your First concept of a layout for a mayor page in the User Interface](draft-layout-ui.png)
+
+The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
+![Replace with your First concept of a layout for a mayor page in the User Interface](<UI Screenshots\CSMockHelper.png>)
 
 ### 
-> _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
->  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
+The initial design had 2 pages, a signin page and a user page. The user page had two versions, a manager and helper version. 
+These are the initial mockups.
+>Manager Page: 
+![Replace with manager layout image](<UI Screenshots\CSMockManager.png>)
 
+>Helper Page: 
+![Replace with helper layout image](<UI Screenshots\CSMockHelper.png>)
 
-The interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
+>SignIn Page: 
+![Replace with signIn layout image](<UI Screenshots\CSMockSignIn.png>)
+
+The final interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
 of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
 allow for user input for creating or accessing accounts. The leaderboard is a page to store all of the contributions made by 
 helpers in decending order. Finally the cupboard view is two seperate components, the user-page and either a helper-tools page or a 
 manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
 of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. The signin and sign up pages have seperate components for thier query sections, this was used to divide the complexity of the front end and try to keep everything as organized as possible. 
+These are the final designs that were implemented.
+>Home Page: 
+![Replace with home page image](<UI Screenshots\CSHome.png>)
 
+>SignIn Page: 
+![Replace with signin page image](<UI Screenshots\CSSignIn.png>)
+
+>SignUp Page: 
+![Replace with signup page image](<UI Screenshots\CSSignUp.png>)
+
+>Helper Page: 
+![Replace with helper page image](<UI Screenshots\CSHelper.png>)
+
+>Manager Page: 
+![Replace with manager page image](<UI Screenshots\CSManager.png>)
+
+>Leaderboard Page: 
+![Replace with leaderboard page image](<UI Screenshots\CSLeaderboard.png>)
+
+
+Based on feedback and our own relfection on the UI, some improvements we might make given more time would be adding some more
+to the home page visually, and making the alerts that show up in the messages tab a bit more visual.
 ### Presentation Tier
-> _**[Sprint 4]** Provide a summary of the Presentation Tier UI of your architecture.
-> Describe the types of components in the tier and describe their
-> responsibilities.  This should be a narrative description, i.e. it has
-> a flow or "story line" that the reader can follow._
-
-The user experience starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. 
+The UI starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. If the user is a helper, they will see a list of all the needs they plan to contribute to and the total that they are planning to contribute. Their view of the cupboard will have an input box to input an amount of a need to add to their basket, and a button to add that quantity. If the user is a manager, they will see several queries for information about a need so they can add needs to the cupboard, and their view of the needs in the cupboard will have a delete and edit button so they can manipulate needs they have already created. 
 
 
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
@@ -244,10 +264,6 @@ The user experience starts on the welcome page, which includes a navigation bar 
 ![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer.png)
 
 ### Data Tier
-> _**[Sprint 1, 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the Presentation
-> Tier above._
-> 
 
 The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the users that have records in the application, the contributions each user has made, and the tokens for each account (used for full authentication).
 
@@ -287,8 +303,6 @@ The data tier of our architecture stores all of the information that needs to be
 > _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
 
 ## Testing
-> _This section will provide information about the testing performed
-> and the results of the testing._
 
 ### Acceptance Testing
 > _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
@@ -304,9 +318,6 @@ We have 12 user stories and all of them passed all of there acceptance criteria 
 > achieved from unit testing of the code base. Discuss the team's
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
-
->_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
-> those._
 
 ![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint3.png) 
 
