@@ -129,7 +129,7 @@ This section describes the web interface and flow; this is how the user views an
 > _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
 >  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
 
-The UI will start at the sign in page, and redirect depending on the username that is given in the input. If the user enters 'admin' into the username field, the application will direct them to the user page that loads the manager tools menu on the right. If the user enters anything else into the username feild, the application will direct them to the user page that loads the helper tools menu on the right. The user can press the logout button to go back to the sign in page.  
+The user experience starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. 
 
 
 ### Presentation Tier
