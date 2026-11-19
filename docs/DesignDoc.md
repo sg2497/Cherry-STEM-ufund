@@ -49,7 +49,6 @@ This section describes the features of the application.
 > maybe Epics and critical Stories._
 
 ### Definition of MVP
-> _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
 
 * Managers ~
   * Must be able to see all the needs in the cupboard
@@ -72,8 +71,6 @@ This section describes the features of the application.
 
 
 ### Enhancements
-> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
-
 We implemented a leader board and full authentication
 
 * Leaderboard
@@ -81,7 +78,13 @@ We implemented a leader board and full authentication
   * Whoevers total accross all contributions they have made is the highest will have thier name displayed on a banner on every page
   * A leaderboard page shows all of the total contributions made and ranks them from highest to lowest  
 
-* Full Authenication
+* Full Authentication
+  * Helpers sign up with a username, email, password (of at least 12 characters), and a security question and answer, and must confirm their email before signing in
+  * The admin account is the only manager and its password is set manually on the backend
+  * Signing in creates a session stored in a secure cookie, which ends after 30 minutes of inactivity or 8 hours of on and off activity
+  * Only managers can create, edit, and delete needs, and only helpers can use the funding basket and checkout
+  * Users who forget their password get a reset link by email that lasts 30 minutes and requires their secret question answer, with only 5 allowed attempts at password reset.
+  * Passwords and answers are hashed with BCrypt, tokens are stored as SHA-256 hashes, and CSRF protection is enabled for the frontend.
 
 ## Application Domain
 
@@ -121,22 +124,53 @@ Both the Application and Data tiers are implemented using Java and the Spring Fr
 ### Overview of User Interface
 
 This section describes the web interface and flow; this is how the user views and interacts with the web application.
->_For the reference below, provide an initial draft image/sketch of possible layout of a mayor page of your User Interface and a brief description of the elements it contains **[Sprint 1]**_
-> The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
-![Replace with your First concept of a layout for a mayor page in the User Interface](draft-layout-ui.png)
+
+The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
+![Replace with your First concept of a layout for a mayor page in the User Interface](<UI Screenshots\CSMockHelper.png>)
 
 ### 
-> _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
->  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screenshots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
+The initial design had 2 pages, a signin page and a user page. The user page had two versions, a manager and helper version. 
+These are the initial mockups.
+>Manager Page: 
+![Replace with manager layout image](<UI Screenshots\CSMockManager.png>)
 
-The UI will start at the sign in page, and redirect depending on the username that is given in the input. If the user enters 'admin' into the username field, the application will direct them to the user page that loads the manager tools menu on the right. If the user enters anything else into the username feild, the application will direct them to the user page that loads the helper tools menu on the right. The user can press the logout button to go back to the sign in page.  
+>Helper Page: 
+![Replace with helper layout image](<UI Screenshots\CSMockHelper.png>)
+
+>SignIn Page: 
+![Replace with signIn layout image](<UI Screenshots\CSMockSignIn.png>)
+
+The final interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
+of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
+allow for user input for creating or accessing accounts. The leaderboard is a page to store all of the contributions made by 
+helpers in decending order. Finally the cupboard view is two seperate components, the user-page and either a helper-tools page or a 
+manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
+of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. The signin and sign up pages have seperate components for thier query sections, this was used to divide the complexity of the front end and try to keep everything as organized as possible. 
+These are the final designs that were implemented.
+>Home Page: 
+![Replace with home page image](<UI Screenshots\CSHome.png>)
+
+>SignIn Page: 
+![Replace with signin page image](<UI Screenshots\CSSignIn.png>)
+
+>SignUp Page: 
+![Replace with signup page image](<UI Screenshots\CSSignUp.png>)
+
+>Helper Page: 
+![Replace with helper page image](<UI Screenshots\CSHelper.png>)
+
+>Manager Page: 
+![Replace with manager page image](<UI Screenshots\CSManager.png>)
+
+>Leaderboard Page: 
+![Replace with leaderboard page image](<UI Screenshots\CSLeaderboard.png>)
 
 
+Based on feedback and our own relfection on the UI, some improvements we might make given more time would be adding some more
+to the home page visually, and making the alerts that show up in the messages tab a bit more visual.
 ### Presentation Tier
-> _**[Sprint 4]** Provide a summary of the Presentation Tier UI of your architecture.
-> Describe the types of components in the tier and describe their
-> responsibilities.  This should be a narrative description, i.e. it has
-> a flow or "story line" that the reader can follow._
+The UI starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. If the user is a helper, they will see a list of all the needs they plan to contribute to and the total that they are planning to contribute. Their view of the cupboard will have an input box to input an amount of a need to add to their basket, and a button to add that quantity. If the user is a manager, they will see several queries for information about a need so they can add needs to the cupboard, and their view of the needs in the cupboard will have a delete and edit button so they can manipulate needs they have already created. 
+
 
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
 > of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
@@ -236,12 +270,8 @@ The UI will start at the sign in page, and redirect depending on the username th
 ![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer.png)
 
 ### Data Tier
-> _**[Sprint 1, 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the Presentation
-> Tier above._
-> 
 
-The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the usernames of people who have logged in. 
+The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the users that have records in the application, the contributions each user has made, and the tokens for each account (used for full authentication).
 
 ## OO Design Principles
 
@@ -279,8 +309,6 @@ The data tier of our architecture stores all of the information that needs to be
 > _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
 
 ## Testing
-> _This section will provide information about the testing performed
-> and the results of the testing._
 
 ### Acceptance Testing
 > _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
@@ -297,55 +325,55 @@ We have 12 user stories and all of them passed all of there acceptance criteria 
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
 
->_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
-> those._
+![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint4.png) 
 
-![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint3.png) 
+We achieved 90% code coverage, which hits our goal. Our unit testing strategy entialed analyzing each method within each class, and seeing where response could differ based on the content and quality of given parameters. The largest gap was in our service layer in the AccountService class. The sheer size of the class and the amount of classes it touches made it difficult to write tests to cover it fully. However, despite the gap in this class we adequately met our target of 90% coverage. Our main unit testing strategy was to cover as many integral parts of the architecture while not over covering certain objects and methods.
 
-We achieved 90% code coverage, which hits our goal. Our unit testing strategy entialed analyzing each method within each class, and seeing where response could differ based on the content and quality of given parameters. Due to the existence of our UserInterceptor class and it's importnace to authenticating HTTP Requests based on user tokens testing this class after implementation of SpringSecurity in Sprint 3 will be crucial. However, for this sprint we decided to not write any tests for our interceptors due to the time-consuming and complex nature of these tests. Examining the coverage report it can be seen that all layers have above 90% coverage besides the interceptor as adressed above. Now, we will look at each section's coverage in descending order.
-
-![Code Coverage Report Entity](CoverageScreenshots/CodeCoverageSprint2-Entity.png) 
+![Code Coverage Report Entity](CoverageScreenshots/CodeCoverageSprint4-Entity.png) 
 
 To begin, our entity elements have 99% coverage. The only notable gap is in the .equals method of the User class. Otherwise, all elements are tested properly in this section.
 
-![Code Coverage Report Controller](CoverageScreenshots/CodeCoverageSprint2-Controller.png) 
+![Code Coverage Report Controller](CoverageScreenshots/CodeCoverageSprint4-Controller.png) 
 
-The controller elements have 98% coverage. The only prevalent gaps are in the NeedController class with minimal testing on the catch section of the create method for the needs. All other Controller classes have 100% coverage.
+The controller elements have 98% coverage. The only prevalent gap was in the UserController class in the getHelperLeaderboard() method and is due to a lack of coverage on anonymous donations.
 
-![Code Coverage Report Service](CoverageScreenshots/CodeCoverageSprint2-Service.png) 
+![Code Coverage Report Service](CoverageScreenshots/CodeCoverageSprint4-Service.png) 
 
-The service elements have 97% coverage. The only gap is in the NeedService class where there is zero coverage on the .getById(long) method. Once architectural mistakes on the backend are fixed in Sprint 3, this method will be tested thoroughly as we are moving to primarily finding needs by id instead of name.
+The service elements have 83% coverage. As recognized in the overall coverage summary only 54% of the AccountService class was covered due to the size of the class and how connected it was to the system as a whole.
 
-![Code Coverage Report Repository](CoverageScreenshots/CodeCoverageSprint2-Entity.png) 
+![Code Coverage Report Repository](CoverageScreenshots/CodeCoverageSprint4-Repository.png) 
 
-The repository elements have 93% coverage. The only gap is in the UserFileRepository class, and similar to the NeedService class thethere is no coverage on the .findById(long) method. Once we switch over to a primarily id approach on the backend this method will be thoroughly tested (and there will be no need for the lambda function).
+The repository elements have 87% coverage. The UserFileRepository gap from last sprint still persists while the major gap for these elements comes from the SessionFileRepostiroy. Multple methods in the SessionFileRepository were not tested due to the expansiveness of the class and already meeting testing requirements.
 
-![Code Coverage Report UfundApi](CoverageScreenshots/CodeCoverageSprint2-UfundApi.png) 
+![Code Coverage Report UfundApi](CoverageScreenshots/CodeCoverageSprint4-UfundApi.png) 
 
-The uFundApi class has 93% coverage, which is expected due to the lack of coverage on the main call. This gap will most likely not be fixed in future sprints.
+The uFundApi class has 90% coverage, which is expected due to the lack of coverage on the main call. This gap will most likely not be fixed in future sprints.
 
-![Code Coverage Report Interceptor](CoverageScreenshots/CodeCoverageSprint2-Interceptor.png) 
+![Code Coverage Report Interceptor](CoverageScreenshots/CodeCoverageSprint4-Interceptor.png) 
 
-Finally, as stated above the interceptor elements have an extremely low coverage of only 10%. Due to time constraints the LogInterceptor and UserInterceptor were not tested thoroughly, but they will be by the end of Sprint 3.
+Since the interceptor section consists of just the LogInterceptor now it was very easy to reach 100% coverage when compared to the states of the interceptor section in previous sprints.
+
+![Code Coverage Report Security](CoverageScreenshots/CodeCoverageSprint4-Security.png) 
+
+The Security section reached 98% coverage, with the main gap being in the token class. The hashing function of the token class was difficult to cover fully due to the expansiveness of possiblities and resulted in this gap.
+
 
 ## Ongoing Rationale
->_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
-
 * 2026/09/20: 
-  *Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
+  Sprint 1: Izzy reviews Cam's code, Cam reviews Nathan's, Nathan reviews Shaurya's, Shaurya reviews Odin's, and Odin reviews Izzy's.
 * 2026/09/24: 
-  *Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
+  Sprint 1: TC: Isabell, CC: Cameron, DC: Odin, RC: Nathan, and Future QC: Shaurya
 * 2026/09/29:
-  *Sprint 1: Sprint 1 completed
+  Sprint 1: Sprint 1 completed
 * 2026/10/1: 
-  *Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
+  Sprint 2: Backend Team: Cameron and Odin. Frontend Team: Shaurya and Izzy. Midfielder: Nathan
 * 2026/10/8: 
-  *Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
+  Sprint 2: Decided to only use User with a Role instead of seperate helper and manager classes
 * 2026/10/21: 
-  *Sprint 2: Sprint 2 completed
+  Sprint 2: Sprint 2 completed
 * 2026/10/22: 
-  *Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
+  Gave demo, biggest critic was we need to add surplus and notifications for when things are modified, deleted needs, a pop-up before need is deleted,
 * 2026/10/25:
-  *Sprint 3: Enhancements of "Password/Sign Up" and "Donation Leaderboard" were championed for the application
+  Sprint 3: Enhancements of "Password/Sign Up" and "Donation Leaderboard" were championed for the application
 * 2026/11/11
-  *Sprint 3: Sprint 3 completed
+  Sprint 3: Sprint 3 completed
