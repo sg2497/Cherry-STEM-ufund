@@ -237,29 +237,25 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the users that have records in the application, the contributions each user has made, and the tokens for each account (used for full authentication).
 
 ## OO Design Principles
+* Law of Demeter:
+  *Every class in a layer only communicates with the necessary classes in the layer directly below or adjacent to said class.
+  *Within the api layer, as shown in the api layer diagram, every controller only accesses the services directly related to said controller. NeedController only needs to accsess NeedService of the buisness layer and thus only talks to that.
+  *Within the buisness layer, as shown in the buisness layer diagram, each service uses only its related entities. These services do at times need to interact with each other to recieve information, this notably prevents unnecessary overlapping in communication. For instance, NeedService interacts with the Need entity as well as the AlertService and ContributionService.
+  *This principle of design has been crutial during the entire development. The only hiccup which came in integrating the law of demeter so deeply was figuring out how to have a basket which communicated with both needs and users. 
+* Dependency Inversion:
+  *Abstractions should be used to make the product more flexible.
+  *Every repository uses interfaces stemming from a genaric parent Repository interface. From there interfaces are used to specify what the Repository holds and complete the generic. It is only after this that FileRepository classes were written to implement these interfaces for interaction with Json files. This flexibility allows for different formats of repositories/databases to be used.
+  *The User entity does not use dependency inversion as it was decided it was simpler to have an enum variable that determined if one was a helper or manager.
+* Open/Closed Principles
+  *All classes and methods should be closed for modification but open to extension.
+  *Through the work done for dependency inversion the Repository interfaces and classes are open to a wide range of extension through implementing the interfaces. This also means no modification for the parent interfaces are required.
+* Low Coupling:
+  *Minimal coupling exists across all classes.
+  *No class relies on the internal logic of any other class. When interfaces are not used it is because the result of methods remain the same despite the internal logic. The NeedController uses the NeedService which then uses a NeedRepository. NeedController is not aware of NeedRepository. This allows for bugs to be identified really easily.
+  *When interfaces are used, the master interface is always what is referenced. The Repository interfaces are always referenced over the FileRepository classes.
 
-* Single Responsibility: 
-  NeedController in charge of HTTP requests, NeedService with business logic, and NeedFileRepository with data storage
-* Open/Closed: 
-  NeedRespoitory is an interface that is implemented by the NeedFileRepository, so future implementations can be used without change things like the service
-* Low Coupling: 
-  NeedService depends on NeedRepository instead of directly using the NeedFileRepository
-* Information Expert: 
-  NeedFileRepository has the information that you would need to find and update needs that are stored in the data
-* Dependency Inversion/Injection: 
-  NeedService has a NeedRepository received through the constructor instead of creating it itself
-* Controller: 
-  NeedController receives HTTP requests and handles what the appropriate HTTP response is
-* Pure fabrication: 
-  NeedService has the business logic that would not belong in Need or the repository
-* Law of demeter: 
-  NeedController communicates directly with NeedService, NeedService with NeedRepository. NeedController does not directly go to the repository, it goes through the service.
-
-> _**[Sprint 2, 3 & 4]** Will eventually address up to **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
-
-
-
-> _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
+![API Layer](api-layer.png)
+![Buisness Layer](business-layer-placeholder.png)
 
 ## Static Code Analysis/Future Design Improvements
 > _**[Sprint 4]** With the results from the Static Code Analysis exercise, 
