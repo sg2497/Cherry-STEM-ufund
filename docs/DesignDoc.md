@@ -24,14 +24,10 @@ geometry: margin=1in
 This is a summary of the project.
 
 ### Purpose
->  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
-> important user group and user goals._
 
 The application provides full functionality in the front and back end. Details of the design of the application and how each system interacts with others are specified in this document.
 
 ### Glossary and Acronyms
-> _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
-
 | Term | Definition |
 |------|------------|
 | SPA | Single Page |
@@ -92,9 +88,6 @@ This section describes the application domain.
 
 ![Domain Model](domain-model.png)
 
-> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
-> can discuss the more important domain entities and their relationship
-> to each other._
 
 This application has 3 main entities, a funding basket, a cupboard, and users. The funding basket and the cupboard contain need entities. There are 2 different types of users, a manager and a helper. A helper can see the needs in the cupboard, but cannot edit them. A helper can edit a funding basket, and can add needs from the cupboard to the funding basket. A manager manages the needs cupboard, and can edit the needs within it. 
 
@@ -106,7 +99,6 @@ This section describes the application architecture.
 
 The following Tiers/Layers diagram shows a high-level view of the webapp's architecture. 
 **NOTE**: detailed diagrams are required in later sections of this document.
-> _**[Sprint 1]** (Augment this diagram with your **own** rendition and representations of sample system classes, placing them into the appropriate Component box (blue rectangle) inside the corresponding Layer. Focus on what is currently required to support **Sprint 1 - Demo requirements**. Make sure to describe your design choices in the corresponding _**Tier Section**_ and also in the _**OO Design Principles**_ section below.)_
 
 ![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
 
@@ -131,13 +123,13 @@ The main page of the UFund will be the cupboard. This will allow for user to fin
 ### 
 The initial design had 2 pages, a signin page and a user page. The user page had two versions, a manager and helper version. 
 These are the initial mockups.
->Manager Page: 
+* Manager Page: 
 ![Replace with manager layout image](<UI Screenshots\CSMockManager.png>)
 
->Helper Page: 
+* Helper Page: 
 ![Replace with helper layout image](<UI Screenshots\CSMockHelper.png>)
 
->SignIn Page: 
+* SignIn Page: 
 ![Replace with signIn layout image](<UI Screenshots\CSMockSignIn.png>)
 
 The final interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
@@ -147,22 +139,22 @@ helpers in decending order. Finally the cupboard view is two seperate components
 manager-tools page. When a user signs in they are directed to a user page and depending on thier role a small portion on the right 
 of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. The signin and sign up pages have seperate components for thier query sections, this was used to divide the complexity of the front end and try to keep everything as organized as possible. 
 These are the final designs that were implemented.
->Home Page: 
+* Home Page: 
 ![Replace with home page image](<UI Screenshots\CSHome.png>)
 
->SignIn Page: 
+* SignIn Page: 
 ![Replace with signin page image](<UI Screenshots\CSSignIn.png>)
 
->SignUp Page: 
+* SignUp Page: 
 ![Replace with signup page image](<UI Screenshots\CSSignUp.png>)
 
->Helper Page: 
+* Helper Page: 
 ![Replace with helper page image](<UI Screenshots\CSHelper.png>)
 
->Manager Page: 
+* Manager Page: 
 ![Replace with manager page image](<UI Screenshots\CSManager.png>)
 
->Leaderboard Page: 
+* Leaderboard Page: 
 ![Replace with leaderboard page image](<UI Screenshots\CSLeaderboard.png>)
 
 
@@ -171,12 +163,8 @@ to the home page visually, and making the alerts that show up in the messages ta
 ### Presentation Tier
 The UI starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. If the user is a helper, they will see a list of all the needs they plan to contribute to and the total that they are planning to contribute. Their view of the cupboard will have an input box to input an amount of a need to add to their basket, and a button to add that quantity. If the user is a manager, they will see several queries for information about a need so they can add needs to the cupboard, and their view of the needs in the cupboard will have a delete and edit button so they can manipulate needs they have already created. 
 
-
-> _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
-> of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
-> sequence diagram of a customer searching for an item and adding to their cart.)
-> As these can span multiple tiers, be sure to include the round-trip, starting at an HTTP request from the client-side (frontend), covering steps through the server-side (backend) and reaching data storage
-> to help illustrate the end-to-end flow._
+* Sequence diagram for adding a need to the cart
+![Replace with leaderboard page image](adding-to-cart.png)
 
 > _**[Sprint 4]** To effectively illustrate the system, you should include static **class diagrams**  where they are relevant to your design. Some additional guidance is provided below:_
  >* _Class diagrams apply to the **Application** tier and more specifically within its relevant **Layers**._
@@ -185,49 +173,36 @@ The UI starts on the welcome page, which includes a navigation bar that allows t
  >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
 ### Application Tier
-> _**[Sprint 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the Presentation
-> Tier above._
 > 
+The application tier handles all of the logic. In terms of our project it handles all of the request for authentication, funding 
+baskets, the needs cupboard, and the leaderboard. This tier communicated between the front end and where the data is actually stored.    
 #### API Layer
-> _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 
   The API layer is what is reponsible for receiving HTTP requests from the client and then processing those requests. The client connects to the service layer in order to work with the data in the application. The API layer validates requests to ensure only valid requests are passed to the service layer. The main class supporting this layer is NeedController.java which is what handles the requests that are HTTP that involves Need objects. It takes requests to create, retreive, update, and delete which interact with needs and then passes it onto the NeedService.java class before then return the HTTP response. It returns 200 OK if the interaction with the Need was successful, 404 NOT_FOUND if the Need could not be found/doesn't exist, or it returns a 400 BAD_REQUEST if the information that it was provided isnt valid
 
-> _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
 * NeedController - This class is responsible for processing requests relating to Needs and returning a HTTP status
 * UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
 * AuthController - This class is responsible for processing requests relating to non logged in users and returning a HTTP status
 * LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
-* 
 
-
-> 
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> Note: The NeedService is not part of the API layer, but acts as the connection to the next layer
-> 
 ![Replace with your API Layer class diagram 1, etc.](api-layer.png)
 
 #### Business Layer
-> _**[Sprint 1, 4]** Provide a summary of this architectural layer._
-
 * The business layer is using layered structure.
 * Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
-* Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
+* Service layer — NeedService.java, userService.java and BasketService.java contains the business logic. They communicate between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
 * Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
 * Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
 * Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
 * UfundApiApplication.java starts the Spring Boot application andWebConfig.java configures web based behavior such as registering interceptors.
-
-> _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
 
 * BasketService - This class is responsible for the business logic of the funding basket entity.
 * NeedService - This class is responsible for the business logic of the need entity.
 * UserService - This class is responsible for the business logic of the user entity.
 * AccountService - This class is responsible for the buisness logic of AccountToken entities and creating users.
 * EmailService - This class is responsible for the buisness logic of sending emails to users.
+* AlertService - This class is responsible for the business logic that creates alerts for needs as well as returns them to the user.
 * SessionService - This class is responsible for the buisness logic of the session entity
 * ContributionService - This class is responsible for the buisness logic of the contribution entity
 * FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
@@ -238,10 +213,6 @@ The UI starts on the welcome page, which includes a navigation bar that allows t
 * Contribution - This class is an entity that represents a contribution made by a user.
 
 
-
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
 ![Replace with your Business Layer class diagram 1, etc.](business-layer-placeholder.png)
 
 #### Persistence Layer
@@ -259,14 +230,6 @@ The UI starts on the welcome page, which includes a navigation bar that allows t
 * UserRepository - This interface allows for Open/Closed principle and it disallows directly accessing the UserFileRepository
 
 
->
-> _**[Sprint 1, 2, 3]** List the classes supporting this layer and provide a brief description of their purpose._
-
-
-
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
 ![Replace with your Persistence Layer class diagram 1, etc.](persistence-layer.png)
 
 ### Data Tier
@@ -274,8 +237,6 @@ The UI starts on the welcome page, which includes a navigation bar that allows t
 The data tier of our architecture stores all of the information that needs to be recorded in the application. These pieces of data include the needs in the cupboard, the users that have records in the application, the contributions each user has made, and the tokens for each account (used for full authentication).
 
 ## OO Design Principles
-
-> _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
 
 
 * Law of Demeter:
@@ -321,13 +282,10 @@ The data tier of our architecture stores all of the information that needs to be
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
-We have 12 user stories and all of them passed all of there acceptance criteria tests.
+We have 12 user stories in sprint 2 and 12 user stories in sprint 3 and all of them passed all of their acceptance criteria tests. Our user stories were across 4 epics in sprint 2 with 22 acceptance criteria. Sprint 3 saw 20 acceptance criteria which all passed. Many issues were faced during acceptance testing which included inter dependency of many stories, changes in proposed architecture causing merge conflicts and needs during development, incomplete unit tests. If we decided during development to change our product requirements during development phase, we made changes our stories and acceptance criteria in the acceptance test plan accordingly.
+
 
 ### Unit Testing and Code Coverage
-> _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
-> achieved from unit testing of the code base. Discuss the team's
-> coverage targets, why you selected those values, and how well your
-> code coverage met your targets._
 
 ![Code Coverage Report Overview](CoverageScreenshots/CodeCoverageSprint4.png) 
 
