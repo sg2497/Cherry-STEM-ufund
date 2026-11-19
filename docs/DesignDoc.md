@@ -272,11 +272,6 @@ The data tier of our architecture stores all of the information that needs to be
 ## Testing
 
 ### Acceptance Testing
-> _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
-> acceptance criteria tests, the number that have some acceptance
-> criteria tests failing, and the number of user stories that
-> have not had any testing yet. Highlight the issues found during
-> acceptance testing and if there are any concerns._
 
 We have 12 user stories in sprint 2 and 12 user stories in sprint 3 and all of them passed all of their acceptance criteria tests. Our user stories were across 4 epics in sprint 2 with 22 acceptance criteria. Sprint 3 saw 20 acceptance criteria which all passed. Many issues were faced during acceptance testing which included inter dependency of many stories, changes in proposed architecture causing merge conflicts and needs during development, incomplete unit tests. If we decided during development to change our product requirements during development phase, we made changes our stories and acceptance criteria in the acceptance test plan accordingly.
 
