@@ -185,14 +185,13 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 * UserController - This class is responsible for processing requests relating to Users and returning a HTTP status
 * AuthController - This class is responsible for processing requests relating to non logged in users and returning a HTTP status
 * LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
-* 
 
 ![Replace with your API Layer class diagram 1, etc.](api-layer.png)
 
 #### Business Layer
 * The business layer is using layered structure.
 * Controller layer — NeedController.java handles incoming HTTP requests such as GET, POST, PUT, and DELETE. It validates handles API requests and data input, it is the link between the front end and the backend.
-* Service layer — NeedService.java contains the business logic. It communicates between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
+* Service layer — NeedService.java, userService.java and BasketService.java contains the business logic. They communicate between the controller and repository, it contains handlers that guide actions in the repository before reutrning or storing needs.
 * Repository layer — NeedRepository.java is an interface contains methods for data access, NeedFileRepository.java implements them using file storage. This layer is creates, retrives and updates the data.
 * Entity layer — Need.java represents the core data structure of the model, it contaisn the need class and its methods. It defines properties like name,cost,type.
 * Interceptor layer — LogInterceptor.java handles behavior such as logging HTTP requests without placing that logic directly inside the controllers.
@@ -203,6 +202,7 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 * UserService - This class is responsible for the business logic of the user entity.
 * AccountService - This class is responsible for the buisness logic of AccountToken entities and creating users.
 * EmailService - This class is responsible for the buisness logic of sending emails to users.
+* AlertService - This class is responsible for the business logic that creates alerts for needs as well as returns them to the user.
 * SessionService - This class is responsible for the buisness logic of the session entity
 * ContributionService - This class is responsible for the buisness logic of the contribution entity
 * FundingBasket - This class is an entity that contains needs for the user's with a role of helper to access.
@@ -278,7 +278,8 @@ The data tier of our architecture stores all of the information that needs to be
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
-We have 12 user stories and all of them passed all of there acceptance criteria tests.
+We have 12 user stories in sprint 2 and 12 user stories in sprint 3 and all of them passed all of their acceptance criteria tests. Our user stories were across 4 epics in sprint 2 with 22 acceptance criteria. Sprint 3 saw 20 acceptance criteria which all passed. Many issues were faced during acceptance testing which included inter dependency of many stories, changes in proposed architecture causing merge conflicts and needs during development, incomplete unit tests. If we decided during development to change our product requirements during development phase, we made changes our stories and acceptance criteria in the acceptance test plan accordingly.
+
 
 ### Unit Testing and Code Coverage
 
