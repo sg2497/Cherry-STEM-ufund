@@ -36,7 +36,6 @@ export class HelperTools implements OnInit {
         need: this.needs().find(need => need.id === Number(needId)),
         quantity: quantity,
       }))
-      .filter(item => item.need !== undefined)   // skip anything not in the cupboard list yet
   );
 
   /** Total cost of everything in the basket. */

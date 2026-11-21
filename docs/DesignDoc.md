@@ -25,7 +25,17 @@ This is a summary of the project.
 
 ### Purpose
 
-The application provides full functionality in the front and back end. Details of the design of the application and how each system interacts with others are specified in this document.
+This application is a ufund platform focused on funding STEM education for students. The general requirements for the 
+ufund are that there is 2 kinds of users, a manager and a helper. Both roles must be able to view a needs cupboard, 
+but they both can interact with it differently. A manager can create needs for the cupboard, edit needs that are in
+the cupboard, and delete needs in the cupboard. A helper can see the needs that have been created by the manager
+and select needs to add to their cart. After finalizing items in thier cart, a helper can choose to checkout and fund 
+all the needs they have choosen. This application allows for a surplus of needs to be donated, allowing helpers to fund 
+more than the quantity required. In the context of this application two enhancements were added, full authenication and 
+a leaderboard. The leaderboard lists all of the users and orders them by how much they have contributed to the ufund. With
+full authenication, helpers can sign up and sign in with a username and password that are encrypted. When signing up users 
+give their email and choose a secret question, so that if they need to change thier password or forget, they can reset it. 
+
 
 ### Glossary and Acronyms
 | Term | Definition |
@@ -40,9 +50,6 @@ The application provides full functionality in the front and back end. Details o
 
 This section describes the features of the application.
 
-> _In this section you do not need to be exhaustive and list every
-> story.  Focus on top-level features from the Vision document and
-> maybe Epics and critical Stories._
 
 ### Definition of MVP
 
@@ -63,7 +70,23 @@ This section describes the features of the application.
   * Must be able to sign in if they have an account
 
 ### MVP Features
->  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
+
+* Managers ~
+  * As a manager I want to see all the needs in the cupboard so I know the current state of the cupboard.
+  * As a manager I want to edit needs in the cupboard so I can give helpers the most accurate information about a need.
+  * As a manager I want to add needs to the cupboard so that I can let helpers know what my ufund needs. 
+  * As a manager I want to delete needs to the cupboard so that helpers don't fund a need that I no longer need.  
+* Helpers ~
+  * As a helper I want to see all the needs in the cupboard so I can decide what to fund.
+  * As a helper I want to add needs to my funding basket so that I can contribute to the ufund.
+  * As a helper I want to remove needs from my funding basket so I don't have to contribute as much if I change my mind.
+  * As a helper I want to sign up so that I can contribute to the ufund.
+* Users ~
+  * As a user I want to sign in so that I can manipulate needs according to my role. 
+  * As a user I want to sign out so that I someone else can sign into the ufund.
+  * As a user I want to be able to see a leaderboard so that I know who the top donor is.
+  * As a user I want to open the application to a home page so that I know what the ufunds goal is. 
+
 
 
 ### Enhancements
@@ -165,12 +188,6 @@ The UI starts on the welcome page, which includes a navigation bar that allows t
 
 * Sequence diagram for adding a need to the cart
 ![Replace with leaderboard page image](adding-to-cart.png)
-
-> _**[Sprint 4]** To effectively illustrate the system, you should include static **class diagrams**  where they are relevant to your design. Some additional guidance is provided below:_
- >* _Class diagrams apply to the **Application** tier and more specifically within its relevant **Layers**._
->* _A single class diagram of the entire system will not be effective. You may start with one, but will need to break it down into smaller sections to account for requirements of each of the Layer's static models below._
- >* _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
- >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
 ### Application Tier
 > 
