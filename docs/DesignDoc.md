@@ -217,6 +217,7 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
+This layer is what manages how the data is stored in the application, and how it is updated and retrived. It is what seperates the data and business logic. The repository interfaces allow for the application to access data without it being able to directly access the implementation. The file repositories then are responsible for reading and writing the information onto the JSON files in the data layer for users, needs, contributions, account tokens, and sessions. This allows for the application to be well maintained and allows for future implementations without having to change everything else within the application.
 
 * AccountTokenFileRepository - This class is responsible for fetching and handling data in the JSON for AccountTokens
 * ContributionRepository - This interface allows for Open/Closed principle and it disallows directly accessing the ContributionFileRepository
