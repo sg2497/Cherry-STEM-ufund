@@ -2,7 +2,6 @@
 geometry: margin=1in
 ---
 # PROJECT Design Documentation
-
 ## Team Information
 * Team name: CherrySTEM
 * Team members
@@ -44,7 +43,6 @@ give their email and choose a secret question, so that if they need to change th
 ## Requirements
 
 This section describes the features of the application.
-
 
 ### Definition of MVP
 
