@@ -2,10 +2,7 @@
 geometry: margin=1in
 ---
 # PROJECT Design Documentation
-<<<<<<< HEAD
 
-=======
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
 ## Team Information
 * Team name: CherrySTEM
 * Team members
@@ -14,6 +11,8 @@ geometry: margin=1in
   * IZZY
   * ODIN
   * CAMERON
+
+
 
 ## Executive Summary
 
@@ -46,10 +45,7 @@ give their email and choose a secret question, so that if they need to change th
 
 This section describes the features of the application.
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
 ### Definition of MVP
 
 * Managers ~
@@ -110,6 +106,7 @@ This section describes the application domain.
 
 ![Domain Model](domain-model.png)
 
+
 This application has 3 main entities, a funding basket, a cupboard, and users. The funding basket and the cupboard contain need entities. There are 2 different types of users, a manager and a helper. A helper can see the needs in the cupboard, but cannot edit them. A helper can edit a funding basket, and can add needs from the cupboard to the funding basket. A manager manages the needs cupboard, and can edit the needs within it. 
 
 ## Architecture and Design
@@ -119,6 +116,7 @@ This section describes the application architecture.
 ### Summary
 
 The following Tiers/Layers diagram shows a high-level view of the webapp's architecture. 
+**NOTE**: detailed diagrams are required in later sections of this document.
 
 ![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
 
@@ -138,19 +136,19 @@ Both the Application and Data tiers are implemented using Java and the Spring Fr
 This section describes the web interface and flow; this is how the user views and interacts with the web application.
 
 The main page of the UFund will be the cupboard. This will allow for user to find the needs in the cupboard. Each will display the name cost, quantity, and then type.You can search for needs as well. At the top there will be other pages to navigate to including the personal funding basket.
-![UI First Concept Layout](<UI Screenshots\CSMockHelper.png>)
+![Replace with your First concept of a layout for a mayor page in the User Interface](<UI Screenshots\CSMockHelper.png>)
 
 ### 
 The initial design had 2 pages, a signin page and a user page. The user page had two versions, a manager and helper version. 
 These are the initial mockups.
 * Manager Page: 
-![Manager Layout](<UI Screenshots\CSMockManager.png>)
+![Replace with manager layout image](<UI Screenshots\CSMockManager.png>)
 
 * Helper Page: 
-![Helper Layout](<UI Screenshots\CSMockHelper.png>)
+![Replace with helper layout image](<UI Screenshots\CSMockHelper.png>)
 
 * SignIn Page: 
-![SignIn Layout](<UI Screenshots\CSMockSignIn.png>)
+![Replace with signIn layout image](<UI Screenshots\CSMockSignIn.png>)
 
 The final interface has 5 main components a welcome page, leaderboard page, signin page, signup page, and the cupboard view 
 of the current signed in user. The welcome page shows a short overview of the purpose of our ufund. The signup and signin pages 
@@ -160,22 +158,22 @@ manager-tools page. When a user signs in they are directed to a user page and de
 of the screen page shows thier respective tool set. For a manager this means an read to create needs. For a helpler this means thier funding basket and a message section to see any updates to needs that have happened. The signin and sign up pages have seperate components for thier query sections, this was used to divide the complexity of the front end and try to keep everything as organized as possible. 
 These are the final designs that were implemented.
 * Home Page: 
-![Home Page](<UI Screenshots\CSHome.png>)
+![Replace with home page image](<UI Screenshots\CSHome.png>)
 
 * SignIn Page: 
-![SignIn page](<UI Screenshots\CSSignIn.png>)
+![Replace with signin page image](<UI Screenshots\CSSignIn.png>)
 
 * SignUp Page: 
-![SignUp Page](<UI Screenshots\CSSignUp.png>)
+![Replace with signup page image](<UI Screenshots\CSSignUp.png>)
 
 * Helper Page: 
-![Helper Page](<UI Screenshots\CSHelper.png>)
+![Replace with helper page image](<UI Screenshots\CSHelper.png>)
 
 * Manager Page: 
-![Manager Page](<UI Screenshots\CSManager.png>)
+![Replace with manager page image](<UI Screenshots\CSManager.png>)
 
 * Leaderboard Page: 
-![LeaderBoard Page](<UI Screenshots\CSLeaderboard.png>)
+![Replace with leaderboard page image](<UI Screenshots\CSLeaderboard.png>)
 
 
 Based on feedback and our own relfection on the UI, some improvements we might make given more time would be adding some more
@@ -184,11 +182,10 @@ to the home page visually, and making the alerts that show up in the messages ta
 The UI starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. If the user is a helper, they will see a list of all the needs they plan to contribute to and the total that they are planning to contribute. Their view of the cupboard will have an input box to input an amount of a need to add to their basket, and a button to add that quantity. If the user is a manager, they will see several queries for information about a need so they can add needs to the cupboard, and their view of the needs in the cupboard will have a delete and edit button so they can manipulate needs they have already created. 
 
 * Sequence diagram for adding a need to the cart
-<<<<<<< HEAD
 ![Replace with leaderboard page image](adding-to-cart.png)
-=======
-![LeaderBoard Image](adding-to-cart.png)
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
+
+* Sequence diagram for displaying the cupboard needs
+![Replace with leaderboard page image](displaying-cupboard-needs.png)
 
 ### Application Tier
 > 
@@ -204,7 +201,7 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 * AuthController - This class is responsible for processing requests relating to non logged in users and returning a HTTP status
 * LogIntercepter - This class is responsible for capturing and logging incoming and outgoing HTTP requests
 
-![API Layer Diagram](api-layer.png)
+![Replace with your API Layer class diagram 1, etc.](api-layer.png)
 
 #### Business Layer
 * The business layer is using layered structure.
@@ -276,43 +273,12 @@ The data tier of our architecture stores all of the information that needs to be
 ![Buisness Layer](business-layer-placeholder.png)
 
 ## Static Code Analysis/Future Design Improvements
+> _**[Sprint 4]** With the results from the Static Code Analysis exercise, 
+> **Identify 3-4** areas within your code that have been flagged by the Static Code 
+> Analysis Tool (SonarQube) and provide your analysis and recommendations.  
+> Include any relevant screenshot(s) with each area._
 
-* Null Output Prevention on Lookup
-Our first fault is how the backend handles lookups. When we search for a need or a user, we get back an Optional. In several places, like NeedService's delete and fund methods, we call .get() without checking first if the Optional is empty. Four instances of this were flagged as bugs. If the item isn't there, the request crashes with a 500 Server Error instead of a 404 Not Found Error.
-
-![NeedService Vulnerabilities](StaticCodeScreenshots/1-1.png)
-![AccountService Vulnerabilities](StaticCodeScreenshots/1-2.png)
-
-To fix it, we would look each item up once, store the result, and handle the empty case on purpose using an orElse. In UserService, we'd also move the null check on a user's role so it runs before we use the role. With these implementations, a clear error message will be returned when data that doesn't exist is attempted to be retrieved.
-
-* Synchronous Lock on Shared Data on Simultaneous Requests
-Our second fault is about what happens when two requests hit the server at the same time. Our repositories store data in plain HashMaps and save them to JSON files, but two different services can modify those maps while having two different locks. That means two saves can collide and corrupt a file if they occur at the exactly the same time, constituting a race condition.
-
-![NeedController Vulnerabilities](StaticCodeScreenshots/2-1.png)
-![AlertTable Vulnerabilities](StaticCodeScreenshots/2-2.png)
-![ContributionFileRepository Vulnerabilities](StaticCodeScreenshots/2-3.png)
-
-To fix this, we'd synchronize every repository method similar to how SessionFileRepository is synchronized. We would first write to a temporary file and then swap it into place after the action is complete. The checkout process would also be synchronized. Finally, the static alert ID counter would be changed to a per-instance counter. In addition, it would be in best practice to log all failures instead of doing nothing with them.
-
-* BasketService Features Lack Finish
-Our third fault is that the funding basket is missing implementation that connects it entirely to our overching system. To begin, BasketService injects an AlertService it never uses, and it reads a quantity variable in getBasket that it never does anything with. These are leftovers from features that were never fully implemented.
-
-![BasketService Vulnerabilities](StaticCodeScreenshots/3-1.png)
-
-When a helper adds a need, we increase its subscriber count, but we never save that change, and we never decrease it when an item is removed. Since alerts only clear once every subscriber has seen them, a wrong count can lead to some alerts never clearing.
-
-To fix the fault, we would move the subscriber count updates into NeedService, save them, and then lower the count on removal and checkout.
-
-## Future Design Improvements
-
-* Embedded Database
-When it comes to future design imporvements we would implement we think a large change that would enhance the quality of our product is an embedded database using SQLite. With a more robust database we would not need to worry about managing multiple JSON files at once and worry about what data is being saved, as all data would be going into and out of the same place. 
-
-* Seperating Users and Their Baskets
-Another Design change that would improve the user experience and increase error prevention is seperating a User and their basket entity. Since both currently live in the same place it makes it required for an outside entity to keep track of the original price and quantity, instead of the basket itself. By seperating users and their baskets alerts would be found on loadup of the basket, not preemptively and then stored in memory. 
-
-* Correctly Representing a Cost Value
-For a quick architecture fix with minor implementation changes we would alter the data value of a need's cost from a double to a long, as this would allow for proper monetary values that are not prone to rounding errors. While a minor fix, it would improve the overall functionality of the application and prevent errors.
+> _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
 
 ## Testing
 
