@@ -3,11 +3,6 @@ geometry: margin=1in
 ---
 # PROJECT Design Documentation
 
-> _The following template provides the headings for your Design
-> Documentation.  As you edit each section make sure you remove these
-> commentary 'blockquotes'; the lines that start with a > character
-> and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
-
 ## Team Information
 * Team name: CherrySTEM
 * Team members
@@ -233,7 +228,6 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 ![Replace with your Business Layer class diagram 1, etc.](business-layer-placeholder.png)
 
 #### Persistence Layer
-> _**[Sprint 1, 4]** Provide a summary of this architectural layer._
 This layer is what manages how the data is stored in the application, and how it is updated and retrived. It is what seperates the data and business logic. The repository interfaces allow for the application to access data without it being able to directly access the implementation. The file repositories then are responsible for reading and writing the information onto the JSON files in the data layer for users, needs, contributions, account tokens, and sessions. This allows for the application to be well maintained and allows for future implementations without having to change everything else within the application.
 
 * AccountTokenFileRepository - This class is responsible for fetching and handling data in the JSON for AccountTokens
