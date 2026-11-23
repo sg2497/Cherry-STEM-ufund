@@ -2,10 +2,6 @@
 geometry: margin=1in
 ---
 # PROJECT Design Documentation
-<<<<<<< HEAD
-
-=======
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
 ## Team Information
 * Team name: CherrySTEM
 * Team members
@@ -46,10 +42,6 @@ give their email and choose a secret question, so that if they need to change th
 
 This section describes the features of the application.
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
 ### Definition of MVP
 
 * Managers ~
@@ -184,11 +176,7 @@ to the home page visually, and making the alerts that show up in the messages ta
 The UI starts on the welcome page, which includes a navigation bar that allows to navigate to either a leaderboard, the signin, or signup pages. The leaderboard page displays just the list total contributions made my each user, listed from highest to lowest. The signup and signin pages allow for the user to create or access their account. Once signed in, the user can see a cupboard button on the nav bar and their username along with a logout button. The users cupboard page will have the needs cupboard and either their funding basket or a place to add needs depending on thier role. If the user is a helper, they will see a list of all the needs they plan to contribute to and the total that they are planning to contribute. Their view of the cupboard will have an input box to input an amount of a need to add to their basket, and a button to add that quantity. If the user is a manager, they will see several queries for information about a need so they can add needs to the cupboard, and their view of the needs in the cupboard will have a delete and edit button so they can manipulate needs they have already created. 
 
 * Sequence diagram for adding a need to the cart
-<<<<<<< HEAD
-![Replace with leaderboard page image](adding-to-cart.png)
-=======
 ![LeaderBoard Image](adding-to-cart.png)
->>>>>>> 19310faaafa0a6121dfc6f3327ce0132de2b447b
 
 ### Application Tier
 > 
