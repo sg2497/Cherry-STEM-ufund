@@ -234,6 +234,7 @@ baskets, the needs cupboard, and the leaderboard. This tier communicated between
 
 #### Persistence Layer
 > _**[Sprint 1, 4]** Provide a summary of this architectural layer._
+This layer is what manages how the data is stored in the application, and how it is updated and retrived. It is what seperates the data and business logic. The repository interfaces allow for the application to access data without it being able to directly access the implementation. The file repositories then are responsible for reading and writing the information onto the JSON files in the data layer for users, needs, contributions, account tokens, and sessions. This allows for the application to be well maintained and allows for future implementations without having to change everything else within the application.
 
 * AccountTokenFileRepository - This class is responsible for fetching and handling data in the JSON for AccountTokens
 * ContributionRepository - This interface allows for Open/Closed principle and it disallows directly accessing the ContributionFileRepository
@@ -255,21 +256,21 @@ The data tier of our architecture stores all of the information that needs to be
 
 ## OO Design Principles
 * Law of Demeter:
-  *Every class in a layer only communicates with the necessary classes in the layer directly below or adjacent to said class.
-  *Within the api layer, as shown in the api layer diagram, every controller only accesses the services directly related to said controller. NeedController only needs to accsess NeedService of the buisness layer and thus only talks to that.
-  *Within the buisness layer, as shown in the buisness layer diagram, each service uses only its related entities. These services do at times need to interact with each other to recieve information, this notably prevents unnecessary overlapping in communication. For instance, NeedService interacts with the Need entity as well as the AlertService and ContributionService.
-  *This principle of design has been crutial during the entire development. The only hiccup which came in integrating the law of demeter so deeply was figuring out how to have a basket which communicated with both needs and users. 
+  Every class in a layer only communicates with the necessary classes in the layer directly below or adjacent to said class.
+  Within the api layer, as shown in the api layer diagram, every controller only accesses the services directly related to said controller. NeedController only needs to accsess NeedService of the buisness layer and thus only talks to that.
+  Within the buisness layer, as shown in the buisness layer diagram, each service uses only its related entities. These services do at times need to interact with each other to recieve information, this notably prevents unnecessary overlapping in communication. For instance, NeedService interacts with the Need entity as well as the AlertService and ContributionService.
+  This principle of design has been crutial during the entire development. The only hiccup which came in integrating the law of demeter so deeply was figuring out how to have a basket which communicated with both needs and users. 
 * Dependency Inversion:
-  *Abstractions should be used to make the product more flexible.
-  *Every repository uses interfaces stemming from a genaric parent Repository interface. From there interfaces are used to specify what the Repository holds and complete the generic. It is only after this that FileRepository classes were written to implement these interfaces for interaction with Json files. This flexibility allows for different formats of repositories/databases to be used.
-  *The User entity does not use dependency inversion as it was decided it was simpler to have an enum variable that determined if one was a helper or manager.
+  Abstractions should be used to make the product more flexible.
+  Every repository uses interfaces stemming from a genaric parent Repository interface. From there interfaces are used to specify what the Repository holds and complete the generic. It is only after this that FileRepository classes were written to implement these interfaces for interaction with Json files. This flexibility allows for different formats of repositories/databases to be used.
+  The User entity does not use dependency inversion as it was decided it was simpler to have an enum variable that determined if one was a helper or manager.
 * Open/Closed Principles
-  *All classes and methods should be closed for modification but open to extension.
-  *Through the work done for dependency inversion the Repository interfaces and classes are open to a wide range of extension through implementing the interfaces. This also means no modification for the parent interfaces are required.
+  All classes and methods should be closed for modification but open to extension.
+  Through the work done for dependency inversion the Repository interfaces and classes are open to a wide range of extension through implementing the interfaces. This also means no modification for the parent interfaces are required.
 * Low Coupling:
-  *Minimal coupling exists across all classes.
-  *No class relies on the internal logic of any other class. When interfaces are not used it is because the result of methods remain the same despite the internal logic. The NeedController uses the NeedService which then uses a NeedRepository. NeedController is not aware of NeedRepository. This allows for bugs to be identified really easily.
-  *When interfaces are used, the master interface is always what is referenced. The Repository interfaces are always referenced over the FileRepository classes.
+  Minimal coupling exists across all classes.
+  No class relies on the internal logic of any other class. When interfaces are not used it is because the result of methods remain the same despite the internal logic. The NeedController uses the NeedService which then uses a NeedRepository. NeedController is not aware of NeedRepository. This allows for bugs to be identified really easily.
+  When interfaces are used, the master interface is always what is referenced. The Repository interfaces are always referenced over the FileRepository classes.
 
 ![API Layer](api-layer.png)
 ![Buisness Layer](business-layer-placeholder.png)
