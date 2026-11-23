@@ -1,1 +1,1 @@
-[{"name":"Computers","cost":1000.0,"quantity":20,"type":"School Donations","id":1,"currentQuantity":0,"subscribers":0},{"name":"67","cost":67.0,"quantity":4,"type":"School Donations","id":3,"currentQuantity":0,"subscribers":0}]
+[{"name":"Computers","cost":1000.0,"quantity":20,"type":"School Donations","id":1,"currentQuantity":2,"subscribers":1},{"name":"Rasberry Pis","cost":20.0,"quantity":40,"type":"Workshop Materials","id":2,"currentQuantity":8,"subscribers":2}]
