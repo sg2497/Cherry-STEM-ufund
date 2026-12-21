@@ -19,9 +19,6 @@ Example gmail account for testing:
 Example user gmail: themysteriousmystery2026
 Example user gmail password: _________
 
-Company gmail:
-Gmail: cherrystem2026@gmail.com
-Gmail Password: Team4D261
 
 
 ## Prerequisites
